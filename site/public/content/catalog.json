@@ -68,7 +68,7 @@
       "prices": {
         "m3": 79000,
         "m6": 75000,
-        "m12": 70000
+        "m12": 71000
       },
       "recommended": false,
       "contact": "mariam"
@@ -103,9 +103,9 @@
           "ru": "Контент-план и стратегия"
         },
         {
-          "hy": "Սոցցանցերի հաշվետվություն 3 ամիսը մեկ",
-          "en": "Social media report every 3 months",
-          "ru": "Отчёт по соцсетям раз в 3 месяца"
+          "hy": "Ամսական հաշվետվություն և ռազմավարության վերանայում երեք ամիսը մեկ",
+          "en": "Monthly report and a strategy review every 3 months",
+          "ru": "Ежемесячный отчёт и пересмотр стратегии раз в три месяца"
         },
         {
           "hy": "Story Highlights-ի ձևավորում",
@@ -130,8 +130,8 @@
       ],
       "prices": {
         "m3": 119000,
-        "m6": 115000,
-        "m12": 105000
+        "m6": 113000,
+        "m12": 107000
       },
       "recommended": true,
       "contact": "mariam"
@@ -178,8 +178,8 @@
       ],
       "prices": {
         "m3": 179000,
-        "m6": 175000,
-        "m12": 165000
+        "m6": 170000,
+        "m12": 161000
       },
       "recommended": false,
       "contact": "mariam"
@@ -188,14 +188,14 @@
       "key": "seo-fundamental",
       "category": "seo",
       "name": {
-        "hy": "Start",
-        "en": "Start",
-        "ru": "Start"
+        "hy": "Foundation",
+        "en": "Foundation",
+        "ru": "Foundation"
       },
       "tagline": {
-        "hy": "Այն բիզնեսի համար, որին հաճախորդները չեն գտնում Google-ում։ Կշտկենք ձեր կայքը և Google Maps-ի էջը։",
-        "en": "For a business that customers can't find on Google. We fix your website and your Google Maps listing.",
-        "ru": "Для бизнеса, который клиенты не находят в Google. Исправим сайт и карточку в Google Картах."
+        "hy": "Ցանկացած կայքի համար՝ նախքան SEO աշխատանքը սկսելը։ Միանվագ աշխատանք․ կշտկենք ձեր կայքը և Google Maps-ի էջը։",
+        "en": "For any website before SEO work begins. A one-time project: we fix your site and your Google Maps listing.",
+        "ru": "Для любого сайта перед началом SEO. Разовая работа: исправим сайт и карточку в Google Картах."
       },
       "includes": [
         {
@@ -224,15 +224,59 @@
           "ru": "Оптимизация профиля Google Business"
         },
         {
+          "hy": "Գրավոր հաշվետվություն՝ ինչ գտանք, ինչ շտկեցինք և ինչ է հաջորդը",
+          "en": "A written report: what we found, what we fixed and what comes next",
+          "ru": "Письменный отчёт: что нашли, что исправили и что дальше"
+        }
+      ],
+      "recommended": false,
+      "contact": "edgar",
+      "oneTimePrice": 249000
+    },
+    {
+      "key": "seo-local",
+      "category": "seo",
+      "name": {
+        "hy": "Local",
+        "en": "Local",
+        "ru": "Local"
+      },
+      "tagline": {
+        "hy": "Մեկ հասցեով տեղական բիզնեսի համար՝ սրճարան, կլինիկա կամ սրահ։ Մոտակա հաճախորդները ձեզ գտնում են Google Maps-ում, և ամսական մեկ հոդված։",
+        "en": "For a local business with one location: a café, clinic or salon. Customers nearby find you on Google Maps, plus one article a month.",
+        "ru": "Для местного бизнеса с одним адресом: кафе, клиники или салона. Клиенты поблизости находят вас в Google Картах, плюс одна статья в месяц."
+      },
+      "includes": [
+        {
+          "hy": "Google Business Profile-ի վարում՝ գրառումներ, լուսանկարներ և պատասխաններ կարծիքներին",
+          "en": "Google Business Profile upkeep: posts, photos and replies to reviews",
+          "ru": "Ведение профиля компании в Google: публикации, фото и ответы на отзывы"
+        },
+        {
+          "hy": "Աջակցություն՝ հաճախորդներից ավելի շատ կարծիքներ ստանալու համար",
+          "en": "Help getting more reviews from your customers",
+          "ru": "Помощь в сборе отзывов от клиентов"
+        },
+        {
+          "hy": "Տեղական ցուցակներ և կատալոգներ",
+          "en": "Local listings and directories",
+          "ru": "Размещение в местных каталогах и справочниках"
+        },
+        {
+          "hy": "Ամսական 1 SEO հոդված",
+          "en": "1 SEO article per month",
+          "ru": "1 SEO-статья в месяц"
+        },
+        {
           "hy": "Ամսական հաշվետվություն",
-          "en": "Monthly reporting",
-          "ru": "Ежемесячная отчётность"
+          "en": "Monthly report",
+          "ru": "Ежемесячный отчёт"
         }
       ],
       "prices": {
-        "m3": 179000,
-        "m6": 175000,
-        "m12": null
+        "m3": 129000,
+        "m6": 123000,
+        "m12": 116000
       },
       "recommended": false,
       "contact": "edgar"
@@ -252,9 +296,9 @@
       },
       "includes": [
         {
-          "hy": "SEO Start-ի ամբողջ ծավալը և ընդլայնված հետազոտություն՝ 51+ բանալի բառ",
-          "en": "Everything in SEO Start, with expanded keyword research: 51+ keywords",
-          "ru": "Всё из SEO Start и расширенный подбор: 51+ ключевых слов"
+          "hy": "SEO Local-ի ամբողջ ծավալը և ընդլայնված հետազոտություն՝ 51+ բանալի բառ",
+          "en": "Everything in SEO Local, with expanded keyword research: 51+ keywords",
+          "ru": "Всё из SEO Local и расширенный подбор: 51+ ключевых слов"
         },
         {
           "hy": "Բովանդակային ռազմավարություն",
@@ -289,8 +333,8 @@
       ],
       "prices": {
         "m3": 349000,
-        "m6": 340000,
-        "m12": 320000
+        "m6": 332000,
+        "m12": 314000
       },
       "recommended": true,
       "contact": "edgar"
@@ -352,11 +396,53 @@
       ],
       "prices": {
         "m3": 499000,
-        "m6": 480000,
-        "m12": 445000
+        "m6": 474000,
+        "m12": 449000
       },
       "recommended": false,
       "contact": "edgar"
+    },
+    {
+      "key": "local-boost",
+      "category": "bundle",
+      "name": {
+        "hy": "Local",
+        "en": "Local",
+        "ru": "Local"
+      },
+      "tagline": {
+        "hy": "Փոքր տեղական բիզնեսի համար, որին պետք են և սոցցանցերը, և Google-ը։ SMM Start և SEO Local՝ մեկ պլանով, 10%-ով ավելի էժան, քան առանձին։",
+        "en": "For a small local business that wants both social media and Google. SMM Start and SEO Local on one plan, 10% cheaper than separately.",
+        "ru": "Для небольшого местного бизнеса, которому нужны и соцсети, и Google. SMM Start и SEO Local по одному плану, на 10% дешевле, чем по отдельности."
+      },
+      "includes": [
+        {
+          "hy": "SMM Start-ի ամբողջ ծավալը",
+          "en": "Everything in SMM Start",
+          "ru": "Всё из SMM Start"
+        },
+        {
+          "hy": "SEO Local-ի ամբողջ ծավալը",
+          "en": "Everything in SEO Local",
+          "ru": "Всё из SEO Local"
+        },
+        {
+          "hy": "Մեկ թիմ և մեկ ամսական հաշվետվություն",
+          "en": "One team and one monthly report",
+          "ru": "Одна команда и один ежемесячный отчёт"
+        }
+      ],
+      "prices": {
+        "m3": 187000,
+        "m6": 178000,
+        "m12": 168000
+      },
+      "recommended": false,
+      "components": [
+        "smm-start",
+        "seo-local"
+      ],
+      "contact": "either"
     },
     {
       "key": "business-boost",
@@ -367,9 +453,9 @@
         "ru": "Pro"
       },
       "tagline": {
-        "hy": "Այն բիզնեսի համար, որը ցանկանում է, որ սոցցանցերն ու Google-ը վարի մեկ թիմ։ SMM Pro և SEO Pro՝ մեկ պլանով և մեկ գնով։",
-        "en": "For a business that wants social media and Google handled by one team. SMM Pro and SEO Pro on one plan, for one price.",
-        "ru": "Для бизнеса, которому нужны и соцсети, и Google от одной команды. SMM Pro и SEO Pro по одному плану и за одну цену."
+        "hy": "Այն բիզնեսի համար, որը ցանկանում է, որ սոցցանցերն ու Google-ը վարի մեկ թիմ։ SMM Pro և SEO Pro՝ մեկ պլանով, 10%-ով ավելի էժան, քան առանձին։",
+        "en": "For a business that wants social media and Google handled by one team. SMM Pro and SEO Pro on one plan, 10% cheaper than separately.",
+        "ru": "Для бизнеса, которому нужны и соцсети, и Google от одной команды. SMM Pro и SEO Pro по одному плану, на 10% дешевле, чем по отдельности."
       },
       "includes": [
         {
@@ -389,9 +475,9 @@
         }
       ],
       "prices": {
-        "m3": 449000,
-        "m6": 430000,
-        "m12": 410000
+        "m3": 421000,
+        "m6": 400000,
+        "m12": 379000
       },
       "recommended": false,
       "components": [
@@ -409,9 +495,9 @@
         "ru": "Max"
       },
       "tagline": {
-        "hy": "Այն բրենդի համար, որը ցանկանում է առավելագույնը սոցցանցերից և Google-ից։ SMM Max և SEO Max՝ մեկ թիմ, մեկ պլան։",
-        "en": "For a brand that wants the most from social media and Google. SMM Max and SEO Max: one team, one plan.",
-        "ru": "Для бренда, который хочет максимум от соцсетей и Google. SMM Max и SEO Max: одна команда, один план."
+        "hy": "Այն բրենդի համար, որը ցանկանում է առավելագույնը սոցցանցերից և Google-ից։ SMM Max և SEO Max՝ մեկ թիմ, մեկ պլան, 10%-ով ավելի էժան, քան առանձին։",
+        "en": "For a brand that wants the most from social media and Google. SMM Max and SEO Max: one team, one plan, 10% cheaper than separately.",
+        "ru": "Для бренда, который хочет максимум от соцсетей и Google. SMM Max и SEO Max: одна команда, один план, на 10% дешевле, чем по отдельности."
       },
       "includes": [
         {
@@ -431,9 +517,9 @@
         }
       ],
       "prices": {
-        "m3": 630000,
-        "m6": 615000,
-        "m12": 559000
+        "m3": 610000,
+        "m6": 580000,
+        "m12": 549000
       },
       "recommended": false,
       "components": [

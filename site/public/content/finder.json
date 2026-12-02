@@ -436,6 +436,24 @@
       }
     },
     {
+      "key": "search-local",
+      "packageKey": "seo-local",
+      "points": 3,
+      "when": [
+        {
+          "question": "goal",
+          "values": [
+            "search"
+          ]
+        }
+      ],
+      "reason": {
+        "hy": "Մոտակա հաճախորդները ձեզ կգտնեն Google Maps-ում և որոնման մեջ։",
+        "en": "Customers nearby find you on Google Maps and in search.",
+        "ru": "Клиенты поблизости найдут вас в Google Картах и в поиске."
+      }
+    },
+    {
       "key": "search-authority",
       "packageKey": "seo-authority",
       "points": 2,
@@ -541,6 +559,24 @@
         "hy": "Ամբողջական SMM և SEO՝ առաջնահերթ աջակցությամբ։",
         "en": "Full-scale social and search with priority support.",
         "ru": "Максимальный SMM и SEO с приоритетной поддержкой."
+      }
+    },
+    {
+      "key": "both-local",
+      "packageKey": "local-boost",
+      "points": 3,
+      "when": [
+        {
+          "question": "goal",
+          "values": [
+            "both"
+          ]
+        }
+      ],
+      "reason": {
+        "hy": "Սոցցանցեր և տեղական որոնում՝ փոքր բիզնեսի բյուջեով։",
+        "en": "Social media and local search on a small-business budget.",
+        "ru": "Соцсети и местный поиск в бюджете небольшого бизнеса."
       }
     },
     {

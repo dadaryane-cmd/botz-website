@@ -24,7 +24,12 @@ describe('recommend', () => {
   it('suggests a combined plan for social and search', () => {
     const result = recommend(finder, catalog, answers({ goal: 'both', budget: 'b700' }))
     assert.equal(result.best.pkg.key, 'business-boost')
-    assert.equal(result.best.total, 430000 * 6)
+    assert.equal(result.best.total, 400000 * 6)
+  })
+
+  it('suggests SEO Local for search on a small budget', () => {
+    const result = recommend(finder, catalog, answers({ goal: 'search', budget: 'b200' }))
+    assert.equal(result.best.pkg.key, 'seo-local')
   })
 
   it('prefers packages within budget', () => {
@@ -34,21 +39,26 @@ describe('recommend', () => {
   })
 
   it('suggests a custom plan when nothing fits the budget', () => {
-    const result = recommend(finder, catalog, answers({ goal: 'search', budget: 'b100' }))
+    const result = recommend(finder, catalog, answers({ goal: 'both', budget: 'b100' }))
     assert.equal(result.best, null)
     assert.equal(result.suggestCustom, true)
   })
 
   it('prices an unavailable contract length at the longest one offered', () => {
+    // Every package on the price list is offered for every length, so this one is made up.
+    const limited = {
+      key: 'limited',
+      category: 'seo',
+      prices: { m3: 100000, m6: 95000, m12: null },
+    }
+    const rule = { key: 'r', packageKey: 'limited', points: 1, reason: {} }
     const result = recommend(
-      finder,
-      catalog,
-      answers({ goal: 'search', website: 'yes', social: undefined, term: 'm12' }),
+      { ...finder, rules: [{ ...rule, when: [{ question: 'goal', values: ['search'] }] }] },
+      { packages: [limited], addons: [] },
+      answers({ goal: 'search', term: 'm12' }),
     )
-    const fundamental = [result.best, ...result.alternatives].find(
-      (option) => option?.pkg.key === 'seo-fundamental',
-    )
-    assert.equal(fundamental.lengthAvailable, false)
-    assert.equal(fundamental.months, 6)
+    const option = [result.best, ...result.alternatives].find((item) => item?.pkg.key === 'limited')
+    assert.equal(option.lengthAvailable, false)
+    assert.equal(option.months, 6)
   })
 })

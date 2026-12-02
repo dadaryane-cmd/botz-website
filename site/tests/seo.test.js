@@ -165,7 +165,7 @@ describe('schema.org', () => {
     const start = smm.hasOfferCatalog.itemListElement[0]
     assert.deepEqual(start.priceSpecification, {
       '@type': 'UnitPriceSpecification',
-      minPrice: 70000,
+      minPrice: 71000,
       maxPrice: 79000,
       priceCurrency: 'AMD',
       unitCode: 'MON',

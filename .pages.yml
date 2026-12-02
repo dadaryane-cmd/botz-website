@@ -1319,7 +1319,7 @@ content:
             label: Combines (bundles)
             type: select
             options:
-              values: [smm-start, smm-dominance, smm-gold, seo-fundamental, seo-vision, seo-authority, business-boost, ultra, website-creation]
+              values: [smm-start, smm-dominance, smm-gold, seo-fundamental, seo-local, seo-vision, seo-authority, local-boost, business-boost, ultra, website-creation]
               multiple: true
             readonly: true
           - name: contact
@@ -1421,7 +1421,7 @@ content:
             label: Package
             type: select
             options:
-              values: [smm-start, smm-dominance, smm-gold, seo-fundamental, seo-vision, seo-authority, business-boost, ultra, website-creation]
+              values: [smm-start, smm-dominance, smm-gold, seo-fundamental, seo-local, seo-vision, seo-authority, local-boost, business-boost, ultra, website-creation]
           - name: points
             label: Points
             type: number

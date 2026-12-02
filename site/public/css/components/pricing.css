@@ -71,6 +71,11 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
 }
 
+/* Four packages (SEO) two by two, not three and one left alone on a row of its own. */
+.package-grid:has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
 /* "The detailed scope … is confirmed in your proposal": a little apart from the cards above. */
 .pricing-scope {
   margin-top: 20px;

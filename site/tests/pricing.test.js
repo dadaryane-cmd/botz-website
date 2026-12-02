@@ -13,6 +13,9 @@ import { categoryFromSearch, fromParams, toParams } from '../public/js/pricing/s
 
 const pkg = (key) => findPackage(catalog, key)
 
+/** Every package on the price list is offered for every length, so this one is made up. */
+const notForAYear = { key: 'test', category: 'seo', prices: { m3: 100000, m6: 95000, m12: null } }
+
 describe('contract lengths', () => {
   it('start at 3 months: there is no 1-month contract', () => {
     assert.equal(CONTRACT_LENGTHS[0], 3)
@@ -46,19 +49,44 @@ describe('priceFor', () => {
   })
 
   it('returns null for a contract length the package is not offered for', () => {
-    assert.equal(priceFor(pkg('seo-fundamental'), 12), null)
+    assert.equal(priceFor(notForAYear, 12), null)
     assert.equal(priceFor(pkg('smm-start'), 1), null)
   })
 })
 
 describe('shortPrice', () => {
-  it('gives the monthly price for the contract length, or the one-time price of a website', () => {
-    assert.deepEqual(shortPrice(pkg('smm-start'), 12), { kind: 'monthly', amount: 70000 })
+  it('gives the monthly price for the contract length, or the one-time price', () => {
+    assert.deepEqual(shortPrice(pkg('smm-start'), 12), { kind: 'monthly', amount: 71000 })
     assert.deepEqual(shortPrice(pkg('website-creation'), 6), { kind: 'oneTime', amount: 299000 })
+    assert.deepEqual(shortPrice(pkg('seo-fundamental'), 6), { kind: 'oneTime', amount: 249000 })
   })
 
   it('says when a package is not offered for that length', () => {
-    assert.deepEqual(shortPrice(pkg('seo-fundamental'), 12), { kind: 'unavailable', amount: null })
+    assert.deepEqual(shortPrice(notForAYear, 12), { kind: 'unavailable', amount: null })
+  })
+})
+
+/*
+ * The price list follows one rule (pricing review, November 2026): 6 months 5 % and 12 months
+ * 10 % below the 3-month price, and a bundle 10 % below its two packages; rounded to 1,000 ֏.
+ */
+describe('price list rules', () => {
+  const roundedThousands = (amount) => Math.round(amount / 1000) * 1000
+  const recurring = catalog.packages.filter((item) => item.prices)
+
+  it('prices 6 and 12 months 5 % and 10 % below the 3-month price', () => {
+    for (const item of recurring) {
+      const { m3, m6, m12 } = item.prices
+      assert.equal(m6, roundedThousands(m3 * 0.95), `${item.key}, 6 months`)
+      assert.equal(m12, roundedThousands(m3 * 0.9), `${item.key}, 12 months`)
+    }
+  })
+
+  it('prices every bundle 10 % below its two packages', () => {
+    for (const bundle of recurring.filter((item) => item.components)) {
+      const separately = bundle.components.reduce((sum, key) => sum + pkg(key).prices.m3, 0)
+      assert.equal(bundle.prices.m3, roundedThousands(separately * 0.9), bundle.key)
+    }
   })
 })
 
@@ -79,9 +107,9 @@ describe('baseMonthlyPrice', () => {
 describe('quote', () => {
   it('adds recurring fees and one-time add-ons', () => {
     const totals = quote(catalog, { packageKey: 'seo-vision', months: 12, addons: { reel: 2 } })
-    assert.equal(totals.recurring.total, 320000 * 12)
+    assert.equal(totals.recurring.total, 314000 * 12)
     assert.equal(totals.oneTimeTotal, 50000)
-    assert.equal(totals.total, 320000 * 12 + 50000)
+    assert.equal(totals.total, 314000 * 12 + 50000)
     assert.equal(totals.isMinimum, false)
   })
 
