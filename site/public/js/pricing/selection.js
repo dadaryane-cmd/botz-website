@@ -7,6 +7,7 @@ import {
   DEFAULT_CONTRACT_LENGTH,
   MAX_ADDON_QUANTITY,
   PACKAGE_CATEGORIES,
+  REPLACED_PACKAGES,
 } from '../config.js'
 import { catalog } from '../content/index.js'
 import { load, save } from '../lib/storage.js'
@@ -23,7 +24,7 @@ export function initSelection(search = '') {
   selection =
     params.has('pkg') || params.has('addons')
       ? fromParams(params)
-      : { ...empty(), ...load('selection') }
+      : upToDate({ ...empty(), ...load('selection') })
   return selection
 }
 
@@ -64,19 +65,52 @@ export function categoryFromSearch(search = '') {
 }
 
 export function fromParams(params) {
-  const pkg = findPackage(catalog, params.get('pkg'))
-  const months = Number(params.get('months'))
   const addons = {}
   for (const pair of (params.get('addons') ?? '').split(',')) {
     const [key, quantity] = pair.split(':')
-    if (findAddon(catalog, key) && Number(quantity) >= 1) {
-      addons[key] = Math.min(MAX_ADDON_QUANTITY, Math.floor(Number(quantity)))
-    }
+    addons[key] = Number(quantity)
   }
   return {
     ...empty(),
-    packageKey: pkg?.key ?? null,
-    months: CONTRACT_LENGTHS.includes(months) ? months : DEFAULT_CONTRACT_LENGTH,
-    addons,
+    packageKey: knownPackageKey(params.get('pkg')),
+    months: contractLength(Number(params.get('months'))),
+    addons: knownAddons(addons),
   }
+}
+
+/** A saved or linked choice made before the price list changed, brought up to date. */
+function upToDate(saved) {
+  return {
+    ...saved,
+    packageKey: knownPackageKey(saved.packageKey),
+    months: contractLength(saved.months),
+    addons: knownAddons(saved.addons ?? {}),
+  }
+}
+
+/** The package's key if it is on the price list, the one that replaced it, or null. */
+function knownPackageKey(key) {
+  return findPackage(catalog, REPLACED_PACKAGES[key] ?? key)?.key ?? null
+}
+
+/**
+ * An offered contract length: a longer one than offered is the longest ("6+ months", so an old
+ * 12-month link keeps a long contract), anything else the default.
+ */
+function contractLength(months) {
+  if (CONTRACT_LENGTHS.includes(months)) return months
+  const longest = CONTRACT_LENGTHS.at(-1)
+  return months > longest ? longest : DEFAULT_CONTRACT_LENGTH
+}
+
+/** Known add-ons with whole quantities of at least 1; a monthly one is taken once at most. */
+function knownAddons(quantities) {
+  const addons = {}
+  for (const [key, quantity] of Object.entries(quantities)) {
+    const addon = findAddon(catalog, key)
+    if (!addon || !(quantity >= 1)) continue
+    const most = addon.perMonth ? 1 : MAX_ADDON_QUANTITY
+    addons[key] = Math.min(most, Math.floor(quantity))
+  }
+  return addons
 }

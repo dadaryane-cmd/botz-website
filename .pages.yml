@@ -316,7 +316,7 @@ components:
           - name: duration
             label: Contract length shown (months)
             type: number
-            description: One of 3, 6, 12.
+            description: One of 3, 6.
           - name: link
             label: Button
             component: button
@@ -494,7 +494,7 @@ components:
           - name: defaultDuration
             label: Contract length selected first (months)
             type: number
-            description: One of 3, 6, 12.
+            description: One of 3, 6.
           - name: lockCategory
             label: Show only this package group
             type: boolean
@@ -1307,19 +1307,16 @@ content:
                 label: "3 months"
                 type: number
               - name: m6
-                label: "6 months"
-                type: number
-              - name: m12
-                label: "12 months"
+                label: "6+ months"
                 type: number
           - name: oneTimePrice
-            label: One-time price (website creation)
+            label: One-time price (websites, Launch Month, Maps Setup)
             type: number
           - name: components
             label: Combines (bundles)
             type: select
             options:
-              values: [smm-start, smm-dominance, smm-gold, seo-fundamental, seo-local, seo-vision, seo-authority, local-boost, business-boost, ultra, website-creation]
+              values: [launch-month, smm-start, smm-gold, smm-full, maps-setup, seo-local, seo-vision, seo-authority, local-boost, local-growth, business-boost, website-landing, website-creation, website-plus]
               multiple: true
             readonly: true
           - name: contact
@@ -1347,6 +1344,9 @@ content:
             type: number
           - name: priceIsFrom
             label: "Price is a minimum (\"from\")"
+            type: boolean
+          - name: perMonth
+            label: Paid every month (e.g. ads management)
             type: boolean
           - name: units
             label: Items in the bundle
@@ -1421,7 +1421,7 @@ content:
             label: Package
             type: select
             options:
-              values: [smm-start, smm-dominance, smm-gold, seo-fundamental, seo-local, seo-vision, seo-authority, local-boost, business-boost, ultra, website-creation]
+              values: [launch-month, smm-start, smm-gold, smm-full, maps-setup, seo-local, seo-vision, seo-authority, local-boost, local-growth, business-boost, website-landing, website-creation, website-plus]
           - name: points
             label: Points
             type: number
@@ -1787,6 +1787,9 @@ content:
             component: line
           - name: monthsN
             label: Months n
+            component: line
+          - name: monthsOrMore
+            label: Months or more
             component: line
           - name: perMonth
             label: Per month

@@ -3,7 +3,7 @@
  * (name left, price right), with the shortest contract's rate crossed out to show the saving.
  * One-time packages (website creation) get their own line below the table.
  */
-import { DEFAULT_CONTRACT_LENGTH, PACKAGE_CATEGORIES } from '../../config.js'
+import { CONTRACT_LENGTHS, DEFAULT_CONTRACT_LENGTH, PACKAGE_CATEGORIES } from '../../config.js'
 import { catalog } from '../../content/index.js'
 import { h } from '../../lib/dom.js'
 import { formatAmd, formatMonths } from '../../lib/format.js'
@@ -16,7 +16,7 @@ import { button, heading, lead, section } from './section.js'
 
 export function renderPackagePreview(config) {
   const categories = config.categories?.length ? config.categories : PACKAGE_CATEGORIES
-  const months = config.duration ?? 12
+  const months = config.duration ?? CONTRACT_LENGTHS.at(-1)
   const packages = catalog.packages.filter((pkg) => categories.includes(pkg.category))
   const monthly = packages.filter(isRecurring)
   const oneTime = packages.filter((pkg) => !isRecurring(pkg))

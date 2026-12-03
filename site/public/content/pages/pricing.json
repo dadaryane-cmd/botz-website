@@ -25,9 +25,9 @@
         "ru": "Прозрачные цены на *SMM, SEO и сайты*"
       },
       "subheading": {
-        "hy": "Որքան երկար է պայմանագիրը, այնքան ցածր է ամսական գինը։ Համեմատեք փաթեթները, ավելացրեք լրացուցիչ ծառայություններ և միանգամից տեսեք արժեքը։",
-        "en": "The longer the contract, the lower the monthly price. Compare the packages, add extras and see the cost straight away.",
-        "ru": "Чем дольше договор, тем ниже цена в месяц. Сравните пакеты, добавьте дополнительные услуги и сразу увидите стоимость."
+        "hy": "Փորձեք մեզ մեկ ամիս կամ սկսեք երեք ամսից։ Համեմատեք փաթեթները, ավելացրեք լրացուցիչ ծառայություններ և միանգամից տեսեք արժեքը։",
+        "en": "Try us for one month, or start with three. Compare the packages, add extras and see the cost straight away.",
+        "ru": "Попробуйте нас один месяц или начните сразу с трёх. Сравните пакеты, добавьте дополнительные услуги и сразу увидите стоимость."
       },
       "buttons": [
         {
@@ -86,9 +86,9 @@
         "ru": "Сравните цены по сроку договора"
       },
       "intro": {
-        "hy": "Ամսական գինը յուրաքանչյուր ժամկետի համար։ Ավելի երկար պայմանագրերն ամսական ավելի մատչելի են։",
-        "en": "The monthly price for each contract length. Longer agreements cost less per month.",
-        "ru": "Цена в месяц для каждого срока. Чем дольше договор, тем ниже ежемесячная оплата."
+        "hy": "Ամսական գինը 3 ամսվա և 6 ու ավելի ամսվա պայմանագրի համար։ Սոցցանցերի փաթեթներում 6 ամիս և ավելի երկար պայմանագիրն ամսական ավելի էժան է։",
+        "en": "The monthly price on a 3-month contract and on one of 6 months or more. For social media, 6 months or more costs less per month.",
+        "ru": "Цена в месяц при договоре на 3 месяца и от 6 месяцев. В пакетах для соцсетей договор от 6 месяцев обходится дешевле в месяц."
       },
       "categories": [
         "smm",
@@ -164,9 +164,9 @@
             "ru": "Почему минимальный срок договора — 3 месяца?"
           },
           "answer": {
-            "hy": "Սոցցանցերը և որոնումը ժամանակ են պահանջում։ Առաջին ամիսը գնում է ձեր բիզնեսին ծանոթանալուն, կարգավորումներին և առաջին բովանդակությանը, իսկ արդյունքները սովորաբար երևում են երկրորդ-երրորդ ամսից։ Երեք ամիսը ամենակարճ ժամկետն է, որում կարող ենք ցույց տալ իրական արդյունք։ Դեռ վստա՞հ չեք։ Սկսեք անվճար մարքեթինգային աուդիտից։ SEO Foundation-ը և կայքերը միանվագ նախագծեր են՝ առանց պայմանագրի։",
-            "en": "Social media and search take time. The first month goes into getting to know your business, setting things up and the first content, and results usually show from the second or third month. Three months is the shortest time in which we can show you real results. Not sure yet? Start with a free marketing audit. SEO Foundation and websites are one-time projects, with no contract.",
-            "ru": "Соцсети и поиск требуют времени. Первый месяц уходит на знакомство с вашим бизнесом, настройку и первый контент, а результаты обычно видны со второго-третьего месяца. Три месяца — самый короткий срок, за который мы можем показать реальный результат. Пока не уверены? Начните с бесплатного маркетингового аудита. SEO Foundation и сайты — разовые проекты, без договора."
+            "hy": "Սոցցանցերը և որոնումը ժամանակ են պահանջում։ Առաջին ամիսը գնում է ձեր բիզնեսին ծանոթանալուն, կարգավորումներին և առաջին բովանդակությանը, իսկ արդյունքները սովորաբար երևում են երկրորդ-երրորդ ամսից։ Երեք ամիսը ամենակարճ ժամկետն է, որում կարող ենք ցույց տալ իրական արդյունք։ Դեռ վստա՞հ չեք։ Սկսեք անվճար մարքեթինգային աուդիտից։ Չե՞ք ցանկանում միանգամից երեք ամիս։ Մեկնարկային ամիսը մեկ ամիս է՝ միանվագ վճարով և առանց պայմանագրի։ Քարտեզների կարգավորումը և կայքերը նույնպես միանվագ նախագծեր են։",
+            "en": "Social media and search take time. The first month goes into getting to know your business, setting things up and the first content, and results usually show from the second or third month. Three months is the shortest time in which we can show you real results. Not sure yet? Start with a free marketing audit. Not ready for three months? Launch Month is one month, paid once, with no contract. Maps Setup and websites are one-time projects too.",
+            "ru": "Соцсети и поиск требуют времени. Первый месяц уходит на знакомство с вашим бизнесом, настройку и первый контент, а результаты обычно видны со второго-третьего месяца. Три месяца — самый короткий срок, за который мы можем показать реальный результат. Пока не уверены? Начните с бесплатного маркетингового аудита. Не готовы сразу на три месяца? Месяц запуска — это один месяц с разовой оплатой, без договора. Настройка карт и сайты — тоже разовые проекты."
           },
           "openByDefault": false
         },

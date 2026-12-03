@@ -229,46 +229,19 @@
         {
           "value": "m6",
           "label": {
-            "hy": "6 ամիս",
-            "en": "6 months",
-            "ru": "6 месяцев"
+            "hy": "6 ամիս և ավելի",
+            "en": "6 months or more",
+            "ru": "6 месяцев и больше"
           },
           "months": 6
-        },
-        {
-          "value": "m12",
-          "label": {
-            "hy": "12 ամիս",
-            "en": "12 months",
-            "ru": "12 месяцев"
-          },
-          "months": 12
         }
       ]
     }
   ],
   "rules": [
     {
-      "key": "social-start",
-      "packageKey": "smm-start",
-      "points": 2,
-      "when": [
-        {
-          "question": "goal",
-          "values": [
-            "social"
-          ]
-        }
-      ],
-      "reason": {
-        "hy": "Ցանկանում եք կայուն ներկայություն սոցցանցերում։",
-        "en": "You want a steady social presence.",
-        "ru": "Вам нужно стабильное присутствие в соцсетях."
-      }
-    },
-    {
-      "key": "social-dominance",
-      "packageKey": "smm-dominance",
+      "key": "social-growth",
+      "packageKey": "smm-gold",
       "points": 3,
       "when": [
         {
@@ -279,14 +252,14 @@
         }
       ],
       "reason": {
-        "hy": "Ուժեղ կրեատիվ ուղղություն՝ սոցցանցերում կայուն աճի համար։",
-        "en": "Strong creative direction for steady social growth.",
-        "ru": "Сильная креативная концепция для стабильного роста в соцсетях."
+        "hy": "Ամսական նկարահանումները ձեր էջին տալիս են ձեր աշխատանքի իրական լուսանկարներ և Reels։",
+        "en": "Monthly shoots give your page real photos and Reels of your work.",
+        "ru": "Съёмки каждый месяц дают странице настоящие фото и Reels вашей работы."
       }
     },
     {
-      "key": "social-gold",
-      "packageKey": "smm-gold",
+      "key": "social-basic",
+      "packageKey": "smm-start",
       "points": 2,
       "when": [
         {
@@ -297,16 +270,41 @@
         }
       ],
       "reason": {
-        "hy": "Սոցցանցերի ամբողջական սպասարկում մի քանի հարթակում։",
-        "en": "Full-service social media across several platforms.",
-        "ru": "Полный сервис в соцсетях на нескольких платформах."
+        "hy": "Ակտիվ և կոկիկ էջ՝ ամենացածր ամսական գնով։",
+        "en": "An active, tidy page at the lowest monthly price.",
+        "ru": "Активная, аккуратная страница по самой низкой цене в месяц."
       }
     },
     {
-      "key": "new-start",
-      "packageKey": "smm-start",
-      "points": 2,
+      "key": "social-full",
+      "packageKey": "smm-full",
+      "points": 1,
       "when": [
+        {
+          "question": "goal",
+          "values": [
+            "social"
+          ]
+        }
+      ],
+      "reason": {
+        "hy": "Նկարահանման ամբողջական օր ամեն ամիս և գովազդ ոչ միայն Meta-ում։",
+        "en": "A full shoot day every month, and ads beyond Meta.",
+        "ru": "Полный съёмочный день каждый месяц и реклама не только в Meta."
+      }
+    },
+    {
+      "key": "new-launch",
+      "packageKey": "launch-month",
+      "points": 4,
+      "when": [
+        {
+          "question": "goal",
+          "values": [
+            "social",
+            "both"
+          ]
+        },
         {
           "question": "social",
           "values": [
@@ -316,16 +314,47 @@
         }
       ],
       "reason": {
-        "hy": "SMM Start-ը զրոյից ստեղծում է կայուն ռիթմ։",
-        "en": "SMM Start builds a consistent rhythm from the ground up.",
-        "ru": "SMM Start выстраивает стабильный ритм с нуля."
+        "hy": "Փորձեք մեզ մեկ ամիս՝ միանվագ վճարով, նախքան երկար պայմանագիրը։",
+        "en": "Try us for one month, paid once, before a longer contract.",
+        "ru": "Попробуйте нас один месяц с разовой оплатой, прежде чем подписывать долгий договор."
+      }
+    },
+    {
+      "key": "new-basic",
+      "packageKey": "smm-start",
+      "points": 1,
+      "when": [
+        {
+          "question": "goal",
+          "values": [
+            "social"
+          ]
+        },
+        {
+          "question": "social",
+          "values": [
+            "none",
+            "irregular"
+          ]
+        }
+      ],
+      "reason": {
+        "hy": "SMM Basic-ը զրոյից ստեղծում է կայուն ռիթմ։",
+        "en": "SMM Basic builds a steady rhythm from the ground up.",
+        "ru": "SMM Basic выстраивает стабильный ритм с нуля."
       }
     },
     {
       "key": "active-grow",
-      "packageKey": "smm-dominance",
+      "packageKey": "smm-gold",
       "points": 1,
       "when": [
+        {
+          "question": "goal",
+          "values": [
+            "social"
+          ]
+        },
         {
           "question": "social",
           "values": [
@@ -340,10 +369,40 @@
       }
     },
     {
-      "key": "photo",
-      "packageKey": "smm-dominance",
+      "key": "own-material",
+      "packageKey": "smm-start",
       "points": 2,
       "when": [
+        {
+          "question": "goal",
+          "values": [
+            "social"
+          ]
+        },
+        {
+          "question": "production",
+          "values": [
+            "none"
+          ]
+        }
+      ],
+      "reason": {
+        "hy": "Ունեք ձեր լուսանկարներն ու տեսանյութերը, և մենք էջը վարում ենք դրանցով։",
+        "en": "You have your own photos and video, so we run the page with them.",
+        "ru": "У вас есть свои фото и видео, и мы ведём страницу с ними."
+      }
+    },
+    {
+      "key": "photo",
+      "packageKey": "smm-gold",
+      "points": 2,
+      "when": [
+        {
+          "question": "goal",
+          "values": [
+            "social"
+          ]
+        },
         {
           "question": "production",
           "values": [
@@ -352,87 +411,57 @@
         }
       ],
       "reason": {
-        "hy": "Նախատեսված է կանոնավոր արտադրական աջակցության կարիք ունեցող բրենդների համար։",
-        "en": "Built for brands that need regular production support.",
-        "ru": "Для брендов, которым нужен регулярный продакшн."
+        "hy": "Ամսական կես օրվա նկարահանումը տալիս է լուսանկարների նոր շարք։",
+        "en": "A half-day shoot every month gives you a fresh photo set.",
+        "ru": "Съёмка на полдня каждый месяц даёт свежий фотосет."
       }
     },
     {
       "key": "video",
       "packageKey": "smm-gold",
-      "points": 3,
-      "when": [
-        {
-          "question": "production",
-          "values": [
-            "video"
-          ]
-        }
-      ],
-      "reason": {
-        "hy": "SMM Max-ը մեր ամենաամբողջական SMM փաթեթն է։",
-        "en": "SMM Max is our most complete social media package.",
-        "ru": "SMM Max — наш самый полный SMM-пакет."
-      }
-    },
-    {
-      "key": "video-ultra",
-      "packageKey": "ultra",
-      "points": 1,
-      "when": [
-        {
-          "question": "production",
-          "values": [
-            "video"
-          ]
-        },
-        {
-          "question": "goal",
-          "values": [
-            "both"
-          ]
-        }
-      ],
-      "reason": {
-        "hy": "Ամբողջական SMM և որոնում մեկ փաթեթում։",
-        "en": "Full-scale social and search in one plan.",
-        "ru": "Полный SMM и поиск в одном плане."
-      }
-    },
-    {
-      "key": "search-fundamental",
-      "packageKey": "seo-fundamental",
       "points": 2,
       "when": [
         {
           "question": "goal",
           "values": [
-            "search"
+            "social"
+          ]
+        },
+        {
+          "question": "production",
+          "values": [
+            "video"
           ]
         }
       ],
       "reason": {
-        "hy": "Տեխնիկական հիմքը որոնման մեջ առաջին քայլն է։",
-        "en": "A technical foundation is the first step in search.",
-        "ru": "Технический фундамент — первый шаг в поиске."
+        "hy": "Ամեն ամիս 6 նկարահանված և մոնտաժված Reel։",
+        "en": "6 shot and edited Reels every month.",
+        "ru": "6 снятых и смонтированных Reels каждый месяц."
       }
     },
     {
-      "key": "search-vision",
-      "packageKey": "seo-vision",
-      "points": 3,
+      "key": "video-full",
+      "packageKey": "smm-full",
+      "points": 2,
       "when": [
         {
           "question": "goal",
           "values": [
-            "search"
+            "social"
+          ]
+        },
+        {
+          "question": "production",
+          "values": [
+            "video"
           ]
         }
       ],
       "reason": {
-        "hy": "Կանոնավոր բովանդակությունն ընդլայնում է այն որոնումները, որտեղ հայտնվում եք։",
-        "en": "Regular content widens the searches you appear for.",
-        "ru": "Регулярный контент расширяет круг запросов, где вы появляетесь."
+        "hy": "Ամսական նկարահանման ամբողջական օրը տալիս է 8 Reel։",
+        "en": "A full shoot day a month gives you 8 Reels.",
+        "ru": "Полный съёмочный день в месяц — это 8 Reels."
       }
     },
     {
@@ -448,15 +477,75 @@
         }
       ],
       "reason": {
-        "hy": "Մոտակա հաճախորդները ձեզ կգտնեն Google Maps-ում և որոնման մեջ։",
-        "en": "Customers nearby find you on Google Maps and in search.",
-        "ru": "Клиенты поблизости найдут вас в Google Картах и в поиске."
+        "hy": "Մոտակա հաճախորդները ձեզ կգտնեն Google-ի և Յանդեքսի քարտեզներում։",
+        "en": "Customers nearby find you on Google Maps and Yandex Maps.",
+        "ru": "Клиенты поблизости найдут вас в Google Картах и Яндекс Картах."
+      }
+    },
+    {
+      "key": "search-maps",
+      "packageKey": "maps-setup",
+      "points": 2,
+      "when": [
+        {
+          "question": "goal",
+          "values": [
+            "search"
+          ]
+        }
+      ],
+      "reason": {
+        "hy": "Սկսեք Google-ի, Յանդեքսի և 2GIS-ի էջերի միանվագ կարգավորումից։",
+        "en": "Start with a one-time setup of your Google, Yandex and 2GIS listings.",
+        "ru": "Начните с разовой настройки карточек в Google, Яндексе и 2GIS."
+      }
+    },
+    {
+      "key": "search-growth",
+      "packageKey": "seo-vision",
+      "points": 2,
+      "when": [
+        {
+          "question": "goal",
+          "values": [
+            "search"
+          ]
+        }
+      ],
+      "reason": {
+        "hy": "Կանոնավոր բովանդակությունն ընդլայնում է այն որոնումները, որտեղ հայտնվում եք։",
+        "en": "Regular content widens the searches you appear for.",
+        "ru": "Регулярный контент расширяет круг запросов, где вы появляетесь."
+      }
+    },
+    {
+      "key": "search-site-growth",
+      "packageKey": "seo-vision",
+      "points": 2,
+      "when": [
+        {
+          "question": "goal",
+          "values": [
+            "search"
+          ]
+        },
+        {
+          "question": "website",
+          "values": [
+            "yes"
+          ]
+        }
+      ],
+      "reason": {
+        "hy": "Ձեր կայքը լավ է աշխատում, ուստի կարող է մրցել ավելի շատ որոնումներում։",
+        "en": "Your site works well, so it can compete for more searches.",
+        "ru": "Ваш сайт хорошо работает, поэтому может бороться за больше запросов."
       }
     },
     {
       "key": "search-authority",
       "packageKey": "seo-authority",
-      "points": 2,
+      "points": 1,
       "when": [
         {
           "question": "goal",
@@ -502,8 +591,8 @@
       }
     },
     {
-      "key": "search-no-site-seo",
-      "packageKey": "seo-fundamental",
+      "key": "search-no-site-maps",
+      "packageKey": "maps-setup",
       "points": 1,
       "when": [
         {
@@ -520,14 +609,14 @@
         }
       ],
       "reason": {
-        "hy": "SEO-ն կարող է սկսվել նոր կայքի հետ զուգահեռ։",
-        "en": "SEO can start alongside a new website.",
-        "ru": "SEO можно начать параллельно с созданием сайта."
+        "hy": "Հաճախորդները կարող են ձեզ գտնել քարտեզում նույնիսկ մինչև կայք ունենալը։",
+        "en": "Customers can find you on the map even before you have a website.",
+        "ru": "Клиенты найдут вас на карте даже до появления сайта."
       }
     },
     {
-      "key": "both-boost",
-      "packageKey": "business-boost",
+      "key": "both-local-growth",
+      "packageKey": "local-growth",
       "points": 4,
       "when": [
         {
@@ -538,27 +627,9 @@
         }
       ],
       "reason": {
-        "hy": "Մեկ համակարգված փաթեթ սոցցանցերի և որոնման համար։",
-        "en": "One coordinated plan for social and search.",
-        "ru": "Один согласованный план для соцсетей и поиска."
-      }
-    },
-    {
-      "key": "both-ultra",
-      "packageKey": "ultra",
-      "points": 3,
-      "when": [
-        {
-          "question": "goal",
-          "values": [
-            "both"
-          ]
-        }
-      ],
-      "reason": {
-        "hy": "Ամբողջական SMM և SEO՝ առաջնահերթ աջակցությամբ։",
-        "en": "Full-scale social and search with priority support.",
-        "ru": "Максимальный SMM и SEO с приоритетной поддержкой."
+        "hy": "Ամսական նկարահանումներ Instagram-ի համար և ձեր բիզնեսը քարտեզներում՝ մեկ պլանով։",
+        "en": "Monthly shoots for Instagram, and your business on the maps, in one plan.",
+        "ru": "Съёмки каждый месяц для Instagram и ваш бизнес на картах — в одном плане."
       }
     },
     {
@@ -580,6 +651,48 @@
       }
     },
     {
+      "key": "both-boost",
+      "packageKey": "business-boost",
+      "points": 2,
+      "when": [
+        {
+          "question": "goal",
+          "values": [
+            "both"
+          ]
+        }
+      ],
+      "reason": {
+        "hy": "Մեկ համակարգված փաթեթ սոցցանցերի և որոնման համար։",
+        "en": "One coordinated plan for social and search.",
+        "ru": "Один согласованный план для соцсетей и поиска."
+      }
+    },
+    {
+      "key": "both-site",
+      "packageKey": "business-boost",
+      "points": 3,
+      "when": [
+        {
+          "question": "goal",
+          "values": [
+            "both"
+          ]
+        },
+        {
+          "question": "website",
+          "values": [
+            "yes"
+          ]
+        }
+      ],
+      "reason": {
+        "hy": "Ձեր կայքը պատրաստ է ամբողջական SEO-ի՝ սոցցանցերի հետ միասին։",
+        "en": "Your website is ready for full SEO alongside social media.",
+        "ru": "Ваш сайт готов к полному SEO вместе с соцсетями."
+      }
+    },
+    {
       "key": "site",
       "packageKey": "website-creation",
       "points": 5,
@@ -595,6 +708,42 @@
         "hy": "Ցանկանում եք նոր կայք։",
         "en": "You want a new website.",
         "ru": "Вам нужен новый сайт."
+      }
+    },
+    {
+      "key": "site-landing",
+      "packageKey": "website-landing",
+      "points": 3,
+      "when": [
+        {
+          "question": "goal",
+          "values": [
+            "site"
+          ]
+        }
+      ],
+      "reason": {
+        "hy": "Եթե պետք է միայն մեկ էջ գովազդի համար, բավական է լենդինգը։",
+        "en": "If you only need one page to send ads to, a landing page is enough.",
+        "ru": "Если нужна только одна страница для рекламы, хватит лендинга."
+      }
+    },
+    {
+      "key": "site-plus",
+      "packageKey": "website-plus",
+      "points": 2,
+      "when": [
+        {
+          "question": "goal",
+          "values": [
+            "site"
+          ]
+        }
+      ],
+      "reason": {
+        "hy": "Ավելի շատ էջերի, երեք լեզվի, բլոգի կամ առցանց ամրագրման համար։",
+        "en": "For more pages, three languages, a blog or online booking.",
+        "ru": "Для большего числа страниц, трёх языков, блога или онлайн-записи."
       }
     },
     {

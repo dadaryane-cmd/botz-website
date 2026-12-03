@@ -11,7 +11,10 @@ export const findAddon = (catalog, key) => catalog.addons.find((addon) => addon.
 export const availableLengths = (pkg) =>
   CONTRACT_LENGTHS.filter((months) => typeof pkg.prices?.[`m${months}`] === 'number')
 
-/** Monthly packages have prices per contract length; website creation has a `oneTimePrice` instead. */
+/**
+ * Monthly packages have prices per contract length; one-time packages (websites, Launch Month,
+ * Maps Setup) have a `oneTimePrice` instead.
+ */
 export const isRecurring = (pkg) => availableLengths(pkg).length > 0
 
 /**
@@ -50,6 +53,18 @@ export function shortPrice(pkg, months) {
 }
 
 /**
+ * One add-on in a quote. Most are paid once; a monthly one (`perMonth`, such as ads management)
+ * is paid every month of the contract, so its `total` covers `months`.
+ */
+function addonLine(addon, quantity, months) {
+  const amount = addon.price * quantity
+  if (!addon.perMonth) return { addon, quantity, monthly: null, months: null, total: amount }
+  return { addon, quantity, monthly: amount, months, total: amount * months }
+}
+
+const sumOfTotals = (lines) => lines.reduce((sum, line) => sum + line.total, 0)
+
+/**
  * Totals for a selection `{ packageKey, months, addons: { key: quantity } }`.
  * Unknown keys and quantities below 1 are ignored.
  */
@@ -61,16 +76,22 @@ export function quote(catalog, selection) {
   const addons = Object.entries(selection.addons ?? {})
     .map(([key, quantity]) => ({ addon: findAddon(catalog, key), quantity }))
     .filter(({ addon, quantity }) => addon && quantity >= 1)
-    .map(({ addon, quantity }) => ({ addon, quantity, total: addon.price * quantity }))
+    .map(({ addon, quantity }) => addonLine(addon, quantity, selection.months))
+  const monthlyAddons = addons.filter((line) => line.monthly !== null)
+  const oneTimeAddons = addons.filter((line) => line.monthly === null)
 
-  const oneTimeTotal = packageOneTime + addons.reduce((sum, line) => sum + line.total, 0)
+  const recurringTotal = (recurring?.total ?? 0) + sumOfTotals(monthlyAddons)
+  const oneTimeTotal = packageOneTime + sumOfTotals(oneTimeAddons)
   return {
     pkg,
     recurring,
     packageOneTime,
     addons,
+    monthlyAddons,
+    oneTimeAddons,
+    recurringTotal,
     oneTimeTotal,
-    total: (recurring?.total ?? 0) + oneTimeTotal,
+    total: recurringTotal + oneTimeTotal,
     // "From" prices make the total a minimum.
     isMinimum: addons.some(({ addon }) => addon.priceIsFrom),
     isEmpty: !pkg && addons.length === 0,

@@ -1,4 +1,7 @@
-/** One-time extras in the pricing tool, each with an add button or a quantity stepper. */
+/**
+ * Extras in the pricing tool, each with an add button or a quantity stepper. Most are paid once;
+ * a monthly one (ads management) is paid each month of the contract.
+ */
 import { MAX_ADDON_QUANTITY } from '../../config.js'
 import { catalog } from '../../content/index.js'
 import { h } from '../../lib/dom.js'
@@ -31,6 +34,7 @@ function setQuantity(addon, quantity) {
 function addonRow(addon, quantity) {
   const from = addon.priceIsFrom ? `${ui('pricing', 'from')} ` : ''
   const units = addon.units ? ` · ${ui('pricing', 'bundleUnits', { n: addon.units })}` : ''
+  const perMonth = addon.perMonth ? ` ${ui('pricing', 'perMonth')}` : ''
 
   return h(
     'li',
@@ -39,9 +43,29 @@ function addonRow(addon, quantity) {
       'div',
       null,
       h('strong', null, t(addon.name)),
-      h('span', { class: 'muted small' }, from, formatAmd(addon.price), units),
+      h('span', { class: 'muted small' }, from, formatAmd(addon.price), perMonth, units),
     ),
-    quantity ? stepper(addon, quantity) : addButton(addon),
+    addonControl(addon, quantity),
+  )
+}
+
+/** Add, then a quantity stepper; a monthly add-on is taken once, so it gets a remove button. */
+function addonControl(addon, quantity) {
+  if (!quantity) return addButton(addon)
+  if (addon.perMonth) return removeButton(addon)
+  return stepper(addon, quantity)
+}
+
+function removeButton(addon) {
+  return h(
+    'button',
+    {
+      type: 'button',
+      class: 'btn btn-secondary btn-small',
+      'data-key': `less-${addon.key}`,
+      onclick: () => setQuantity(addon, 0),
+    },
+    `✓ ${ui('pricing', 'remove')}`,
   )
 }
 

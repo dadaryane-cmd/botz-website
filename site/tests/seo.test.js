@@ -162,16 +162,22 @@ describe('schema.org', () => {
     const [smm] = servicesOf('smm')
     assert.equal(smm.url, `${site.url}ru/smm-prodvizhenie/#about-smm`)
     assert.equal(smm.provider['@id'], `${site.url}#organization`)
-    const start = smm.hasOfferCatalog.itemListElement[0]
-    assert.deepEqual(start.priceSpecification, {
+    const offer = (service, name) =>
+      service.hasOfferCatalog.itemListElement.find((item) => item.name === name)
+    assert.deepEqual(offer(smm, 'Basic').priceSpecification, {
       '@type': 'UnitPriceSpecification',
-      minPrice: 71000,
-      maxPrice: 79000,
+      minPrice: 79000,
+      maxPrice: 89000,
       priceCurrency: 'AMD',
       unitCode: 'MON',
     })
+    assert.deepEqual(offer(smm, 'Месяц запуска').priceSpecification, {
+      '@type': 'PriceSpecification',
+      minPrice: 99000,
+      priceCurrency: 'AMD',
+    })
     const [website] = servicesOf('website')
-    assert.equal(website.hasOfferCatalog.itemListElement[0].priceSpecification.minPrice, 299000)
+    assert.equal(offer(website, 'Сайт для бизнеса').priceSpecification.minPrice, 299000)
     // The Services page keeps the one service without a page of its own; it has no packages.
     const [strategy] = servicesOf('services')
     assert.equal(strategy.url, `${site.url}ru/uslugi/#strategy`)

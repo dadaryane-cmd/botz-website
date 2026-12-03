@@ -1,237 +1,278 @@
 {
   "packages": [
     {
-      "key": "smm-start",
+      "key": "launch-month",
       "category": "smm",
       "name": {
-        "hy": "Start",
-        "en": "Start",
-        "ru": "Start"
+        "hy": "Մեկնարկային ամիս",
+        "en": "Launch Month",
+        "ru": "Месяц запуска"
       },
       "tagline": {
-        "hy": "Սրճարանի, սրահի կամ խանութի համար, որը ցանկանում է պրոֆեսիոնալ Instagram առանց աշխատող վարձելու։ Ամսական 8 գրառում և 8 սթորի։",
-        "en": "For a café, salon or shop that wants a professional Instagram without hiring someone. 8 posts and 8 stories a month.",
-        "ru": "Для кафе, салона или магазина, которым нужен профессиональный Instagram без своего сотрудника. 8 постов и 8 сторис в месяц."
+        "hy": "Այն բիզնեսի համար, որը ցանկանում է նախ փորձել մեզ՝ առանց երկար պայմանագրի։ Մեկ ամիս, միանվագ․ նկարահանում, գրառումներ, Reels և առաջին գովազդային արշավը։",
+        "en": "For a business that wants to try us before a longer contract. One month, paid once: a shoot, posts and Reels, and a first ad campaign.",
+        "ru": "Для бизнеса, который хочет сначала попробовать нас без долгого договора. Один месяц, разовая оплата: съёмка, посты, Reels и первая рекламная кампания."
       },
       "includes": [
         {
-          "hy": "Instagram-ի և Facebook-ի ամբողջական վարում",
-          "en": "Full Instagram and Facebook management",
-          "ru": "Полное ведение Instagram и Facebook"
+          "hy": "Էջի կարգավորում՝ bio, Highlights-ի շապիկներ և 3 ամրացված գրառում",
+          "en": "Profile cleanup: bio, highlight covers and 3 pinned posts",
+          "ru": "Оформление профиля: шапка, обложки Highlights и 3 закреплённых поста"
         },
         {
-          "hy": "Ամսական 8 հրապարակում",
-          "en": "8 posts per month",
-          "ru": "8 публикаций в месяц"
+          "hy": "Մեկ կես օրվա լուսանկարահանում և տեսանկարահանում",
+          "en": "One half-day photo and video shoot",
+          "ru": "Одна съёмка на полдня: фото и видео"
         },
         {
-          "hy": "Ամսական 8 սթորի",
-          "en": "8 stories per month",
-          "ru": "8 сторис в месяц"
+          "hy": "6 գրառում, 2 նկարահանված Reel և սթորիներ մեկ ամսվա համար",
+          "en": "6 posts, 2 shot Reels and stories for one month",
+          "ru": "6 постов, 2 снятых Reels и сторис на месяц"
         },
         {
-          "hy": "Բարձրորակ վիզուալ բովանդակություն՝ ստեղծված AI-ով",
-          "en": "High-quality AI-generated visual content",
-          "ru": "Качественный визуальный контент, созданный с помощью ИИ"
+          "hy": "Մեկ գովազդային արշավ Meta-ում (գովազդի բյուջեն վճարում եք դուք)",
+          "en": "One Meta ad campaign launched (you pay the ad spend)",
+          "ru": "Запуск одной рекламной кампании в Meta (рекламный бюджет оплачиваете вы)"
         },
         {
-          "hy": "Տեքստերի գրում (քոփիրայթինգ)",
-          "en": "Copywriting",
-          "ru": "Копирайтинг"
+          "hy": "Google Maps-ի և Յանդեքս Քարտեզների էջերի ստուգում",
+          "en": "A check of your Google Maps and Yandex Maps listings",
+          "ru": "Проверка карточек в Google Картах и Яндекс Картах"
         },
         {
-          "hy": "Հրապարակումների պլանավորում",
-          "en": "Content scheduling",
-          "ru": "Планирование публикаций"
-        },
-        {
-          "hy": "Գովազդի կառավարում սոցցանցերում (գովազդային բյուջեով)",
-          "en": "Social media ads management (with an ad budget)",
-          "ru": "Ведение рекламы в соцсетях (при рекламном бюджете)"
-        },
-        {
-          "hy": "Ամսական հաշվետվություն",
-          "en": "Monthly report",
-          "ru": "Ежемесячный отчёт"
-        },
-        {
-          "hy": "Լրացուցիչ բոնուսներ հանդիպումից հետո",
-          "en": "Additional bonuses after our meeting",
-          "ru": "Дополнительные бонусы после встречи"
+          "hy": "Ամսվա վերջի հաշվետվություն՝ քանի հաղորդագրություն և զանգ եկավ",
+          "en": "End-of-month report: how many messages and calls came in",
+          "ru": "Отчёт в конце месяца: сколько пришло сообщений и звонков"
         }
       ],
       "note": {
-        "hy": "Լուսանկարներն ու տեսանյութերը կարող է տրամադրել հաճախորդը։",
-        "en": "Photo and video content may be supplied by the client.",
-        "ru": "Фото и видео может предоставить клиент."
+        "hy": "Մեկ բիզնեսին՝ մեկ անգամ, առանց նվազագույն ժամկետի։ Եթե 14 օրվա ընթացքում ընտրեք SMM Growth-ը, Մեկնարկային ամիսը կհաշվվի որպես դրա առաջին ամիսը։",
+        "en": "Once per business, with no minimum term. Choose SMM Growth within 14 days and Launch Month counts as its first month.",
+        "ru": "Один раз для одного бизнеса, без минимального срока. Если в течение 14 дней выберете SMM Growth, Месяц запуска засчитается как его первый месяц."
       },
-      "prices": {
-        "m3": 79000,
-        "m6": 75000,
-        "m12": 71000
-      },
+      "oneTimePrice": 99000,
       "recommended": false,
       "contact": "mariam"
     },
     {
-      "key": "smm-dominance",
+      "key": "smm-start",
       "category": "smm",
       "name": {
-        "hy": "Pro",
-        "en": "Pro",
-        "ru": "Pro"
+        "hy": "Basic",
+        "en": "Basic",
+        "ru": "Basic"
       },
       "tagline": {
-        "hy": "Այն բիզնեսի համար, որը ցանկանում է առանձնանալ և նոր հաճախորդներ գտնել Instagram-ում։ Ավելի շատ գրառումներ, Reels և կրեատիվ գաղափար։",
-        "en": "For a business that wants to stand out and win new customers on Instagram. More posts, Reels and a creative idea behind them.",
-        "ru": "Для бизнеса, который хочет выделяться и находить новых клиентов в Instagram. Больше публикаций, Reels и креативная идея."
+        "hy": "Փոքր բիզնեսի համար, որը կարող է նկարել հեռախոսով և ուզում է ակտիվ ու կոկիկ էջ։ Դուք ուղարկում եք լուսանկարները, մենք վարում ենք էջը։",
+        "en": "For a small business that can film on a phone and wants an active, tidy page. You send the photos, we run the page.",
+        "ru": "Для небольшого бизнеса, который может снимать на телефон и хочет активную, аккуратную страницу. Вы присылаете фото, мы ведём страницу."
       },
       "includes": [
         {
-          "hy": "SMM Start-ի ամբողջ ծավալը՝ ամսական 10 հրապարակում և 10 սթորի",
-          "en": "Everything in SMM Start, upgraded to 10 posts and 10 stories per month",
-          "ru": "Всё из SMM Start, но 10 публикаций и 10 сторис в месяц"
+          "hy": "Instagram և Facebook",
+          "en": "Instagram and Facebook",
+          "ru": "Instagram и Facebook"
         },
         {
-          "hy": "Գրաֆիկական դիզայն",
-          "en": "Graphic design",
-          "ru": "Графический дизайн"
+          "hy": "Ամսական 8 գրառում և 12 սթորի (շաբաթական 3)",
+          "en": "8 posts and 12 stories per month (3 a week)",
+          "ru": "8 постов и 12 сторис в месяц (3 в неделю)"
         },
         {
-          "hy": "Բովանդակային պլան և ռազմավարություն",
-          "en": "Content plan and strategy",
-          "ru": "Контент-план и стратегия"
+          "hy": "Ամսական 2 Reel՝ ձեր հեռախոսով նկարածից (մենք ասում ենք՝ ինչ նկարել)",
+          "en": "2 Reels a month, edited from your phone footage (we tell you what to film)",
+          "ru": "2 Reels в месяц из ваших видео с телефона (подскажем, что снять)"
         },
         {
-          "hy": "Ամսական հաշվետվություն և ռազմավարության վերանայում երեք ամիսը մեկ",
-          "en": "Monthly report and a strategy review every 3 months",
-          "ru": "Ежемесячный отчёт и пересмотр стратегии раз в три месяца"
+          "hy": "Դիզայն ձեր իրական լուսանկարներով․ դեմքերը, ինտերիերը և «առաջ/հետո» նկարները երբեք AI-ով չեն ստեղծվում",
+          "en": "Design with your real photos: faces, interiors and before-and-after shots are never AI-made",
+          "ru": "Дизайн на ваших настоящих фото: лица, интерьеры и снимки «до и после» никогда не создаются ИИ"
         },
         {
-          "hy": "Story Highlights-ի ձևավորում",
-          "en": "Story Highlights design",
-          "ru": "Оформление актуальных сторис (Highlights)"
+          "hy": "Տեքստեր հայերեն և ռուսերեն",
+          "en": "Captions in Armenian and Russian",
+          "ru": "Тексты на армянском и русском"
         },
         {
-          "hy": "Reels-ի կամ կարճ տեսանյութերի մոնտաժ",
-          "en": "Reels or short-form video editing",
-          "ru": "Монтаж Reels и коротких видео"
+          "hy": "Meta-ի գովազդի կարգավորում և 1 արշավի ամսական ստուգում",
+          "en": "Meta ad setup and a monthly check of 1 campaign",
+          "ru": "Настройка рекламы в Meta и ежемесячная проверка 1 кампании"
         },
         {
-          "hy": "Հրապարակումների շտապ խմբագրում",
-          "en": "Emergency post editing",
-          "ru": "Срочное редактирование публикаций"
+          "hy": "Ամսական մեկ էջանոց հաշվետվություն՝ հաղորդագրություններ, զանգեր և մեկ հաղորդագրության արժեքը",
+          "en": "Monthly one-page report: messages, calls and cost per message",
+          "ru": "Ежемесячный отчёт на одну страницу: сообщения, звонки и цена одного сообщения"
         },
         {
-          "hy": "Լրացուցիչ բոնուսներ հանդիպումից հետո",
-          "en": "Additional bonuses after our meeting",
-          "ru": "Дополнительные бонусы после встречи"
+          "hy": "Մեկ փոփոխությունների շրջան, աշխատանք WhatsApp-ով",
+          "en": "One round of revisions; we work over WhatsApp",
+          "ru": "Один круг правок, общение в WhatsApp"
         }
       ],
-      "prices": {
-        "m3": 119000,
-        "m6": 113000,
-        "m12": 107000
+      "note": {
+        "hy": "Առանց նկարահանումների․ լուսանկարներն ու տեսանյութերը տրամադրում եք դուք։",
+        "en": "No shoots: the photos and video come from you.",
+        "ru": "Без съёмок: фото и видео присылаете вы."
       },
-      "recommended": true,
+      "prices": {
+        "m3": 89000,
+        "m6": 79000
+      },
+      "recommended": false,
       "contact": "mariam"
     },
     {
       "key": "smm-gold",
       "category": "smm",
       "name": {
-        "hy": "Max",
-        "en": "Max",
-        "ru": "Max"
+        "hy": "Growth",
+        "en": "Growth",
+        "ru": "Growth"
       },
       "tagline": {
-        "hy": "Այն բրենդի համար, որը ցանկանում է երևալ ամենուր։ Instagram, Facebook և TikTok, իսկ լուսանկարներն ու տեսանյութերը նկարում ենք մենք։",
-        "en": "For a brand that wants to be seen everywhere. Instagram, Facebook and TikTok, with our own photo and video shoots.",
-        "ru": "Для бренда, который хочет быть заметным везде. Instagram, Facebook и TikTok, с нашими фото- и видеосъёмками."
+        "hy": "Մաքրման ծառայությունների, գեղեցկության սրահների, սրճարանների և լվացքատների համար, որոնց հաճախորդները պետք է տեսնեն արդյունքը։ Ամեն ամիս նկարահանում ենք։",
+        "en": "For cleaning, beauty, cafés and laundries: any service whose customers need to see the result. We shoot every month.",
+        "ru": "Для клининга, салонов красоты, кафе и прачечных — любого сервиса, где клиент должен увидеть результат. Снимаем каждый месяц."
       },
       "includes": [
         {
-          "hy": "SMM Pro-ի ամբողջ ծավալը՝ ամսական 12–16 հրապարակում և 12–16 սթորի",
-          "en": "Everything in SMM Pro, upgraded to 12–16 posts and 12–16 stories per month",
-          "ru": "Всё из SMM Pro, но 12–16 публикаций и 12–16 сторис в месяц"
+          "hy": "Instagram և Facebook, իսկ Reels-ը նաև TikTok-ում",
+          "en": "Instagram and Facebook, with the Reels also on TikTok",
+          "ru": "Instagram и Facebook, Reels также в TikTok"
         },
         {
-          "hy": "Մի քանի հարթակների վարում՝ Instagram, Facebook և TikTok",
-          "en": "Management across Instagram, Facebook and TikTok",
-          "ru": "Ведение нескольких платформ: Instagram, Facebook и TikTok"
+          "hy": "Ամսական 12 գրառում և 20 սթորի (շաբաթական 5)",
+          "en": "12 posts and 20 stories per month (5 a week)",
+          "ru": "12 постов и 20 сторис в месяц (5 в неделю)"
         },
         {
-          "hy": "Լուսանկարահանում և տեսանկարահանում",
-          "en": "Photo and video shooting",
-          "ru": "Фото- и видеосъёмка"
+          "hy": "Ամսական մեկ կես օրվա նկարահանում՝ 6 նկարահանված և մոնտաժված Reel և լուսանկարների շարք",
+          "en": "One half-day shoot a month: 6 shot and edited Reels and a photo set",
+          "ru": "Одна съёмка на полдня в месяц: 6 снятых и смонтированных Reels и фотосет"
         },
         {
-          "hy": "Արդյունքների մոնիթորինգ և ամսական վերլուծություն",
-          "en": "Performance monitoring and monthly analytics",
-          "ru": "Мониторинг результатов и ежемесячная аналитика"
+          "hy": "Meta-ի գովազդի ամբողջական վարում՝ մշտական օպտիմալացում, A/B թեստեր և ռեթարգեթինգ",
+          "en": "Full Meta ads management: ongoing optimisation, A/B tests and retargeting",
+          "ru": "Полное ведение рекламы в Meta: постоянная оптимизация, A/B-тесты и ретаргетинг"
         },
         {
-          "hy": "Աճի օպտիմալացում և առաջարկություններ",
-          "en": "Growth optimisation and recommendations",
-          "ru": "Оптимизация роста и рекомендации"
+          "hy": "Մեկնաբանությունների վարում, հաղորդագրությունների արագ և ավտոմատ պատասխաններ",
+          "en": "Comment management, and quick and automatic replies to messages",
+          "ru": "Работа с комментариями, быстрые и автоматические ответы на сообщения"
+        },
+        {
+          "hy": "Տեքստեր հայերեն և ռուսերեն",
+          "en": "Captions in Armenian and Russian",
+          "ru": "Тексты на армянском и русском"
+        },
+        {
+          "hy": "Ամսական հաշվետվություն և 30 րոպեանոց զանգ",
+          "en": "Monthly report and a 30-minute call",
+          "ru": "Ежемесячный отчёт и 30-минутный созвон"
         }
       ],
       "prices": {
-        "m3": 179000,
-        "m6": 170000,
-        "m12": 161000
+        "m3": 159000,
+        "m6": 145000
+      },
+      "recommended": true,
+      "contact": "mariam"
+    },
+    {
+      "key": "smm-full",
+      "category": "smm",
+      "name": {
+        "hy": "Full Production",
+        "en": "Full Production",
+        "ru": "Full Production"
+      },
+      "tagline": {
+        "hy": "Կլինիկաների, անշարժ գույքի և պրեմիում կամ մի քանի մասնաճյուղ ունեցող բիզնեսների համար։ Ամեն ամիս՝ նկարահանման ամբողջական օր և գովազդ ոչ միայն Meta-ում։",
+        "en": "For clinics, real estate and premium or multi-branch businesses. A full shoot day every month, and ads beyond Meta.",
+        "ru": "Для клиник, недвижимости, премиальных и сетевых бизнесов. Полный съёмочный день каждый месяц и реклама не только в Meta."
+      },
+      "includes": [
+        {
+          "hy": "Instagram, Facebook և TikTok՝ TikTok-ի համար առանձին բովանդակությամբ",
+          "en": "Instagram, Facebook and TikTok, with content made for TikTok",
+          "ru": "Instagram, Facebook и TikTok с отдельным контентом для TikTok"
+        },
+        {
+          "hy": "Ամսական 16 գրառում և մոտ 30 սթորի",
+          "en": "16 posts and about 30 stories per month",
+          "ru": "16 постов и около 30 сторис в месяц"
+        },
+        {
+          "hy": "Ամսական մեկ ամբողջական օրվա լուսանկարահանում և տեսանկարահանում՝ 8 Reel",
+          "en": "One full-day photo and video shoot a month: 8 Reels",
+          "ru": "Один полный день фото- и видеосъёмки в месяц: 8 Reels"
+        },
+        {
+          "hy": "Meta-ի գովազդ, ինչպես նաև Google-ի որոնման կամ TikTok-ի գովազդ",
+          "en": "Meta ads, plus Google Search or TikTok ads",
+          "ru": "Реклама в Meta, а также в поиске Google или в TikTok"
+        },
+        {
+          "hy": "Հայտերի հոսքի կարգավորում՝ ամրագրում WhatsApp-ով կամ Telegram-ով և ավտոմատ պատասխաններ",
+          "en": "Lead flow set up: booking over WhatsApp or Telegram, and automatic replies",
+          "ru": "Настройка потока заявок: запись через WhatsApp или Telegram и автоответы"
+        },
+        {
+          "hy": "Մրցակիցների վերլուծություն ամեն եռամսյակ",
+          "en": "Competitor review every quarter",
+          "ru": "Обзор конкурентов раз в квартал"
+        },
+        {
+          "hy": "Ամսական ռազմավարական հանդիպում",
+          "en": "Monthly strategy meeting",
+          "ru": "Ежемесячная встреча по стратегии"
+        },
+        {
+          "hy": "Տեքստեր հայերեն և ռուսերեն",
+          "en": "Captions in Armenian and Russian",
+          "ru": "Тексты на армянском и русском"
+        }
+      ],
+      "prices": {
+        "m3": 279000,
+        "m6": 255000
       },
       "recommended": false,
       "contact": "mariam"
     },
     {
-      "key": "seo-fundamental",
+      "key": "maps-setup",
       "category": "seo",
       "name": {
-        "hy": "Foundation",
-        "en": "Foundation",
-        "ru": "Foundation"
+        "hy": "Քարտեզների կարգավորում",
+        "en": "Maps Setup",
+        "ru": "Настройка карт"
       },
       "tagline": {
-        "hy": "Ցանկացած կայքի համար՝ նախքան SEO աշխատանքը սկսելը։ Միանվագ աշխատանք․ կշտկենք ձեր կայքը և Google Maps-ի էջը։",
-        "en": "For any website before SEO work begins. A one-time project: we fix your site and your Google Maps listing.",
-        "ru": "Для любого сайта перед началом SEO. Разовая работа: исправим сайт и карточку в Google Картах."
+        "hy": "Ցանկացած տեղական բիզնեսի համար․ հաճախորդները ձեզ գտնում են քարտեզում՝ ճիշտ ժամերով, լուսանկարներով և կարծիք թողնելու հեշտ ձևով։ Միանվագ։",
+        "en": "For every local business: customers find you on the map, with the right hours, photos and an easy way to leave a review. Paid once.",
+        "ru": "Для любого местного бизнеса: клиенты находят вас на карте с верными часами работы, фото и простым способом оставить отзыв. Разовая оплата."
       },
       "includes": [
         {
-          "hy": "SEO աուդիտ",
-          "en": "SEO audit",
-          "ru": "SEO-аудит"
+          "hy": "Google Business Profile, Յանդեքս Քարտեզներ և 2GIS",
+          "en": "Google Business Profile, Yandex Maps and 2GIS",
+          "ru": "Google Бизнес-профиль, Яндекс Карты и 2GIS"
         },
         {
-          "hy": "Բանալի բառերի հետազոտություն՝ մինչև 50 բառ",
-          "en": "Keyword research, up to 50 keywords",
-          "ru": "Подбор ключевых слов: до 50 запросов"
+          "hy": "Կատեգորիաներ, աշխատանքային ժամեր, լուսանկարներ և նկարագրություններ՝ հայերեն, ռուսերեն և անգլերեն",
+          "en": "Categories, opening hours, photos and descriptions in Armenian, Russian and English",
+          "ru": "Категории, часы работы, фото и описания на армянском, русском и английском"
         },
         {
-          "hy": "Տեխնիկական SEO շտկումներ",
-          "en": "Technical SEO fixes",
-          "ru": "Исправление технических ошибок SEO"
-        },
-        {
-          "hy": "Meta title-ի և description-ի օպտիմալացում",
-          "en": "Meta title and description optimisation",
-          "ru": "Оптимизация meta title и description"
-        },
-        {
-          "hy": "Google Business Profile-ի օպտիմալացում",
-          "en": "Google Business Profile optimisation",
-          "ru": "Оптимизация профиля Google Business"
-        },
-        {
-          "hy": "Գրավոր հաշվետվություն՝ ինչ գտանք, ինչ շտկեցինք և ինչ է հաջորդը",
-          "en": "A written report: what we found, what we fixed and what comes next",
-          "ru": "Письменный отчёт: что нашли, что исправили и что дальше"
+          "hy": "Կարծիք խնդրելու հղում և QR կոդ",
+          "en": "A link and a QR code that ask customers for a review",
+          "ru": "Ссылка и QR-код, чтобы просить клиентов об отзыве"
         }
       ],
+      "oneTimePrice": 49000,
       "recommended": false,
-      "contact": "edgar",
-      "oneTimePrice": 249000
+      "contact": "edgar"
     },
     {
       "key": "seo-local",
@@ -242,41 +283,35 @@
         "ru": "Local"
       },
       "tagline": {
-        "hy": "Մեկ հասցեով տեղական բիզնեսի համար՝ սրճարան, կլինիկա կամ սրահ։ Մոտակա հաճախորդները ձեզ գտնում են Google Maps-ում, և ամսական մեկ հոդված։",
-        "en": "For a local business with one location: a café, clinic or salon. Customers nearby find you on Google Maps, plus one article a month.",
-        "ru": "Для местного бизнеса с одним адресом: кафе, клиники или салона. Клиенты поблизости находят вас в Google Картах, плюс одна статья в месяц."
+        "hy": "Սրճարանի, սրահի, մաքրման ծառայության կամ լվացքատան համար․ մոտակա հաճախորդները ձեզ գտնում են Google-ի և Յանդեքսի քարտեզներում։",
+        "en": "For a café, salon, cleaning service or laundry: customers nearby find you on Google Maps and Yandex Maps.",
+        "ru": "Для кафе, салона, клининга или прачечной: клиенты поблизости находят вас в Google Картах и Яндекс Картах."
       },
       "includes": [
         {
-          "hy": "Google Business Profile-ի վարում՝ գրառումներ, լուսանկարներ և պատասխաններ կարծիքներին",
-          "en": "Google Business Profile upkeep: posts, photos and replies to reviews",
-          "ru": "Ведение профиля компании в Google: публикации, фото и ответы на отзывы"
+          "hy": "Քարտեզների վարում Google-ում և Յանդեքսում՝ շաբաթական գրառումներ, պատասխաններ կարծիքներին, նոր լուսանկարներ",
+          "en": "Maps upkeep on Google and Yandex: weekly posts, replies to reviews, new photos",
+          "ru": "Ведение карточек в Google и Яндексе: посты каждую неделю, ответы на отзывы, новые фото"
         },
         {
-          "hy": "Աջակցություն՝ հաճախորդներից ավելի շատ կարծիքներ ստանալու համար",
-          "en": "Help getting more reviews from your customers",
-          "ru": "Помощь в сборе отзывов от клиентов"
+          "hy": "Ձեր կայքի մինչև 3 կարևոր էջի շտկում ամեն ամիս",
+          "en": "Fixes to up to 3 key pages of your site each month",
+          "ru": "Доработка до 3 ключевых страниц сайта в месяц"
         },
         {
-          "hy": "Տեղական ցուցակներ և կատալոգներ",
-          "en": "Local listings and directories",
-          "ru": "Размещение в местных каталогах и справочниках"
+          "hy": "Մոտ 15 տեղական բանալի բառի դիրքերի հետևում",
+          "en": "Tracking of about 15 local keywords",
+          "ru": "Отслеживание около 15 местных ключевых запросов"
         },
         {
-          "hy": "Ամսական 1 SEO հոդված",
-          "en": "1 SEO article per month",
-          "ru": "1 SEO-статья в месяц"
-        },
-        {
-          "hy": "Ամսական հաշվետվություն",
-          "en": "Monthly report",
-          "ru": "Ежемесячный отчёт"
+          "hy": "Ամսական հաշվետվություն՝ զանգեր, երթուղու հարցումներ և սեղմումներ քարտեզներից",
+          "en": "Monthly report: calls, route requests and clicks from the maps",
+          "ru": "Ежемесячный отчёт: звонки, построения маршрута и переходы с карт"
         }
       ],
       "prices": {
-        "m3": 129000,
-        "m6": 123000,
-        "m12": 116000
+        "m3": 99000,
+        "m6": 99000
       },
       "recommended": false,
       "contact": "edgar"
@@ -285,56 +320,50 @@
       "key": "seo-vision",
       "category": "seo",
       "name": {
-        "hy": "Pro",
-        "en": "Pro",
-        "ru": "Pro"
+        "hy": "Growth",
+        "en": "Growth",
+        "ru": "Growth"
       },
       "tagline": {
-        "hy": "Այն բիզնեսի համար, որը ցանկանում է ամեն ամիս ավելի շատ հաճախորդներ Google-ից։ Ամսական երկու օգտակար հոդված, որոնք այցելուներ են բերում ձեր կայք։",
-        "en": "For a business that wants more customers from Google every month. Two helpful articles a month that bring visitors to your site.",
-        "ru": "Для бизнеса, который хочет каждый месяц больше клиентов из Google. Две полезные статьи в месяц, которые приводят людей на сайт."
+        "hy": "Կլինիկաների, անշարժ գույքի և իրական կայք ունեցող ծառայությունների համար, որոնց հաճախորդները փնտրում են Google-ում։",
+        "en": "For clinics, real estate and service firms with a real website, whose customers search on Google.",
+        "ru": "Для клиник, недвижимости и сервисных компаний с полноценным сайтом, чьи клиенты ищут в Google."
       },
       "includes": [
         {
-          "hy": "SEO Local-ի ամբողջ ծավալը և ընդլայնված հետազոտություն՝ 51+ բանալի բառ",
-          "en": "Everything in SEO Local, with expanded keyword research: 51+ keywords",
-          "ru": "Всё из SEO Local и расширенный подбор: 51+ ключевых слов"
+          "hy": "Ամեն ինչ SEO Local-ից, գումարած տեխնիկական SEO",
+          "en": "Everything in SEO Local, plus technical SEO",
+          "ru": "Всё из SEO Local плюс техническое SEO"
         },
         {
-          "hy": "Բովանդակային ռազմավարություն",
-          "en": "Content strategy",
-          "ru": "Контент-стратегия"
+          "hy": "Ամբողջ կայքի էջերի օպտիմալացում",
+          "en": "On-page work across the whole site",
+          "ru": "Оптимизация страниц всего сайта"
         },
         {
-          "hy": "Ամսական 2 SEO հոդված",
-          "en": "2 SEO articles per month",
-          "ru": "2 SEO-статьи в месяц"
+          "hy": "Ամսական 2 հոդված՝ հայերեն կամ ռուսերեն",
+          "en": "2 articles a month, in Armenian or Russian",
+          "ru": "2 статьи в месяц на армянском или русском"
         },
         {
-          "hy": "Ներքին հղումների օպտիմալացում",
-          "en": "Internal linking optimisation",
-          "ru": "Оптимизация внутренней перелинковки"
+          "hy": "Google Search Console և Յանդեքս Վեբմաստեր",
+          "en": "Google Search Console and Yandex Webmaster",
+          "ru": "Google Search Console и Яндекс Вебмастер"
         },
         {
-          "hy": "Տեղական SEO հիշատակումներ (citations)",
-          "en": "Local SEO citations",
-          "ru": "Локальные SEO-упоминания (ситации)"
+          "hy": "Հղումների հիմնական կառուցում",
+          "en": "Basic link building",
+          "ru": "Базовое наращивание ссылок"
         },
         {
-          "hy": "Մրցակիցների խորացված վերլուծություն",
-          "en": "Advanced competitor analysis",
-          "ru": "Углублённый анализ конкурентов"
-        },
-        {
-          "hy": "Ամսական SEO խորհրդատվություն",
-          "en": "Monthly SEO consultation",
-          "ru": "Ежемесячная SEO-консультация"
+          "hy": "Մոտ 40 բանալի բառի դիրքերի հետևում",
+          "en": "Tracking of about 40 keywords",
+          "ru": "Отслеживание около 40 ключевых запросов"
         }
       ],
       "prices": {
-        "m3": 349000,
-        "m6": 332000,
-        "m12": 314000
+        "m3": 229000,
+        "m6": 229000
       },
       "recommended": true,
       "contact": "edgar"
@@ -343,61 +372,45 @@
       "key": "seo-authority",
       "category": "seo",
       "name": {
-        "hy": "Max",
-        "en": "Max",
-        "ru": "Max"
+        "hy": "Authority",
+        "en": "Authority",
+        "ru": "Authority"
       },
       "tagline": {
-        "hy": "Շատ մրցակիցներ ունեցող բիզնեսի համար, որը ցանկանում է լինել Google-ի առաջին տեղերում։ Ամսական վեց հոդված և հղումներ ձեր կայքին այլ կայքերից։",
-        "en": "For a business with strong competitors that wants to be near the top of Google. Six articles a month, and other websites linking to yours.",
-        "ru": "Для бизнеса с сильными конкурентами, который хочет быть в верхних строках Google. Шесть статей в месяц и ссылки на ваш сайт с других сайтов."
+        "hy": "Մրցակցային կլինիկաների, կառուցապատողների և մի քանի մասնաճյուղ ունեցող բրենդների համար, որոնք ցանկանում են առաջատար լինել Google-ում երեք լեզվով։",
+        "en": "For clinics with strong competitors, developers and multi-branch brands that want to lead Google in three languages.",
+        "ru": "Для клиник с сильными конкурентами, застройщиков и сетевых брендов, которые хотят быть первыми в Google на трёх языках."
       },
       "includes": [
         {
-          "hy": "SEO Pro-ի ամբողջ ծավալը և խորացված տեխնիկական SEO",
-          "en": "Everything in SEO Pro, plus advanced technical SEO",
-          "ru": "Всё из SEO Pro и продвинутое техническое SEO"
+          "hy": "Ամեն ինչ SEO Growth-ից՝ երեք լեզվով",
+          "en": "Everything in SEO Growth, in three languages",
+          "ru": "Всё из SEO Growth на трёх языках"
         },
         {
-          "hy": "Ամսական 6 SEO հոդված",
-          "en": "6 SEO articles per month",
-          "ru": "6 SEO-статей в месяц"
+          "hy": "Ամսական 4 հոդված",
+          "en": "4 articles a month",
+          "ru": "4 статьи в месяц"
         },
         {
-          "hy": "Հղումների ձեռքբերում և թվային PR",
-          "en": "Link building and digital PR",
-          "ru": "Наращивание ссылок и digital PR"
+          "hy": "Հղումների կառուցում",
+          "en": "Link building",
+          "ru": "Наращивание ссылок"
         },
         {
-          "hy": "Օպտիմալացում Google-ի AI Overview-ի համար",
-          "en": "AI Overview optimisation",
-          "ru": "Оптимизация под AI Overview в Google"
+          "hy": "Կայքի շտկումներ, որ այցելուներն ավելի հաճախ դառնան հաճախորդ",
+          "en": "Fixes that turn more visitors into customers",
+          "ru": "Доработки, чтобы больше посетителей становились клиентами"
         },
         {
-          "hy": "Schema նշագրման ներդրում",
-          "en": "Schema markup implementation",
-          "ru": "Внедрение микроразметки Schema"
-        },
-        {
-          "hy": "Կոնվերսիայի օպտիմալացման առաջարկություններ",
-          "en": "Conversion optimisation recommendations",
-          "ru": "Рекомендации по оптимизации конверсии"
-        },
-        {
-          "hy": "Մրցակիցների խորացված մոնիթորինգ",
-          "en": "Advanced competitor tracking",
-          "ru": "Расширенное отслеживание конкурентов"
-        },
-        {
-          "hy": "Առաջնահերթ աջակցություն",
-          "en": "Priority support",
-          "ru": "Приоритетная поддержка"
+          "hy": "Մրցակիցների վերլուծություն՝ ինչ հարցումներով են նրանք Google-ում, իսկ դուք՝ ոչ",
+          "en": "Competitor gap analysis: what they rank for and you don’t",
+          "ru": "Анализ конкурентов: по каким запросам они в Google, а вы нет"
         }
       ],
       "prices": {
-        "m3": 499000,
-        "m6": 474000,
-        "m12": 449000
+        "m3": 399000,
+        "m6": 399000
       },
       "recommended": false,
       "contact": "edgar"
@@ -406,20 +419,20 @@
       "key": "local-boost",
       "category": "bundle",
       "name": {
-        "hy": "Local",
-        "en": "Local",
-        "ru": "Local"
+        "hy": "Local Start",
+        "en": "Local Start",
+        "ru": "Local Start"
       },
       "tagline": {
-        "hy": "Փոքր տեղական բիզնեսի համար, որին պետք են և սոցցանցերը, և Google-ը։ SMM Start և SEO Local՝ մեկ պլանով, 10%-ով ավելի էժան, քան առանձին։",
-        "en": "For a small local business that wants both social media and Google. SMM Start and SEO Local on one plan, 10% cheaper than separately.",
-        "ru": "Для небольшого местного бизнеса, которому нужны и соцсети, и Google. SMM Start и SEO Local по одному плану, на 10% дешевле, чем по отдельности."
+        "hy": "Փոքր խանութի կամ սրահի համար, որին պետք է և ակտիվ էջ, և տեսանելիություն քարտեզներում։ SMM Basic և SEO Local՝ ավելի էժան, քան առանձին։",
+        "en": "For a small shop or salon that wants both an active page and a place on the maps. SMM Basic and SEO Local, for less than separately.",
+        "ru": "Для небольшого магазина или салона, которому нужны и активная страница, и место на картах. SMM Basic и SEO Local дешевле, чем по отдельности."
       },
       "includes": [
         {
-          "hy": "SMM Start-ի ամբողջ ծավալը",
-          "en": "Everything in SMM Start",
-          "ru": "Всё из SMM Start"
+          "hy": "SMM Basic-ի ամբողջ ծավալը",
+          "en": "Everything in SMM Basic",
+          "ru": "Всё из SMM Basic"
         },
         {
           "hy": "SEO Local-ի ամբողջ ծավալը",
@@ -433,9 +446,8 @@
         }
       ],
       "prices": {
-        "m3": 187000,
-        "m6": 178000,
-        "m12": 168000
+        "m3": 169000,
+        "m6": 169000
       },
       "recommended": false,
       "components": [
@@ -445,28 +457,69 @@
       "contact": "either"
     },
     {
-      "key": "business-boost",
+      "key": "local-growth",
       "category": "bundle",
       "name": {
-        "hy": "Pro",
-        "en": "Pro",
-        "ru": "Pro"
+        "hy": "Local Growth",
+        "en": "Local Growth",
+        "ru": "Local Growth"
       },
       "tagline": {
-        "hy": "Այն բիզնեսի համար, որը ցանկանում է, որ սոցցանցերն ու Google-ը վարի մեկ թիմ։ SMM Pro և SEO Pro՝ մեկ պլանով, 10%-ով ավելի էժան, քան առանձին։",
-        "en": "For a business that wants social media and Google handled by one team. SMM Pro and SEO Pro on one plan, 10% cheaper than separately.",
-        "ru": "Для бизнеса, которому нужны и соцсети, и Google от одной команды. SMM Pro и SEO Pro по одному плану, на 10% дешевле, чем по отдельности."
+        "hy": "Մաքրման ծառայությունների, սրահների և սրճարանների սովորական ընտրությունը՝ ամսական նկարահանում Instagram-ի համար և ձեր բիզնեսը քարտեզներում։ SMM Growth և SEO Local՝ ավելի էժան, քան առանձին։",
+        "en": "The usual choice for cleaning, beauty and cafés: a monthly shoot for Instagram, and your business on the maps. SMM Growth and SEO Local, for less than separately.",
+        "ru": "Обычный выбор для клининга, салонов и кафе: съёмка каждый месяц для Instagram и ваш бизнес на картах. SMM Growth и SEO Local дешевле, чем по отдельности."
       },
       "includes": [
         {
-          "hy": "SMM Pro-ի ամբողջ ծավալը",
-          "en": "Everything in SMM Pro",
-          "ru": "Всё из SMM Pro"
+          "hy": "SMM Growth-ի ամբողջ ծավալը",
+          "en": "Everything in SMM Growth",
+          "ru": "Всё из SMM Growth"
         },
         {
-          "hy": "SEO Pro-ի ամբողջ ծավալը",
-          "en": "Everything in SEO Pro",
-          "ru": "Всё из SEO Pro"
+          "hy": "SEO Local-ի ամբողջ ծավալը",
+          "en": "Everything in SEO Local",
+          "ru": "Всё из SEO Local"
+        },
+        {
+          "hy": "Մեկ թիմ և մեկ ամսական հաշվետվություն",
+          "en": "One team and one monthly report",
+          "ru": "Одна команда и один ежемесячный отчёт"
+        }
+      ],
+      "prices": {
+        "m3": 235000,
+        "m6": 235000
+      },
+      "recommended": true,
+      "components": [
+        "smm-gold",
+        "seo-local"
+      ],
+      "contact": "either"
+    },
+    {
+      "key": "business-boost",
+      "category": "bundle",
+      "name": {
+        "hy": "Full Growth",
+        "en": "Full Growth",
+        "ru": "Full Growth"
+      },
+      "tagline": {
+        "hy": "Կլինիկաների և անշարժ գույքի համար՝ սոցցանցեր ամսական նկարահանումներով և ամբողջական SEO մեկ թիմից։ SMM Growth և SEO Growth՝ ավելի էժան, քան առանձին։",
+        "en": "For clinics and real estate: social media with monthly shoots and full SEO from one team. SMM Growth and SEO Growth, for less than separately.",
+        "ru": "Для клиник и недвижимости: соцсети с ежемесячными съёмками и полное SEO от одной команды. SMM Growth и SEO Growth дешевле, чем по отдельности."
+      },
+      "includes": [
+        {
+          "hy": "SMM Growth-ի ամբողջ ծավալը",
+          "en": "Everything in SMM Growth",
+          "ru": "Всё из SMM Growth"
+        },
+        {
+          "hy": "SEO Growth-ի ամբողջ ծավալը",
+          "en": "Everything in SEO Growth",
+          "ru": "Всё из SEO Growth"
         },
         {
           "hy": "SMM-ը և SEO-ն աշխատում են որպես մեկ համակարգ",
@@ -475,73 +528,140 @@
         }
       ],
       "prices": {
-        "m3": 421000,
-        "m6": 400000,
-        "m12": 379000
+        "m3": 349000,
+        "m6": 349000
       },
       "recommended": false,
       "components": [
-        "smm-dominance",
+        "smm-gold",
         "seo-vision"
       ],
       "contact": "either"
     },
     {
-      "key": "ultra",
-      "category": "bundle",
+      "key": "website-landing",
+      "category": "website",
       "name": {
-        "hy": "Max",
-        "en": "Max",
-        "ru": "Max"
+        "hy": "Լենդինգ էջ",
+        "en": "Landing Page",
+        "ru": "Лендинг"
       },
       "tagline": {
-        "hy": "Այն բրենդի համար, որը ցանկանում է առավելագույնը սոցցանցերից և Google-ից։ SMM Max և SEO Max՝ մեկ թիմ, մեկ պլան, 10%-ով ավելի էժան, քան առանձին։",
-        "en": "For a brand that wants the most from social media and Google. SMM Max and SEO Max: one team, one plan, 10% cheaper than separately.",
-        "ru": "Для бренда, который хочет максимум от соцсетей и Google. SMM Max и SEO Max: одна команда, один план, на 10% дешевле, чем по отдельности."
+        "hy": "Այն բիզնեսի համար, որին պետք է մեկ էջ, ուր կտանի գովազդը։",
+        "en": "For a business that needs one page to send its ads to.",
+        "ru": "Для бизнеса, которому нужна одна страница, куда ведёт реклама."
       },
       "includes": [
         {
-          "hy": "SMM Max-ի ամբողջ ծավալը",
-          "en": "Everything in SMM Max",
-          "ru": "Всё из SMM Max"
+          "hy": "1 էջ՝ 2 լեզվով",
+          "en": "1 page in 2 languages",
+          "ru": "1 страница на 2 языках"
         },
         {
-          "hy": "SEO Max-ի ամբողջ ծավալը",
-          "en": "Everything in SEO Max",
-          "ru": "Всё из SEO Max"
+          "hy": "WhatsApp-ի և Telegram-ի կոճակներ",
+          "en": "WhatsApp and Telegram buttons",
+          "ru": "Кнопки WhatsApp и Telegram"
         },
         {
-          "hy": "SMM-ը և SEO-ն աշխատում են որպես մեկ համակարգ",
-          "en": "SMM and SEO working as one system",
-          "ru": "SMM и SEO работают как единая система"
+          "hy": "Կապի ձև",
+          "en": "Contact form",
+          "ru": "Форма обратной связи"
+        },
+        {
+          "hy": "Այցելուների վերլուծություն",
+          "en": "Visitor analytics",
+          "ru": "Аналитика посещений"
+        },
+        {
+          "hy": "Քարտեզ ձեր հասցեով",
+          "en": "A map with your address",
+          "ru": "Карта с вашим адресом"
         }
       ],
-      "prices": {
-        "m3": 610000,
-        "m6": 580000,
-        "m12": 549000
-      },
+      "oneTimePrice": 149000,
       "recommended": false,
-      "components": [
-        "smm-gold",
-        "seo-authority"
-      ],
-      "contact": "either"
+      "contact": "edgar"
     },
     {
       "key": "website-creation",
       "category": "website",
       "name": {
-        "hy": "Վեբ կայքի պատրաստում",
-        "en": "Website Development",
-        "ru": "Создание сайта"
+        "hy": "Բիզնես կայք",
+        "en": "Business Website",
+        "ru": "Сайт для бизнеса"
       },
       "tagline": {
-        "hy": "Այն բիզնեսի համար, որը կայք չունի, կամ որի կայքն անհարմար է հեռախոսով։ Արագ կայք՝ պատրաստ Google-ի համար։",
-        "en": "For a business without a website, or with one that's hard to use on a phone. A fast site that's ready for Google.",
-        "ru": "Для бизнеса без сайта или с сайтом, неудобным на телефоне. Быстрый сайт, готовый к Google."
+        "hy": "Տեղական ծառայությունների մեծ մասի համար՝ արագ կայք, որը հարմար է հեռախոսով և պատրաստ է Google-ի համար։",
+        "en": "For most local service businesses: a fast site that works well on a phone and is ready for Google.",
+        "ru": "Для большинства местных сервисов: быстрый сайт, удобный на телефоне и готовый к Google."
       },
+      "includes": [
+        {
+          "hy": "5–7 էջ՝ 2 լեզվով",
+          "en": "5–7 pages in 2 languages",
+          "ru": "5–7 страниц на 2 языках"
+        },
+        {
+          "hy": "Հիմնական SEO",
+          "en": "Basic SEO",
+          "ru": "Базовое SEO"
+        },
+        {
+          "hy": "Քարտեզների կարգավորումը ներառված է՝ Google, Յանդեքս Քարտեզներ և 2GIS",
+          "en": "Maps Setup included: Google, Yandex Maps and 2GIS",
+          "ru": "Настройка карт включена: Google, Яндекс Карты и 2GIS"
+        },
+        {
+          "hy": "WhatsApp-ի և Telegram-ի կոճակներ և կապի ձև",
+          "en": "WhatsApp and Telegram buttons and a contact form",
+          "ru": "Кнопки WhatsApp и Telegram и форма обратной связи"
+        }
+      ],
       "oneTimePrice": 299000,
+      "recommended": true,
+      "contact": "edgar"
+    },
+    {
+      "key": "website-plus",
+      "category": "website",
+      "name": {
+        "hy": "Բիզնես+ կայք",
+        "en": "Business+ Website",
+        "ru": "Сайт Бизнес+"
+      },
+      "tagline": {
+        "hy": "Կլինիկաների, անշարժ գույքի և բազմաթիվ ծառայություններ ունեցող ընկերությունների համար՝ ավելի մեծ կայք երեք լեզվով։",
+        "en": "For clinics, real estate and firms with many services: a bigger site in three languages.",
+        "ru": "Для клиник, недвижимости и компаний с множеством услуг: большой сайт на трёх языках."
+      },
+      "includes": [
+        {
+          "hy": "Ամեն ինչ Բիզնես կայքից",
+          "en": "Everything in the Business Website",
+          "ru": "Всё из «Сайта для бизнеса»"
+        },
+        {
+          "hy": "Մինչև 12 էջ՝ 3 լեզվով",
+          "en": "Up to 12 pages in 3 languages",
+          "ru": "До 12 страниц на 3 языках"
+        },
+        {
+          "hy": "Բլոգ",
+          "en": "Blog",
+          "ru": "Блог"
+        },
+        {
+          "hy": "Առցանց ամրագրում կամ այլ ինտեգրացիա",
+          "en": "Online booking or another integration",
+          "ru": "Онлайн-запись или другая интеграция"
+        },
+        {
+          "hy": "Կառուցվածքային տվյալներ (schema) որոնողական համակարգերի համար",
+          "en": "Structured data (schema) for search engines",
+          "ru": "Структурированные данные (schema) для поисковиков"
+        }
+      ],
+      "oneTimePrice": 449000,
       "recommended": false,
       "contact": "edgar"
     }
@@ -550,24 +670,47 @@
     {
       "key": "reel",
       "name": {
-        "hy": "Reel՝ ամբողջական սարքավորումով",
-        "en": "Reel with full equipment",
-        "ru": "Reels с полным оборудованием"
+        "hy": "Reel՝ նկարահանում և մոնտաժ",
+        "en": "Reel, shot and edited",
+        "ru": "Reels: съёмка и монтаж"
       },
-      "price": 25000,
+      "price": 39000,
       "priceIsFrom": false,
       "contact": "mariam"
     },
     {
       "key": "reel-4",
       "name": {
-        "hy": "4 Reel՝ ամբողջական սարքավորումով",
-        "en": "4 reels with full equipment",
-        "ru": "4 Reels с полным оборудованием"
+        "hy": "4 Reel՝ նկարահանում և մոնտաժ",
+        "en": "4 Reels, shot and edited",
+        "ru": "4 Reels: съёмка и монтаж"
       },
-      "price": 89000,
+      "price": 119000,
       "priceIsFrom": false,
       "units": 4,
+      "contact": "mariam"
+    },
+    {
+      "key": "shoot",
+      "name": {
+        "hy": "Լրացուցիչ կես օրվա նկարահանում (լուսանկար և տեսանյութ)",
+        "en": "Extra half-day shoot (photo and video)",
+        "ru": "Дополнительная съёмка на полдня (фото и видео)"
+      },
+      "price": 59000,
+      "priceIsFrom": false,
+      "contact": "mariam"
+    },
+    {
+      "key": "meta-ads",
+      "name": {
+        "hy": "Միայն Meta-ի գովազդի վարում՝ առանց բովանդակության",
+        "en": "Meta ads management only, without content",
+        "ru": "Только ведение рекламы в Meta, без контента"
+      },
+      "price": 69000,
+      "priceIsFrom": false,
+      "perMonth": true,
       "contact": "mariam"
     },
     {

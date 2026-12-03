@@ -362,6 +362,10 @@ const pageEntry = (key) => ({
 
 /* ---------- site-wide content ---------- */
 
+/** "3 months"; the longest length also covers longer contracts: "6+ months". */
+const lengthLabel = (months) =>
+  months === CONTRACT_LENGTHS.at(-1) ? `${months}+ months` : `${months} months`
+
 const packageKeys = readContent('catalog.json').packages.map((pkg) => pkg.key)
 const peopleKeys = readContent('people.json').people.map((person) => person.key)
 
@@ -385,11 +389,9 @@ const catalogEntry = {
         object(
           'prices',
           'Monthly price by contract length',
-          CONTRACT_LENGTHS.map((months) =>
-            number(`m${months}`, `${months} ${months === 1 ? 'month' : 'months'}`),
-          ),
+          CONTRACT_LENGTHS.map((months) => number(`m${months}`, lengthLabel(months))),
         ),
-        number('oneTimePrice', 'One-time price (website creation)'),
+        number('oneTimePrice', 'One-time price (websites, Launch Month, Maps Setup)'),
         readonly(
           select('components', 'Combines (bundles)', packageKeys, { options: { multiple: true } }),
         ),
@@ -403,6 +405,7 @@ const catalogEntry = {
         text('name', 'Name'),
         number('price', 'Price'),
         boolean('priceIsFrom', 'Price is a minimum ("from")'),
+        boolean('perMonth', 'Paid every month (e.g. ads management)'),
         number('units', 'Items in the bundle'),
         select('contact', 'Contact person', peopleKeys),
       ]),

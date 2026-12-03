@@ -115,12 +115,12 @@
         "ru": "Цены в месяц"
       },
       "intro": {
-        "hy": "12 ամսվա պայմանագրով։ Լուսանկարահանում և տեսանկարահանում ներառված է SMM Max-ում, իսկ մյուս փաթեթներին կարող եք ավելացնել Reels՝ նկարահանումով։",
-        "en": "On a 12-month contract. Photo and video shoots are part of SMM Max; with the other packages you can add Reels with a shoot.",
-        "ru": "При договоре на 12 месяцев. Фото- и видеосъёмка входит в SMM Max, к другим пакетам можно добавить Reels со съёмкой."
+        "hy": "6 ամիս և ավելի երկար պայմանագրով։ SMM Growth-ը և SMM Full Production-ը ներառում են ամսական լուսանկարահանում և տեսանկարահանում, իսկ SMM Basic-ին կարող եք ավելացնել Reels՝ նկարահանումով։",
+        "en": "On a contract of 6 months or more. SMM Growth and SMM Full Production include a photo and video shoot every month; with SMM Basic you can add Reels with a shoot.",
+        "ru": "При договоре от 6 месяцев. В SMM Growth и SMM Full Production входит фото- и видеосъёмка каждый месяц, к SMM Basic можно добавить Reels со съёмкой."
       },
       "categories": ["smm", "seo"],
-      "duration": 12,
+      "duration": 6,
       "link": {
         "label": {
           "hy": "Բոլոր փաթեթները",
@@ -149,9 +149,9 @@
             "ru": "Вы снимаете блюда?"
           },
           "answer": {
-            "hy": "Այո։ Լուսանկարահանումը և տեսանկարահանումը ներառված են SMM Max փաթեթում։ Մյուս փաթեթներին կարող եք ավելացնել Reels՝ ամբողջական սարքավորումով նկարահանումով՝ 25,000 ֏ մեկ Reel-ի համար կամ 89,000 ֏ չորսի համար։",
-            "en": "Yes. Photo and video shoots are part of the SMM Max package. With the other packages you can add Reels shot with full equipment: 25,000 ֏ for one or 89,000 ֏ for four.",
-            "ru": "Да. Фото- и видеосъёмка входит в пакет SMM Max. К другим пакетам можно добавить Reels со съёмкой на полном оборудовании: 25 000 ֏ за один или 89 000 ֏ за четыре."
+            "hy": "Այո։ SMM Growth-ը ներառում է ամսական կես օրվա նկարահանում (6 Reel և լուսանկարների շարք), իսկ SMM Full Production-ը՝ նկարահանման ամբողջական օր։ SMM Basic-ին կարող եք ավելացնել մեր նկարահանած և մոնտաժած Reels՝ 39,000 ֏ մեկի համար կամ 119,000 ֏ չորսի համար։",
+            "en": "Yes. SMM Growth includes a half-day shoot every month (6 Reels and a photo set), and SMM Full Production a full shoot day. With SMM Basic you can add Reels we shoot and edit: 39,000 ֏ for one or 119,000 ֏ for four.",
+            "ru": "Да. В SMM Growth входит съёмка на полдня каждый месяц (6 Reels и фотосет), в SMM Full Production — полный съёмочный день. К SMM Basic можно добавить Reels, которые мы снимем и смонтируем: 39 000 ֏ за один или 119 000 ֏ за четыре."
           },
           "openByDefault": false
         },

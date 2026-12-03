@@ -115,12 +115,12 @@
         "ru": "Цены в месяц"
       },
       "intro": {
-        "hy": "12 ամսվա պայմանագրով։ Սրահների մեծ մասին հարմար է SMM Pro-ն՝ Reels-ի մոնտաժով և Highlights-ի դիզայնով։",
-        "en": "On a 12-month contract. SMM Pro, with Reels editing and Highlights design, suits most salons.",
-        "ru": "При договоре на 12 месяцев. Большинству салонов подходит SMM Pro — с монтажом Reels и оформлением Highlights."
+        "hy": "6 ամիս և ավելի երկար պայմանագրով։ Սրահների մեծ մասին հարմար է SMM Growth-ը՝ ամսական նկարահանումով և 6 նկարահանված Reel-ով։",
+        "en": "On a contract of 6 months or more. SMM Growth, with a shoot every month and 6 shot Reels, suits most salons.",
+        "ru": "При договоре от 6 месяцев. Большинству салонов подходит SMM Growth — со съёмкой каждый месяц и 6 снятыми Reels."
       },
       "categories": ["smm"],
-      "duration": 12,
+      "duration": 6,
       "link": {
         "label": {
           "hy": "Բոլոր փաթեթները",

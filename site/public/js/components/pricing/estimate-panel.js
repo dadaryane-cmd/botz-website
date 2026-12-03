@@ -79,18 +79,24 @@ function estimateRows(totals) {
     )
   const rows = []
 
+  // Monthly fees first (the package and monthly add-ons), then what is paid once.
   if (totals.recurring) {
-    const { monthly, months, total } = totals.recurring
+    const { monthly, months } = totals.recurring
     const perMonth = [animatedAmount('estimate-monthly', monthly), ` × ${months}`]
     rows.push(row(packageTitle(totals.pkg), perMonth))
-    rows.push(
-      row(ui('pricing', 'recurringFees'), animatedAmount('estimate-recurring', total), 'subtotal'),
-    )
-  } else if (totals.pkg) {
-    rows.push(row(packageTitle(totals.pkg), formatAmd(totals.packageOneTime)))
+  }
+  for (const line of totals.monthlyAddons) {
+    rows.push(row(t(line.addon.name), `${formatAmd(line.monthly)} × ${line.months}`))
+  }
+  if (totals.recurringTotal) {
+    const recurring = animatedAmount('estimate-recurring', totals.recurringTotal)
+    rows.push(row(ui('pricing', 'recurringFees'), recurring, 'subtotal'))
   }
 
-  for (const line of totals.addons) {
+  if (totals.pkg && !totals.recurring) {
+    rows.push(row(packageTitle(totals.pkg), formatAmd(totals.packageOneTime)))
+  }
+  for (const line of totals.oneTimeAddons) {
     rows.push(row(`${t(line.addon.name)} ×${line.quantity}`, formatAmd(line.total)))
   }
   if (totals.oneTimeTotal) {

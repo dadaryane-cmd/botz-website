@@ -14,7 +14,7 @@ import { categoryFromSearch, fromParams, toParams } from '../public/js/pricing/s
 const pkg = (key) => findPackage(catalog, key)
 
 /** Every package on the price list is offered for every length, so this one is made up. */
-const notForAYear = { key: 'test', category: 'seo', prices: { m3: 100000, m6: 95000, m12: null } }
+const notForLonger = { key: 'test', category: 'seo', prices: { m3: 100000, m6: null } }
 
 describe('contract lengths', () => {
   it('start at 3 months: there is no 1-month contract', () => {
@@ -24,12 +24,12 @@ describe('contract lengths', () => {
     }
   })
 
-  it('cost less per month the longer they are', () => {
+  it('never cost more per month the longer they are', () => {
     for (const item of catalog.packages) {
       const rates = CONTRACT_LENGTHS.map((months) => item.prices?.[`m${months}`]).filter(
         (rate) => typeof rate === 'number',
       )
-      rates.slice(1).forEach((rate, index) => assert.ok(rate < rates[index], item.key))
+      rates.slice(1).forEach((rate, index) => assert.ok(rate <= rates[index], item.key))
     }
   })
 })
@@ -38,9 +38,9 @@ describe('priceFor', () => {
   it('returns monthly fee, total and savings against the 3-month rate', () => {
     assert.deepEqual(priceFor(pkg('smm-start'), 6), {
       months: 6,
-      monthly: 75000,
-      total: 450000,
-      savings: 24000,
+      monthly: 79000,
+      total: 474000,
+      savings: 60000,
     })
   })
 
@@ -49,43 +49,65 @@ describe('priceFor', () => {
   })
 
   it('returns null for a contract length the package is not offered for', () => {
-    assert.equal(priceFor(notForAYear, 12), null)
-    assert.equal(priceFor(pkg('smm-start'), 1), null)
+    assert.equal(priceFor(notForLonger, 6), null)
+    assert.equal(priceFor(pkg('smm-start'), 12), null)
   })
 })
 
 describe('shortPrice', () => {
   it('gives the monthly price for the contract length, or the one-time price', () => {
-    assert.deepEqual(shortPrice(pkg('smm-start'), 12), { kind: 'monthly', amount: 71000 })
+    assert.deepEqual(shortPrice(pkg('smm-start'), 6), { kind: 'monthly', amount: 79000 })
     assert.deepEqual(shortPrice(pkg('website-creation'), 6), { kind: 'oneTime', amount: 299000 })
-    assert.deepEqual(shortPrice(pkg('seo-fundamental'), 6), { kind: 'oneTime', amount: 249000 })
+    assert.deepEqual(shortPrice(pkg('launch-month'), 3), { kind: 'oneTime', amount: 99000 })
   })
 
   it('says when a package is not offered for that length', () => {
-    assert.deepEqual(shortPrice(notForAYear, 12), { kind: 'unavailable', amount: null })
+    assert.deepEqual(shortPrice(notForLonger, 6), { kind: 'unavailable', amount: null })
   })
 })
 
 /*
- * The price list follows one rule (pricing review, November 2026): 6 months 5 % and 12 months
- * 10 % below the 3-month price, and a bundle 10 % below its two packages; rounded to 1,000 ֏.
+ * The shape of the price list (pricing review, December 2026): three monthly packages per group
+ * with the recommended one in the middle, a one-time way in beside SMM and SEO, and bundles that
+ * cost less than their two packages bought separately.
  */
 describe('price list rules', () => {
-  const roundedThousands = (amount) => Math.round(amount / 1000) * 1000
   const recurring = catalog.packages.filter((item) => item.prices)
+  const inGroup = (category, list) => list.filter((item) => item.category === category)
 
-  it('prices 6 and 12 months 5 % and 10 % below the 3-month price', () => {
-    for (const item of recurring) {
-      const { m3, m6, m12 } = item.prices
-      assert.equal(m6, roundedThousands(m3 * 0.95), `${item.key}, 6 months`)
-      assert.equal(m12, roundedThousands(m3 * 0.9), `${item.key}, 12 months`)
+  it('offers three monthly packages per group, the recommended one in the middle', () => {
+    for (const category of ['smm', 'seo', 'bundle']) {
+      const monthly = inGroup(category, recurring)
+      assert.equal(monthly.length, 3, category)
+      assert.deepEqual(
+        monthly.map((item) => Boolean(item.recommended)),
+        [false, true, false],
+        category,
+      )
     }
   })
 
-  it('prices every bundle 10 % below its two packages', () => {
+  it('has a one-time way in for social media and for search', () => {
+    const oneTime = catalog.packages.filter((item) => item.oneTimePrice)
+    assert.deepEqual(
+      inGroup('smm', oneTime).map((item) => item.key),
+      ['launch-month'],
+    )
+    assert.deepEqual(
+      inGroup('seo', oneTime).map((item) => item.key),
+      ['maps-setup'],
+    )
+  })
+
+  it('prices every bundle below its two packages bought separately, for every length', () => {
     for (const bundle of recurring.filter((item) => item.components)) {
-      const separately = bundle.components.reduce((sum, key) => sum + pkg(key).prices.m3, 0)
-      assert.equal(bundle.prices.m3, roundedThousands(separately * 0.9), bundle.key)
+      for (const months of CONTRACT_LENGTHS) {
+        const separately = bundle.components.reduce(
+          (sum, key) => sum + priceFor(pkg(key), months).monthly,
+          0,
+        )
+        assert.ok(priceFor(bundle, months).monthly < separately, `${bundle.key}, ${months}`)
+      }
     }
   })
 })
@@ -94,7 +116,7 @@ describe('baseMonthlyPrice', () => {
   it('is the shortest contract’s rate, the base for the savings', () => {
     const start = pkg('smm-start')
     const sixMonths = priceFor(start, 6)
-    assert.equal(baseMonthlyPrice(start), 79000)
+    assert.equal(baseMonthlyPrice(start), 89000)
     assert.equal(baseMonthlyPrice(start) - sixMonths.monthly, sixMonths.savings / 6)
   })
 
@@ -106,11 +128,26 @@ describe('baseMonthlyPrice', () => {
 
 describe('quote', () => {
   it('adds recurring fees and one-time add-ons', () => {
-    const totals = quote(catalog, { packageKey: 'seo-vision', months: 12, addons: { reel: 2 } })
-    assert.equal(totals.recurring.total, 314000 * 12)
-    assert.equal(totals.oneTimeTotal, 50000)
-    assert.equal(totals.total, 314000 * 12 + 50000)
+    const totals = quote(catalog, { packageKey: 'seo-vision', months: 6, addons: { reel: 2 } })
+    assert.equal(totals.recurring.total, 229000 * 6)
+    assert.equal(totals.oneTimeTotal, 78000)
+    assert.equal(totals.total, 229000 * 6 + 78000)
     assert.equal(totals.isMinimum, false)
+  })
+
+  it('charges a monthly add-on for every month of the contract', () => {
+    const totals = quote(catalog, {
+      packageKey: 'website-creation',
+      months: 3,
+      addons: { 'meta-ads': 1, shoot: 1 },
+    })
+    assert.deepEqual(
+      totals.monthlyAddons.map((line) => [line.addon.key, line.monthly, line.total]),
+      [['meta-ads', 69000, 69000 * 3]],
+    )
+    assert.equal(totals.recurringTotal, 69000 * 3)
+    assert.equal(totals.oneTimeTotal, 299000 + 59000)
+    assert.equal(totals.total, 69000 * 3 + 299000 + 59000)
   })
 
   it('treats website creation as a one-time price', () => {
@@ -137,7 +174,7 @@ describe('shareable selection links', () => {
   it('round-trips a selection through URL parameters', () => {
     const selection = {
       packageKey: 'smm-gold',
-      months: 12,
+      months: 6,
       addons: { reel: 2, 'landing-page': 1 },
       note: null,
     }
@@ -146,11 +183,23 @@ describe('shareable selection links', () => {
 
   it('drops unknown values and clamps quantities', () => {
     const parsed = fromParams(
-      new URLSearchParams('pkg=nope&months=7&addons=reel:99,fake:1,article:0'),
+      new URLSearchParams('pkg=nope&months=2&addons=reel:99,fake:1,article:0'),
     )
     assert.equal(parsed.packageKey, null)
     assert.equal(parsed.months, 3)
     assert.deepEqual(parsed.addons, { reel: 20 })
+  })
+
+  it('opens a link from the old price list on what replaced it', () => {
+    const parsed = fromParams(
+      new URLSearchParams('pkg=smm-dominance&months=12&addons=meta-ads:3,reel:1'),
+    )
+    assert.equal(parsed.packageKey, 'smm-gold')
+    // 12 months is a contract of "6 months or more".
+    assert.equal(parsed.months, 6)
+    // Ads management is paid monthly and taken once.
+    assert.deepEqual(parsed.addons, { 'meta-ads': 1, reel: 1 })
+    assert.equal(fromParams(new URLSearchParams('pkg=seo-fundamental')).packageKey, 'maps-setup')
   })
 })
 

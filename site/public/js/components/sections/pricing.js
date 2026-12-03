@@ -2,7 +2,7 @@
 import { catalog } from '../../content/index.js'
 import { h, renderInto } from '../../lib/dom.js'
 import { ui } from '../../lib/i18n.js'
-import { findPackage } from '../../pricing/engine.js'
+import { findPackage, isRecurring } from '../../pricing/engine.js'
 import {
   categoryFromSearch,
   getSelection,
@@ -33,6 +33,10 @@ export function renderPricing(config) {
   function render() {
     const selection = getSelection()
     const packages = catalog.packages.filter((pkg) => pkg.category === category)
+    // A one-time package beside monthly ones (Launch Month, Maps Setup) is the way in: it gets a
+    // row of its own, so the monthly packages stay side by side.
+    const hasMonthly = packages.some(isRecurring)
+    const isWayIn = (pkg) => hasMonthly && !isRecurring(pkg)
     renderInto(body, [
       pricingFilters({
         lockCategory: config.lockCategory,
@@ -50,7 +54,7 @@ export function renderPricing(config) {
           h(
             'div',
             { class: 'grid package-grid' },
-            packages.map((pkg) => packageCard(pkg, selection)),
+            packages.map((pkg) => packageCard(pkg, selection, { wide: isWayIn(pkg) })),
           ),
           h('p', { class: 'muted small pricing-scope' }, ui('pricing', 'scopeInProposal')),
           // Said up front, so the monthly fee is never mistaken for the advertising budget.

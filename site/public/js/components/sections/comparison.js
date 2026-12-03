@@ -21,9 +21,12 @@ const PHONE_QUERY = '(max-width: 720px)'
 
 export function renderComparison(config) {
   const categories = config.categories?.length ? config.categories : PACKAGE_CATEGORIES
+  // Monthly packages only: a one-time one (Launch Month) has no price per contract length.
   const tables = categories
-    .map((category) => catalog.packages.filter((pkg) => pkg.category === category))
-    .filter((packages) => packages.some(isRecurring))
+    .map((category) =>
+      catalog.packages.filter((pkg) => pkg.category === category && isRecurring(pkg)),
+    )
+    .filter((packages) => packages.length > 0)
     .map(comparisonTable)
   const fold = h(
     'details',

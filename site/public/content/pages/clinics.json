@@ -115,12 +115,12 @@
         "ru": "Цены в месяц"
       },
       "intro": {
-        "hy": "12 ամսվա պայմանագրով։ Կլինիկաների մեծ մասը սկսում է սոցցանցերից և Google-ի որոնումից միասին։",
-        "en": "On a 12-month contract. Most clinics start with social media and Google search together.",
-        "ru": "При договоре на 12 месяцев. Большинство клиник начинают сразу с соцсетей и поиска в Google."
+        "hy": "6 ամիս և ավելի երկար պայմանագրով։ Կլինիկաների մեծ մասը սկսում է սոցցանցերից և Google-ի որոնումից միասին։",
+        "en": "On a contract of 6 months or more. Most clinics start with social media and Google search together.",
+        "ru": "При договоре от 6 месяцев. Большинство клиник начинают сразу с соцсетей и поиска в Google."
       },
       "categories": ["smm", "seo", "bundle"],
-      "duration": 12,
+      "duration": 6,
       "link": {
         "label": {
           "hy": "Բոլոր փաթեթները",

@@ -71,11 +71,6 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
 }
 
-/* Four packages (SEO) two by two, not three and one left alone on a row of its own. */
-.package-grid:has(> :nth-child(4):last-child) {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-}
-
 /* "The detailed scope … is confirmed in your proposal": a little apart from the cards above. */
 .pricing-scope {
   margin-top: 20px;
@@ -206,10 +201,39 @@
   text-wrap: balance;
 }
 
+/* The price and buttons sit at the foot of the card, level across a row of cards. */
+.package-buy {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+}
+
 .package-price {
-  margin: auto 0 16px;
+  margin: 0 0 16px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
+}
+
+/*
+ * The way in (Launch Month, Maps Setup): a row of its own above the monthly packages. Where there
+ * is room, what's included sits on the left and the price on the right.
+ */
+.package-card.is-wide {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 720px) {
+  .package-card.is-wide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+    column-gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+  }
+
+  .package-card.is-wide .package-price {
+    padding-top: 0;
+    border-top: 0;
+  }
 }
 
 .package-price p {

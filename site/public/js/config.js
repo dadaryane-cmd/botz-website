@@ -31,12 +31,23 @@ export const LANGUAGE_NAMES = { hy: 'Հայերեն', en: 'English', ru: 'Рус
 
 /**
  * Contract lengths in months, as offered in the price list. There is no 1-month contract:
- * social media and search take a few months to show results.
+ * social media and search take a few months to show results. The longest is "6 months or more":
+ * a longer contract keeps its price.
  */
-export const CONTRACT_LENGTHS = [3, 6, 12]
+export const CONTRACT_LENGTHS = [3, 6]
 /** The shortest contract first: its price is the one longer contracts show their saving against. */
 export const DEFAULT_CONTRACT_LENGTH = 3
 export const MAX_ADDON_QUANTITY = 20
+
+/**
+ * Packages taken off the price list, and the one an old estimate link or saved choice opens
+ * instead (pricing review, December 2026).
+ */
+export const REPLACED_PACKAGES = {
+  'smm-dominance': 'smm-gold',
+  'seo-fundamental': 'maps-setup',
+  ultra: 'business-boost',
+}
 
 export const PACKAGE_CATEGORIES = ['smm', 'seo', 'bundle', 'website']
 /** What an inquiry can be about, in the order of the Services page; founders handle these too. */

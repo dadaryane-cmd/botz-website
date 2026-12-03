@@ -122,14 +122,14 @@
       "advantages": [
         {
           "title": {
-            "hy": "Սկզբում՝ շտկումներ",
-            "en": "Fixes come first",
-            "ru": "Сначала исправления"
+            "hy": "Սկիզբը՝ քարտեզներում",
+            "en": "The map comes first",
+            "ru": "Сначала — карты"
           },
           "text": {
-            "hy": "Սկսում ենք միանվագ SEO Foundation-ից՝ աուդիտ և այն ամենի շտկում, ինչը խանգարում է Google-ին ցույց տալ ձեր կայքը։",
-            "en": "We start with a one-time SEO Foundation: an audit, and fixes for what stops Google from showing your site.",
-            "ru": "Начинаем с разового SEO Foundation: аудит и исправление того, что мешает Google показывать ваш сайт."
+            "hy": "Սկսում ենք միանվագ Քարտեզների կարգավորումից՝ Google, Յանդեքս Քարտեզներ և 2GIS, ձեր ժամերով, լուսանկարներով և կարծիք խնդրելու հղումով։",
+            "en": "We start with a one-time Maps Setup: Google, Yandex Maps and 2GIS, with your hours, photos and a link that asks customers for reviews.",
+            "ru": "Начинаем с разовой настройки карт: Google, Яндекс Карты и 2GIS, с вашими часами работы, фото и ссылкой, которая просит клиентов об отзыве."
           }
         },
         {

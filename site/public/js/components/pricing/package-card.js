@@ -16,16 +16,20 @@ const INCLUDES_SHOWN = 4
 /** Packages whose full list is open; the tool re-renders on every change and keeps them open. */
 const openLists = new Set()
 
-export function packageCard(pkg, selection) {
+/**
+ * `wide`: the card spans its row, with what's included on the left and the price on the right
+ * (Launch Month above the monthly packages).
+ */
+export function packageCard(pkg, selection, { wide = false } = {}) {
   const isSelected = selection.packageKey === pkg.key
   const price = isRecurring(pkg) ? priceFor(pkg, selection.months) : null
-  const unavailable = isRecurring(pkg) && !price
   const classes = [
     'card',
     'package-card',
+    wide && 'is-wide',
     isSelected && 'is-selected',
     pkg.recommended && 'is-recommended',
-    unavailable && 'is-unavailable',
+    isRecurring(pkg) && !price && 'is-unavailable',
   ]
 
   return h(
@@ -33,11 +37,25 @@ export function packageCard(pkg, selection) {
     // data-package: the cursor's price tip finds the package by it (components/cursor/price-tip.js).
     { class: classes.filter(Boolean).join(' '), 'data-package': pkg.key },
     pkg.recommended && h('span', { class: 'badge badge-accent' }, ui('pricing', 'recommended')),
-    // The full name ("SMM Pro"): SMM and SEO share Start, Pro and Max, and a screenshot of one
-    // card must still say which. Browser translation must not turn "Max" into "Макс".
-    h('h3', { translate: 'no' }, packageTitle(pkg)),
-    h('p', { class: 'muted' }, t(pkg.tagline)),
-    pkg.includes?.length > 0 ? includedList(pkg) : pkg.components?.length > 0 && bundleNote(pkg),
+    h(
+      'div',
+      { class: 'package-about' },
+      // The full name ("SMM Growth"): SMM and SEO share Growth, and a screenshot of one card must
+      // still say which. Browser translation must not turn "Growth" into "Рост".
+      h('h3', { translate: 'no' }, packageTitle(pkg)),
+      h('p', { class: 'muted' }, t(pkg.tagline)),
+      pkg.includes?.length > 0
+        ? includedList(pkg, wide)
+        : pkg.components?.length > 0 && bundleNote(pkg),
+    ),
+    h('div', { class: 'package-buy' }, buyingDetails(pkg, selection, price, isSelected)),
+  )
+}
+
+/** The price, the select and WhatsApp buttons, and the free audit for the undecided. */
+function buyingDetails(pkg, selection, price, isSelected) {
+  const unavailable = isRecurring(pkg) && !price
+  return [
     h('div', { class: 'package-price' }, priceDetails(pkg, price)),
     h(
       'button',
@@ -73,16 +91,18 @@ export function packageCard(pkg, selection) {
       `${ui('pricing', 'auditNotSure')} `,
       h('a', { class: 'text-link', href: 'audit.html' }, ui('pricing', 'auditLink')),
     ),
-  )
+  ]
 }
 
 /**
  * What the package includes each month (content/catalog.json), with its note if any. The first
- * few items show at once; the rest open under "Show all", so the cards stay short and even.
+ * few items show at once; the rest open under "Show all", so the cards stay short and even. A wide
+ * card has the room to show them all.
  */
-function includedList(pkg) {
-  const shown = pkg.includes.slice(0, INCLUDES_SHOWN)
-  const more = pkg.includes.slice(INCLUDES_SHOWN)
+function includedList(pkg, wide) {
+  const count = wide ? pkg.includes.length : INCLUDES_SHOWN
+  const shown = pkg.includes.slice(0, count)
+  const more = pkg.includes.slice(count)
   const items = (texts) =>
     h(
       'ul',

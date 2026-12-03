@@ -5,7 +5,7 @@ import { formatAmd, formatMonths } from '../lib/format.js'
 import { getLanguage, t, ui } from '../lib/i18n.js'
 import { whatsappHref } from '../lib/links.js'
 import { localizeHref } from '../lib/urls.js'
-import { quote } from './engine.js'
+import { isRecurring, quote } from './engine.js'
 import { getSelection, toParams } from './selection.js'
 import { whatsappEstimateMessage } from './whatsapp-message.js'
 
@@ -15,9 +15,12 @@ export const categoryLabel = (category) => ui('pricing', `cat_${category}`)
 /** A package group in plain words, for buttons and headings: "Social media", "Google search". */
 export const categoryName = (category) => ui('pricing', `group_${category}`)
 
-/** "SMM Max", "SEO Pro" — website creation already has a full name. */
+/**
+ * "SMM Growth", "SEO Local": the monthly packages of different groups share names. One-time
+ * packages (Launch Month, Maps Setup, websites) have names of their own.
+ */
 export const packageTitle = (pkg) =>
-  pkg.category === 'website' ? t(pkg.name) : `${categoryLabel(pkg.category)} ${t(pkg.name)}`
+  isRecurring(pkg) ? `${categoryLabel(pkg.category)} ${t(pkg.name)}` : t(pkg.name)
 
 const currentQuote = () => quote(catalog, getSelection())
 
@@ -35,7 +38,12 @@ export function estimateSummary(totals = currentQuote()) {
     const price = formatAmd(totals.packageOneTime)
     lines.push(`${packageTitle(totals.pkg)} — ${price} ${ui('pricing', 'oneTime')}`)
   }
-  for (const line of totals.addons) {
+  for (const line of totals.monthlyAddons) {
+    const term = formatMonths(line.months)
+    const monthly = `${formatAmd(line.monthly)} ${ui('pricing', 'perMonth')}`
+    lines.push(`${t(line.addon.name)}, ${term} — ${monthly}`)
+  }
+  for (const line of totals.oneTimeAddons) {
     lines.push(`${t(line.addon.name)} ×${line.quantity} — ${formatAmd(line.total)}`)
   }
   const from = totals.isMinimum ? `${ui('pricing', 'from')} ` : ''

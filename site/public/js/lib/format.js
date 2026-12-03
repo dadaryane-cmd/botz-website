@@ -1,3 +1,4 @@
+import { CONTRACT_LENGTHS } from '../config.js'
 import { getLanguage, ui } from './i18n.js'
 
 /** Between an amount and its currency sign, so "79,000 ֏" never wraps onto two lines. */
@@ -12,8 +13,12 @@ export function formatAmd(amount, language = getLanguage()) {
   return `${number}${NO_BREAK_SPACE}֏`
 }
 
-export const formatMonths = (months) =>
-  months === 1 ? ui('pricing', 'month1') : ui('pricing', 'monthsN', { n: months })
+/** "3 months"; the longest contract length is "6+ months", as a longer one costs the same. */
+export function formatMonths(months) {
+  if (months === 1) return ui('pricing', 'month1')
+  if (months === CONTRACT_LENGTHS.at(-1)) return ui('pricing', 'monthsOrMore', { n: months })
+  return ui('pricing', 'monthsN', { n: months })
+}
 
 const DATE_LOCALES = { en: 'en-GB', ru: 'ru-RU' }
 
