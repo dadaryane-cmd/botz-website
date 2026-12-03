@@ -2,7 +2,7 @@
  * The mouse lights the big text (js/components/cursor/text-light.js): in the dark theme, while the
  * mouse is over the page (<html class="text-light">), headings and the statement's words are
  * painted with a gradient centred on the pointer: brighter near it, their own colour a little
- * further, slightly dimmed far away. The gradient is fixed to the window (--lx, --ly in window
+ * further, only just dimmed far away (more looked faded). The gradient is fixed to the window (--lx, --ly in window
  * pixels), so it flows on across lines and words. The text stays real text.
  *
  * Painted on the smallest pieces of text: a heading's text (.heading-text, inline), words that
@@ -16,7 +16,7 @@
       circle 200px at var(--lx, -999px) var(--ly, -999px),
       color-mix(in srgb, var(--light-base) 55%, #fff) 0%,
       var(--light-base) 45%,
-      color-mix(in srgb, var(--light-base) 62%, var(--bg)) 100%
+      color-mix(in srgb, var(--light-base) 85%, var(--bg)) 100%
     )
     fixed;
   -webkit-background-clip: text;

@@ -39,37 +39,38 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #24213b;
-    --surface: #2d2a47;
-    --card: #29263f;
-    --text: #f4ebea;
-    --muted: #b9b1c0;
-    --border: #3d3958;
-    --accent: #ea4823;
-    --accent-text: #f26a48;
+    --bg: #2b2748;
+    --surface: #36315a;
+    --card: #332f55;
+    --text: #fdf8f7;
+    --muted: #d6cfdc;
+    --border: #4c4673;
+    --accent: #f4532b;
+    --accent-text: #ff7a52;
     --on-accent: #15132a;
     --inverse-bg: #f4ebea;
     --inverse-text: #24213b;
-    --ok: #5bd18b;
+    --ok: #6ee09b;
     --error: #ff8a80;
     --shadow: none;
     color-scheme: dark;
   }
 }
 
+/* Night navy, lifted a little (December 2026) so the page reads bright, not faded. */
 :root[data-theme='dark'] {
-  --bg: #24213b;
-  --surface: #2d2a47;
-  --card: #29263f;
-  --text: #f4ebea;
-  --muted: #b9b1c0;
-  --border: #3d3958;
-  --accent: #ea4823;
-  --accent-text: #f26a48;
+  --bg: #2b2748;
+  --surface: #36315a;
+  --card: #332f55;
+  --text: #fdf8f7;
+  --muted: #d6cfdc;
+  --border: #4c4673;
+  --accent: #f4532b;
+  --accent-text: #ff7a52;
   --on-accent: #15132a;
   --inverse-bg: #f4ebea;
   --inverse-text: #24213b;
-  --ok: #5bd18b;
+  --ok: #6ee09b;
   --error: #ff8a80;
   --shadow: none;
   color-scheme: dark;
