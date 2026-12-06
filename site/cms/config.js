@@ -138,6 +138,9 @@ const sectionBlocks = [
           // Shows the founder(s) who handle this service (from Founders).
           select('service', 'Service', INQUIRY_SERVICES),
           list(text('highlights', 'What it includes')),
+          number('priceFrom', 'Price "from" (AMD)', {
+            description: 'Leave empty to show the lowest price on the price list.',
+          }),
           link('link', 'Link'),
         ]),
         '{title.en}',

@@ -24,7 +24,7 @@ function serviceRow(item) {
     h('div', { class: 'service-name' }, h('h3', null, t(item.title))),
     // A middle dot keeps each item's capital letter readable ("Posts and stories · Meta ads").
     h('p', { class: 'service-includes' }, item.highlights.map((text) => t(text)).join(' · ')),
-    servicePrice(item.service),
+    servicePrice(item),
   ]
   const row = item.link?.href
     ? h('a', { class: 'service-row', href: item.link.href }, content)
@@ -32,10 +32,14 @@ function serviceRow(item) {
   return h('li', REVEAL, row)
 }
 
-/** "from 79,000 ֏ / per month"; nothing for a service that is not on the price list. */
-function servicePrice(category) {
-  const price = startingPrice(catalog, category)
-  if (!price) return null
+/**
+ * "from 79,000 ֏ / per month"; nothing for a service that is not on the price list. The content
+ * can set its own "from" amount (`priceFrom`), shown with the price list's term.
+ */
+function servicePrice(item) {
+  const listed = startingPrice(catalog, item.service)
+  if (!listed) return null
+  const price = item.priceFrom ? { ...listed, amount: item.priceFrom } : listed
   const term = price.kind === 'monthly' ? ui('pricing', 'perMonth') : ui('pricing', 'oneTime')
   return h(
     'p',

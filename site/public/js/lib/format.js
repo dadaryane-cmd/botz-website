@@ -1,17 +1,17 @@
 import { CONTRACT_LENGTHS } from '../config.js'
 import { getLanguage, ui } from './i18n.js'
 
-/** Between an amount and its currency sign, so "79,000 ֏" never wraps onto two lines. */
+/** Between an amount and its currency sign, so "79 000 ֏" never wraps onto two lines. */
 const NO_BREAK_SPACE = ' '
 
-/** `79,000 ֏` (`79 000 ֏` in Russian). */
-export function formatAmd(amount, language = getLanguage()) {
-  const locale = language === 'ru' ? 'ru-RU' : 'en-US'
-  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(
-    Math.round(amount),
-  )
-  return `${number}${NO_BREAK_SPACE}֏`
-}
+/**
+ * Thousands apart by a narrow no-break space in every language, never a comma (the owner's
+ * choice): the Russian number format groups digits that way.
+ */
+const AMOUNT_FORMAT = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 })
+
+/** `79 000 ֏`. */
+export const formatAmd = (amount) => `${AMOUNT_FORMAT.format(Math.round(amount))}${NO_BREAK_SPACE}֏`
 
 /** "3 months"; the longest contract length is "6+ months", as a longer one costs the same. */
 export function formatMonths(months) {
