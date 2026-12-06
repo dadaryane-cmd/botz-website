@@ -3101,7 +3101,7 @@ a.social-link:focus-visible {
   color: var(--accent-text);
 }
 
-/* "Meet the team" under the compact cards (home page). */
+/* "Meet the heroes" under the compact cards (home page). */
 .founders-link {
   display: inline-block;
   margin-top: 24px;
