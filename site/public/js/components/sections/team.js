@@ -52,6 +52,19 @@ export const portrait = (person, className, { loading = 'lazy' } = {}) =>
       })
     : h('span', { class: className, 'aria-hidden': 'true' }, t(person.name).charAt(0))
 
+/**
+ * The portrait as a sticker (sticker.css): on white paper with a peeled corner. Founders
+ * alternate their tilt, so side by side they look stuck on by hand.
+ */
+export function sticker(person, className, options) {
+  const tilt = people.indexOf(person) % 2 === 0 ? 'sticker-left' : 'sticker-right'
+  return h(
+    'span',
+    { class: `sticker ${tilt}` },
+    h('span', { class: 'sticker-paper' }, portrait(person, className, options)),
+  )
+}
+
 /** The whole card opens the person's own page, when they have one. */
 const linkedCard = (person, card) =>
   person.page
@@ -62,7 +75,7 @@ function founderCard(person) {
   return h(
     'article',
     { class: 'card founder-card' },
-    portrait(person, 'avatar avatar-large'),
+    sticker(person, 'avatar avatar-large'),
     h('h3', null, t(person.name)),
     h('p', { class: 'founder-role' }, t(person.role)),
     hasText(person.bio) && h('p', { class: 'muted' }, t(person.bio)),

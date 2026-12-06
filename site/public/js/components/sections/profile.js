@@ -8,7 +8,7 @@ import { h } from '../../lib/dom.js'
 import { hasText, t } from '../../lib/i18n.js'
 import { renderMarkdown } from '../blog/markdown.js'
 import { buttonRow, lead } from './section.js'
-import { portrait } from './team.js'
+import { sticker } from './team.js'
 
 export function renderProfile(config) {
   const person = people.find((member) => member.key === config.person)
@@ -20,7 +20,7 @@ export function renderProfile(config) {
       'div',
       { class: 'container profile-layout' },
       // The first thing on the page: loaded at once, not when scrolled to.
-      portrait(person, 'avatar profile-photo', { loading: 'eager' }),
+      sticker(person, 'avatar profile-photo', { loading: 'eager' }),
       h(
         'div',
         { class: 'profile-text' },

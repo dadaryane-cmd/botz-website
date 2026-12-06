@@ -1,0 +1,83 @@
+/*
+ * A founder's photo as a sticker (sticker() in js/components/sections/team.js): white paper
+ * around the photo, a slight tilt and a bottom-right corner peeling off.
+ *
+ * The wrapper casts the shadow (drop-shadow follows the cut corner, box-shadow would not); the
+ * paper inside is cut along the fold, and its ::after is the corner folded back over it.
+ */
+
+.sticker {
+  --sticker-edge: 6px;
+  --sticker-radius: 22px;
+  --sticker-peel: 26px;
+  --sticker-tilt: -4deg;
+  flex: none;
+  display: inline-block;
+  align-self: flex-start;
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.22));
+  transform: rotate(var(--sticker-tilt));
+}
+
+.sticker-right {
+  --sticker-tilt: 3deg;
+}
+
+.sticker-paper {
+  position: relative;
+  display: block;
+  padding: var(--sticker-edge);
+  border-radius: var(--sticker-radius);
+  background: #fff;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--sticker-peel)),
+    calc(100% - var(--sticker-peel)) 100%,
+    0 100%
+  );
+}
+
+/* The peeled corner: the paper's grey back, folded up over the photo along the cut. */
+.sticker-paper::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--sticker-peel);
+  height: var(--sticker-peel);
+  border-top-left-radius: 6px;
+  background: linear-gradient(315deg, transparent 50%, #cfc6c4 50%, #f4efee);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+/* The photo sits inside the paper, its corners following the paper's. */
+.sticker .avatar {
+  display: block;
+  margin: 0;
+  border-radius: calc(var(--sticker-radius) - var(--sticker-edge));
+}
+
+/* ---- Sizes ---- */
+
+.founder-card .sticker {
+  margin-bottom: 20px;
+}
+
+.profile .sticker {
+  --sticker-edge: 10px;
+  --sticker-radius: 34px;
+  --sticker-peel: 44px;
+}
+
+/* Pointing at a card or the photo straightens the sticker a little, as if pressed flat. */
+@media (prefers-reduced-motion: no-preference) {
+  .sticker {
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .founder-link:hover .sticker,
+  .founder-link:focus-visible .sticker,
+  .sticker:hover {
+    transform: rotate(0deg) scale(1.03);
+  }
+}
