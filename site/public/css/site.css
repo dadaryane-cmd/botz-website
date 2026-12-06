@@ -205,7 +205,8 @@
 /*
  * Design tokens: colours (light and dark), fonts, radii, spacing.
  * "Sunset" palette: #24213B night navy, #EA4823 sunset red, #9D282B crimson, #602332 plum
- * (the fire) and #F4EBEA blush. Labels on the red use a deeper navy so they stay readable.
+ * (the fire) and #F4EBEA blush. In the light theme the red is a shade deeper (#CF3A18), so the
+ * white labels on it stay readable; in the dark theme labels on the red are deep navy.
  */
 
 :root {
@@ -215,9 +216,9 @@
   --text: #24213b;
   --muted: #57536a;
   --border: #dfcfcd;
-  --accent: #ea4823;
+  --accent: #cf3a18;
   --accent-text: #9d282b;
-  --on-accent: #15132a;
+  --on-accent: #ffffff;
   --inverse-bg: #24213b;
   --inverse-text: #f4ebea;
   --ok: #1e7a3c;
