@@ -55,6 +55,42 @@ export const RETIRED_PAGES = {
   'website-creation.html': 'website.html',
 }
 
+/**
+ * Pages and articles taken off the site: the slugs they were published at in each language and
+ * the page that now takes their visitors, in the same language. Their addresses and their old
+ * page files (clinics.html, clinics-en.html …) all redirect there.
+ */
+export const RETIRED_ROUTES = {
+  pages: {
+    clinics: {
+      slugs: { hy: 'smm-klinikaneri-hamar', en: 'smm-for-clinics', ru: 'smm-dlya-klinik' },
+      target: 'smm.html',
+    },
+    restaurants: {
+      slugs: { hy: 'smm-restoranneri-hamar', en: 'smm-for-restaurants', ru: 'smm-dlya-restoranov' },
+      target: 'smm.html',
+    },
+    beauty: {
+      slugs: {
+        hy: 'smm-gegheckutyan-srahneri-hamar',
+        en: 'smm-for-beauty-salons',
+        ru: 'smm-dlya-salonov-krasoty',
+      },
+      target: 'smm.html',
+    },
+  },
+  posts: {
+    'clinic-marketing': {
+      slugs: {
+        hy: 'bzhshkakan-tsarayutyunneri-marketing',
+        en: 'marketing-for-clinics',
+        ru: 'marketing-medicinskih-uslug',
+      },
+      target: 'blog.html',
+    },
+  },
+}
+
 const NOINDEX = '<meta name="robots" content="noindex" />'
 
 /**
@@ -135,10 +171,7 @@ export function redirectPage(target) {
  */
 export function earlierAddresses(routes) {
   const named = (name, pathIn) =>
-    LANGUAGES.map((language) => ({
-      file: language === DEFAULT_LANGUAGE ? `${name}.html` : `${name}-${language}.html`,
-      path: pathIn(language),
-    }))
+    LANGUAGES.map((language) => ({ file: pageFileName(name, language), path: pathIn(language) }))
   const pages = Object.keys(routes.pages).flatMap((key) =>
     named(key === HOME_PAGE ? 'index' : key, (language) => pagePath(routes, key, language)),
   )
@@ -149,7 +182,48 @@ export function earlierAddresses(routes) {
     file,
     path: localizeHref(target, DEFAULT_LANGUAGE, routes),
   }))
-  return [...pages, ...posts, ...retired].filter((entry) => entry.file !== 'index.html')
+  return [...pages, ...posts, ...retired, ...retiredRouteAddresses(routes)].filter(
+    (entry) => entry.file !== 'index.html',
+  )
+}
+
+/** A page's file in a language, as pages were published before addresses had folders. */
+const pageFileName = (name, language) =>
+  language === DEFAULT_LANGUAGE ? `${name}.html` : `${name}-${language}.html`
+
+/**
+ * The addresses of RETIRED_ROUTES, each going to its new page in the same language: the folder
+ * it was published at (ru/smm-dlya-klinik/index.html) and its old page file (clinics-ru.html).
+ */
+function retiredRouteAddresses(routes) {
+  const slugsOf = (retired) =>
+    Object.fromEntries(Object.entries(retired).map(([key, entry]) => [key, entry.slugs]))
+  // The route table as it was: retired articles' addresses sit inside the blog's.
+  const earlier = {
+    pages: { ...routes.pages, ...slugsOf(RETIRED_ROUTES.pages) },
+    posts: slugsOf(RETIRED_ROUTES.posts),
+  }
+  const retired = [
+    ...Object.entries(RETIRED_ROUTES.pages).map(([key, { target }]) => ({
+      name: key,
+      target,
+      pathIn: (language) => pagePath(earlier, key, language),
+    })),
+    ...Object.entries(RETIRED_ROUTES.posts).map(([id, { target }]) => ({
+      name: `post-${id}`,
+      target,
+      pathIn: (language) => postPath(earlier, id, language),
+    })),
+  ]
+  return retired.flatMap(({ name, target, pathIn }) =>
+    LANGUAGES.flatMap((language) => {
+      const path = localizeHref(target, language, routes)
+      return [
+        { file: pageFile(pathIn(language)), path },
+        { file: pageFileName(name, language), path },
+      ]
+    }),
+  )
 }
 
 /** The file a page is written to: "ru/uslugi/" → ru/uslugi/index.html, "./" → index.html. */

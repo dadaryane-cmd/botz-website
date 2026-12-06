@@ -130,39 +130,6 @@
           "href": "pricing.html"
         }
       ]
-    },
-    {
-      "title": {
-        "hy": "Ոլորտներ",
-        "en": "Industries",
-        "ru": "Отрасли"
-      },
-      "links": [
-        {
-          "label": {
-            "hy": "Կլինիկաների համար",
-            "en": "For clinics",
-            "ru": "Для клиник"
-          },
-          "href": "clinics.html"
-        },
-        {
-          "label": {
-            "hy": "Ռեստորանների համար",
-            "en": "For restaurants",
-            "ru": "Для ресторанов"
-          },
-          "href": "restaurants.html"
-        },
-        {
-          "label": {
-            "hy": "Գեղեցկության սրահների համար",
-            "en": "For beauty salons",
-            "ru": "Для салонов красоты"
-          },
-          "href": "beauty.html"
-        }
-      ]
     }
   ],
   "footerNote": {

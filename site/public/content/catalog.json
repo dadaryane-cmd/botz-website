@@ -130,9 +130,9 @@
         "ru": "Growth"
       },
       "tagline": {
-        "hy": "Մաքրման ծառայությունների, գեղեցկության սրահների, սրճարանների և լվացքատների համար, որոնց հաճախորդները պետք է տեսնեն արդյունքը։ Ամեն ամիս նկարահանում ենք։",
-        "en": "For cleaning, beauty, cafés and laundries: any service whose customers need to see the result. We shoot every month.",
-        "ru": "Для клининга, салонов красоты, кафе и прачечных — любого сервиса, где клиент должен увидеть результат. Снимаем каждый месяц."
+        "hy": "Այն բիզնեսների համար, որոնց հաճախորդները պետք է տեսնեն արդյունքը՝ նախքան գնելը։ Ամեն ամիս նկարահանում ենք։",
+        "en": "For businesses whose customers need to see the result before they buy. We shoot every month.",
+        "ru": "Для бизнеса, где клиент должен увидеть результат до покупки. Снимаем каждый месяц."
       },
       "includes": [
         {
@@ -187,9 +187,9 @@
         "ru": "Full Production"
       },
       "tagline": {
-        "hy": "Կլինիկաների, անշարժ գույքի և պրեմիում կամ մի քանի մասնաճյուղ ունեցող բիզնեսների համար։ Ամեն ամիս՝ նկարահանման ամբողջական օր և գովազդ ոչ միայն Meta-ում։",
-        "en": "For clinics, real estate and premium or multi-branch businesses. A full shoot day every month, and ads beyond Meta.",
-        "ru": "Для клиник, недвижимости, премиальных и сетевых бизнесов. Полный съёмочный день каждый месяц и реклама не только в Meta."
+        "hy": "Պրեմիում և մի քանի մասնաճյուղ ունեցող բիզնեսների համար։ Ամեն ամիս՝ նկարահանման ամբողջական օր և գովազդ ոչ միայն Meta-ում։",
+        "en": "For premium and multi-branch businesses. A full shoot day every month, and ads beyond Meta.",
+        "ru": "Для премиальных и сетевых бизнесов. Полный съёмочный день каждый месяц и реклама не только в Meta."
       },
       "includes": [
         {
@@ -283,9 +283,9 @@
         "ru": "Local"
       },
       "tagline": {
-        "hy": "Սրճարանի, սրահի, մաքրման ծառայության կամ լվացքատան համար․ մոտակա հաճախորդները ձեզ գտնում են Google-ի և Յանդեքսի քարտեզներում։",
-        "en": "For a café, salon, cleaning service or laundry: customers nearby find you on Google Maps and Yandex Maps.",
-        "ru": "Для кафе, салона, клининга или прачечной: клиенты поблизости находят вас в Google Картах и Яндекс Картах."
+        "hy": "Հասցե ունեցող բիզնեսի համար․ մոտակա հաճախորդները ձեզ գտնում են Google-ի և Յանդեքսի քարտեզներում։",
+        "en": "For a business with an address: customers nearby find you on Google Maps and Yandex Maps.",
+        "ru": "Для бизнеса с адресом: клиенты поблизости находят вас в Google Картах и Яндекс Картах."
       },
       "includes": [
         {
@@ -325,9 +325,9 @@
         "ru": "Growth"
       },
       "tagline": {
-        "hy": "Կլինիկաների, անշարժ գույքի և իրական կայք ունեցող ծառայությունների համար, որոնց հաճախորդները փնտրում են Google-ում։",
-        "en": "For clinics, real estate and service firms with a real website, whose customers search on Google.",
-        "ru": "Для клиник, недвижимости и сервисных компаний с полноценным сайтом, чьи клиенты ищут в Google."
+        "hy": "Իրական կայք ունեցող բիզնեսների համար, որոնց հաճախորդները փնտրում են Google-ում։",
+        "en": "For businesses with a real website, whose customers search on Google.",
+        "ru": "Для компаний с полноценным сайтом, чьи клиенты ищут в Google."
       },
       "includes": [
         {
@@ -377,9 +377,9 @@
         "ru": "Authority"
       },
       "tagline": {
-        "hy": "Մրցակցային կլինիկաների, կառուցապատողների և մի քանի մասնաճյուղ ունեցող բրենդների համար, որոնք ցանկանում են առաջատար լինել Google-ում երեք լեզվով։",
-        "en": "For clinics with strong competitors, developers and multi-branch brands that want to lead Google in three languages.",
-        "ru": "Для клиник с сильными конкурентами, застройщиков и сетевых брендов, которые хотят быть первыми в Google на трёх языках."
+        "hy": "Ուժեղ մրցակիցներ ունեցող բիզնեսների և մի քանի մասնաճյուղ ունեցող բրենդների համար, որոնք ցանկանում են առաջատար լինել Google-ում երեք լեզվով։",
+        "en": "For businesses with strong competitors and multi-branch brands that want to lead Google in three languages.",
+        "ru": "Для бизнеса с сильными конкурентами и сетевых брендов, которые хотят быть первыми в Google на трёх языках."
       },
       "includes": [
         {
@@ -465,9 +465,9 @@
         "ru": "Local Growth"
       },
       "tagline": {
-        "hy": "Մաքրման ծառայությունների, սրահների և սրճարանների սովորական ընտրությունը՝ ամսական նկարահանում Instagram-ի համար և ձեր բիզնեսը քարտեզներում։ SMM Growth և SEO Local՝ ավելի էժան, քան առանձին։",
-        "en": "The usual choice for cleaning, beauty and cafés: a monthly shoot for Instagram, and your business on the maps. SMM Growth and SEO Local, for less than separately.",
-        "ru": "Обычный выбор для клининга, салонов и кафе: съёмка каждый месяц для Instagram и ваш бизнес на картах. SMM Growth и SEO Local дешевле, чем по отдельности."
+        "hy": "Տեղական բիզնեսի սովորական ընտրությունը՝ ամսական նկարահանում Instagram-ի համար և ձեր բիզնեսը քարտեզներում։ SMM Growth և SEO Local՝ ավելի էժան, քան առանձին։",
+        "en": "The usual choice for a local business: a monthly shoot for Instagram, and your business on the maps. SMM Growth and SEO Local, for less than separately.",
+        "ru": "Обычный выбор для местного бизнеса: съёмка каждый месяц для Instagram и ваш бизнес на картах. SMM Growth и SEO Local дешевле, чем по отдельности."
       },
       "includes": [
         {
@@ -506,9 +506,9 @@
         "ru": "Full Growth"
       },
       "tagline": {
-        "hy": "Կլինիկաների և անշարժ գույքի համար՝ սոցցանցեր ամսական նկարահանումներով և ամբողջական SEO մեկ թիմից։ SMM Growth և SEO Growth՝ ավելի էժան, քան առանձին։",
-        "en": "For clinics and real estate: social media with monthly shoots and full SEO from one team. SMM Growth and SEO Growth, for less than separately.",
-        "ru": "Для клиник и недвижимости: соцсети с ежемесячными съёмками и полное SEO от одной команды. SMM Growth и SEO Growth дешевле, чем по отдельности."
+        "hy": "Աճող բիզնեսների համար՝ սոցցանցեր ամսական նկարահանումներով և ամբողջական SEO մեկ թիմից։ SMM Growth և SEO Growth՝ ավելի էժան, քան առանձին։",
+        "en": "For growing businesses: social media with monthly shoots and full SEO from one team. SMM Growth and SEO Growth, for less than separately.",
+        "ru": "Для растущего бизнеса: соцсети с ежемесячными съёмками и полное SEO от одной команды. SMM Growth и SEO Growth дешевле, чем по отдельности."
       },
       "includes": [
         {
@@ -630,9 +630,9 @@
         "ru": "Сайт Бизнес+"
       },
       "tagline": {
-        "hy": "Կլինիկաների, անշարժ գույքի և բազմաթիվ ծառայություններ ունեցող ընկերությունների համար՝ ավելի մեծ կայք երեք լեզվով։",
-        "en": "For clinics, real estate and firms with many services: a bigger site in three languages.",
-        "ru": "Для клиник, недвижимости и компаний с множеством услуг: большой сайт на трёх языках."
+        "hy": "Բազմաթիվ ծառայություններ ունեցող ընկերությունների համար՝ ավելի մեծ կայք երեք լեզվով։",
+        "en": "For firms with many services: a bigger site in three languages.",
+        "ru": "Для компаний с множеством услуг: большой сайт на трёх языках."
       },
       "includes": [
         {

@@ -7,7 +7,7 @@ import { ARTICLE_PAGE, PAGES } from '../public/js/config.js'
 import { catalog, finder, navigation, people } from '../public/js/content/index.js'
 import { loadJson } from '../public/js/content/load.js'
 import { interpolate, t, ui } from '../public/js/lib/i18n.js'
-import { RETIRED_PAGES } from '../scripts/build-site.js'
+import { RETIRED_PAGES, RETIRED_ROUTES } from '../scripts/build-site.js'
 
 const publicDir = fileURLToPath(new URL('../public/', import.meta.url))
 const htmlFile = (key) => (key === 'home' ? 'index.html' : `${key}.html`)
@@ -72,6 +72,24 @@ describe('content', () => {
       if (!section) continue
       const ids = pages[key].sections.map((part) => part.id)
       assert.ok(ids.includes(section), `${file} should redirect to a section of ${pageFile}`)
+    }
+  })
+
+  it('redirects every page and article taken off the site to a page, and none is back', () => {
+    for (const [key, { target }] of Object.entries(RETIRED_ROUTES.pages)) {
+      assert.ok(!PAGES.includes(key), `${key} is a page again: remove it from RETIRED_ROUTES`)
+      assert.ok(
+        PAGES.some((name) => htmlFile(name) === target),
+        `${key} should lead to a page`,
+      )
+    }
+    const articles = readdirSync(join(publicDir, 'content/posts'))
+    for (const [id, { target }] of Object.entries(RETIRED_ROUTES.posts)) {
+      assert.ok(!articles.includes(`${id}.json`), `${id} is an article again`)
+      assert.ok(
+        PAGES.some((name) => htmlFile(name) === target),
+        `${id} should lead to a page`,
+      )
     }
   })
 

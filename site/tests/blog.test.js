@@ -244,6 +244,7 @@ describe('publishing', () => {
         home: {},
         about: { hy: 'mer-masin', en: 'about', ru: 'o-nas' },
         services: { hy: 'tsarayutyunner', en: 'services', ru: 'uslugi' },
+        smm: { hy: 'smm-tsarayutyunner', en: 'smm-services', ru: 'smm-prodvizhenie' },
         seo: { hy: 'seo-tsarayutyunner', en: 'seo-services', ru: 'seo-prodvizhenie' },
         website: { hy: 'web-kayqeri-patrastum', en: 'website-development', ru: 'sozdanie-sajtov' },
         blog: { hy: 'blog', en: 'blog', ru: 'blog' },
@@ -261,6 +262,13 @@ describe('publishing', () => {
     assert.equal(redirects['seo-ru.html'], 'ru/seo-prodvizhenie/')
     // A retired page leads to the page that replaced it.
     assert.equal(redirects['website-creation.html'], 'web-kayqeri-patrastum/')
+    // A page taken off the site: its address and old file lead on, in the same language.
+    assert.equal(redirects['ru/smm-dlya-klinik/index.html'], 'ru/smm-prodvizhenie/')
+    assert.equal(redirects['smm-restoranneri-hamar/index.html'], 'smm-tsarayutyunner/')
+    assert.equal(redirects['beauty-en.html'], 'en/smm-services/')
+    // A removed article leads to the blog.
+    assert.equal(redirects['en/blog/marketing-for-clinics/index.html'], 'en/blog/')
+    assert.equal(redirects['post-clinic-marketing-ru.html'], 'ru/blog/')
   })
 
   it('writes redirect pages that keep search engines, ?queries and #anchors on the new address', () => {
