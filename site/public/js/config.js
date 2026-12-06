@@ -54,7 +54,7 @@ export const PACKAGE_CATEGORIES = ['smm', 'seo', 'bundle', 'website']
 export const INQUIRY_SERVICES = ['smm', 'seo', 'website', 'strategy', 'bundle', 'addon', 'other']
 
 /** Social networks the footer has icons for (content/site.json → social). */
-export const SOCIAL_NETWORKS = ['instagram', 'facebook', 'tiktok']
+export const SOCIAL_NETWORKS = ['instagram', 'threads', 'facebook', 'tiktok']
 
 export const STORAGE_PREFIX = 'botz.'
 /** Inquiry delivery: Web3Forms first, FormSubmit if it fails (js/services/send-inquiry.js). */

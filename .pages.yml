@@ -1501,7 +1501,7 @@ content:
             label: Network
             type: select
             options:
-              values: [instagram, facebook, tiktok]
+              values: [instagram, threads, facebook, tiktok]
           - name: url
             label: Page link
             type: string
