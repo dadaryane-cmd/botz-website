@@ -1,9 +1,9 @@
 /**
  * Contact section, quickest way first: three large buttons (WhatsApp, call, Instagram), then a
- * short form for those who would rather be contacted, and beside it the founders, the email,
- * the opening hours and what happens next.
+ * short form for those who would rather be contacted, and beside it the email, the opening hours
+ * and what happens next. (The founders have their own section and pages, so they are not here.)
  */
-import { people, site } from '../../content/index.js'
+import { site } from '../../content/index.js'
 import { fromMarkup, h } from '../../lib/dom.js'
 import { hasText, t, ui } from '../../lib/i18n.js'
 import { emailHref, external, phoneHref } from '../../lib/links.js'
@@ -12,7 +12,6 @@ import { renderInquiryForm } from '../inquiry-form.js'
 import { networkIcon } from '../layout/social-links.js'
 import { whatsappIcon, whatsappLinkAttributes } from '../whatsapp-link.js'
 import { heading, lead, section } from './section.js'
-import { personCard } from './team.js'
 
 const COPIED_MS = 2000
 
@@ -39,7 +38,7 @@ export const renderContact = (config) =>
       'div',
       { class: 'contact-layout' },
       // On phones the form comes first (css/components/contact.css).
-      h('div', { class: 'contact-details' }, founders(), directContacts(), nextSteps()),
+      h('div', { class: 'contact-details' }, directContacts(), nextSteps()),
       renderInquiryForm({ service: config.service }),
     ),
   )
@@ -84,14 +83,6 @@ const quickContact = (attributes, icon, title, detail) =>
       h('strong', null, title),
       h('span', { class: 'quick-contact-detail' }, detail),
     ),
-  )
-
-/** Who handles what: each founder's role says it, so the cards need nothing else. */
-const founders = () =>
-  h(
-    'div',
-    { class: 'people' },
-    people.map((person) => personCard(person)),
   )
 
 /** The email (with a copy button) and the opening hours; the phone is in the buttons above. */

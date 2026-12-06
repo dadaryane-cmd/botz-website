@@ -1,6 +1,6 @@
 /**
  * The founders, from content/people.json: on the About page a large card each (photo or
- * initial, name, role and bio); in the contact section a compact card.
+ * initial, name, role and bio); on the home page a compact card. Each opens the person's page.
  */
 import { people } from '../../content/index.js'
 import { h } from '../../lib/dom.js'
@@ -71,7 +71,7 @@ function founderCard(person) {
   )
 }
 
-/** Avatar, name and role (contact section). */
+/** Avatar, name and role (the home page's compact cards). */
 export const personCard = (person, attributes = {}) =>
   h(
     'article',

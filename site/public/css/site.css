@@ -3058,7 +3058,7 @@ a.social-link:focus-visible {
 
 /* ---- components/team.css ---- */
 
-/* Founder cards (team and contact sections). */
+/* Founder cards (team section). */
 
 .person-card {
   display: flex;
@@ -4377,16 +4377,11 @@ a.social-link:focus-visible {
     grid-template-columns: 1fr;
   }
 
-  /* On phones the form comes right after the buttons; who we are and the email follow. */
+  /* On phones the form comes right after the buttons; the email and hours follow. */
   .contact-layout > .form,
   .contact-layout > .form-success {
     order: -1;
   }
-}
-
-.people {
-  display: grid;
-  gap: 16px;
 }
 
 /* ---- direct contacts: icon, label and value, then the actions ---- */
@@ -4394,7 +4389,7 @@ a.social-link:focus-visible {
 .direct-contacts {
   display: grid;
   gap: 4px;
-  margin: 24px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
