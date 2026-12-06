@@ -2820,8 +2820,9 @@ a.social-link:focus-visible {
 /* ---- components/services.css ---- */
 
 /*
- * Services section: one row per service, set apart by rules like a printed menu. The rows share
- * the list's columns (subgrid), so the middle column lines up however long each row's text is.
+ * Services section: one row per service, set apart by rules like a printed menu, with the
+ * starting price on the right. The rows share the list's columns (subgrid), so the middle and
+ * price columns line up however long each row's text is.
  */
 
 .service-list {
@@ -2861,35 +2862,51 @@ a.social-link:focus-visible {
   color: var(--muted);
 }
 
-.service-arrow {
-  font-size: 1.4rem;
-  color: var(--accent-text);
-  transition: transform 0.2s var(--ease-out);
+.service-price {
+  margin: 0;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  white-space: nowrap;
+  word-spacing: var(--mono-word-spacing);
+}
+
+.service-price-from {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.service-price-amount {
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  transition: color 0.15s var(--ease-out);
+}
+
+/* The term on its own line under the amount. */
+.service-price-term {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
 }
 
 .service-row:hover h3,
-.service-row:focus-visible h3 {
+.service-row:focus-visible h3,
+.service-row:hover .service-price-amount,
+.service-row:focus-visible .service-price-amount {
   color: var(--accent-text);
 }
 
-.service-row:hover .service-arrow,
-.service-row:focus-visible .service-arrow {
-  transform: translateX(6px);
-}
-
-/* Phones: name and "includes" stacked, the arrow beside them. */
+/* Phones: name, "includes" and price stacked, the price at the start of the line. */
 @media (max-width: 760px) {
   .service-list {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .service-includes {
-    grid-column: 1;
+  .service-price {
+    text-align: left;
   }
 
-  .service-arrow {
-    grid-column: 2;
-    grid-row: 1 / span 2;
+  .service-price-term {
+    display: inline;
   }
 }
 

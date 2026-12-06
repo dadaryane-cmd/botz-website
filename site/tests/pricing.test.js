@@ -8,6 +8,7 @@ import {
   priceFor,
   quote,
   shortPrice,
+  startingPrice,
 } from '../public/js/pricing/engine.js'
 import { categoryFromSearch, fromParams, toParams } from '../public/js/pricing/selection.js'
 
@@ -123,6 +124,36 @@ describe('baseMonthlyPrice', () => {
   it('is null for one-time packages', () => {
     const website = catalog.packages.find((item) => item.category === 'website')
     assert.equal(baseMonthlyPrice(website), null)
+  })
+})
+
+describe('startingPrice', () => {
+  const madeUp = {
+    packages: [
+      { key: 'way-in', category: 'smm', oneTimePrice: 10000 },
+      { key: 'basic', category: 'smm', prices: { m3: 90000, m6: 80000 } },
+      { key: 'big', category: 'smm', prices: { m3: 150000, m6: 140000 } },
+      { key: 'landing', category: 'website', oneTimePrice: 150000 },
+      { key: 'site', category: 'website', oneTimePrice: 300000 },
+    ],
+  }
+
+  it('is the lowest monthly rate when a category has monthly plans, not a one-time way in', () => {
+    assert.deepEqual(startingPrice(madeUp, 'smm'), { kind: 'monthly', amount: 80000 })
+  })
+
+  it('is the lowest one-time price when a category has only one-time packages', () => {
+    assert.deepEqual(startingPrice(madeUp, 'website'), { kind: 'oneTime', amount: 150000 })
+  })
+
+  it('is null for a service with nothing on the price list', () => {
+    assert.equal(startingPrice(madeUp, 'strategy'), null)
+  })
+
+  it('has a price for every category on the real price list', () => {
+    for (const item of catalog.packages) {
+      assert.ok(startingPrice(catalog, item.category)?.amount > 0, item.category)
+    }
   })
 })
 

@@ -53,6 +53,24 @@ export function shortPrice(pkg, months) {
 }
 
 /**
+ * The lowest price in a category, for "from …" next to a service. A category with monthly plans
+ * shows their lowest monthly rate (a one-time way in, like Launch Month, is not what it costs to
+ * keep going); otherwise its lowest one-time price. Null when the category has no packages.
+ */
+export function startingPrice(catalog, category) {
+  const packages = catalog.packages.filter((pkg) => pkg.category === category)
+  const recurring = packages.filter(isRecurring)
+  if (recurring.length > 0) {
+    const rates = recurring.flatMap((pkg) =>
+      availableLengths(pkg).map((months) => pkg.prices[`m${months}`]),
+    )
+    return { kind: 'monthly', amount: Math.min(...rates) }
+  }
+  if (packages.length === 0) return null
+  return { kind: 'oneTime', amount: Math.min(...packages.map((pkg) => pkg.oneTimePrice)) }
+}
+
+/**
  * One add-on in a quote. Most are paid once; a monthly one (`perMonth`, such as ads management)
  * is paid every month of the contract, so its `total` covers `months`.
  */
