@@ -72,3 +72,34 @@
 .founder-card .text-link {
   margin-top: auto;
 }
+
+/* ---- A card that opens the founder's own page ---- */
+
+.founder-link {
+  display: grid;
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+}
+
+.founder-link .card {
+  height: 100%;
+  transition:
+    border-color 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+
+.founder-link:hover .card,
+.founder-link:focus-visible .card {
+  border-color: var(--accent);
+}
+
+.founder-more {
+  padding-top: 8px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .founder-link:hover .card {
+    transform: translateY(-3px);
+  }
+}

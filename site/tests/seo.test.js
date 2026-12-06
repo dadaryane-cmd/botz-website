@@ -143,6 +143,26 @@ describe('schema.org', () => {
     )
   })
 
+  it('describes each founder on their own page, under About', () => {
+    const graph = schemaOf('mariam', 'ru')
+    const profile = graph.find((node) => node['@type'] === 'ProfilePage')
+    assert.equal(profile.url, `${site.url}ru/mariam/`)
+    assert.equal(profile.mainEntity.name, 'Мариам')
+    assert.equal(profile.mainEntity.image, `${site.url}images/team-mariam.webp`)
+    assert.equal(profile.mainEntity.worksFor['@id'], `${site.url}#organization`)
+    const crumbs = graph.find((node) => node['@type'] === 'BreadcrumbList')
+    assert.deepEqual(
+      crumbs.itemListElement.map((step) => [step.name, step.item]),
+      [
+        ['Главная', `${site.url}ru/`],
+        ['О нас', `${site.url}ru/o-nas/`],
+        ['Мариам', `${site.url}ru/mariam/`],
+      ],
+    )
+    // Other pages are no one's profile.
+    assert.ok(!types(schemaOf('about')).includes('ProfilePage'))
+  })
+
   it('describes each article with its author and date', () => {
     const graph = schemaOf('post')
     const article = graph.find((node) => node['@type'] === 'BlogPosting')

@@ -59,6 +59,33 @@ components:
             label: Tagline
             component: paragraph
             description: Shown under it, in the accent colour.
+      - name: profile
+        label: Founder's page title (photo, name and story)
+        fields:
+          - name: person
+            label: Founder
+            type: select
+            options:
+              values: [mariam, edgar]
+          - name: buttons
+            label: Buttons
+            component: button
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{label.en}"
+          - name: id
+            label: Anchor
+            type: string
+            hidden: true
+          - name: background
+            label: Background
+            type: string
+            hidden: true
+          - name: width
+            label: Width
+            type: string
+            hidden: true
       - name: split
         label: Statement with key points
         fields:
@@ -973,6 +1000,90 @@ content:
           - name: sections
             label: Sections
             component: sections
+      - name: page-mariam
+        label: "About: Mariam"
+        type: file
+        path: site/public/content/pages/mariam.json
+        format: json
+        fields:
+          - name: path
+            label: Address in each language
+            description: "The page is at <address>/ in Armenian, ru/<address>/ and en/<address>/. Lowercase Latin letters, digits and hyphens, written the way people search (Armenian and Russian in Latin letters). Changing a published address breaks links to it."
+            type: object
+            fields:
+              - name: hy
+                label: "Հայերեն"
+                type: string
+                pattern:
+                  regex: "^[a-z0-9]+(-[a-z0-9]+)*$"
+                  message: Lowercase Latin letters, digits and hyphens only.
+              - name: en
+                label: English
+                type: string
+                pattern:
+                  regex: "^[a-z0-9]+(-[a-z0-9]+)*$"
+                  message: Lowercase Latin letters, digits and hyphens only.
+              - name: ru
+                label: "Русский"
+                type: string
+                pattern:
+                  regex: "^[a-z0-9]+(-[a-z0-9]+)*$"
+                  message: Lowercase Latin letters, digits and hyphens only.
+          - name: meta
+            label: Search engines & browser tab
+            type: object
+            fields:
+              - name: title
+                label: Page title
+                component: line
+              - name: description
+                label: Description
+                component: paragraph
+          - name: sections
+            label: Sections
+            component: sections
+      - name: page-edgar
+        label: "About: Edgar"
+        type: file
+        path: site/public/content/pages/edgar.json
+        format: json
+        fields:
+          - name: path
+            label: Address in each language
+            description: "The page is at <address>/ in Armenian, ru/<address>/ and en/<address>/. Lowercase Latin letters, digits and hyphens, written the way people search (Armenian and Russian in Latin letters). Changing a published address breaks links to it."
+            type: object
+            fields:
+              - name: hy
+                label: "Հայերեն"
+                type: string
+                pattern:
+                  regex: "^[a-z0-9]+(-[a-z0-9]+)*$"
+                  message: Lowercase Latin letters, digits and hyphens only.
+              - name: en
+                label: English
+                type: string
+                pattern:
+                  regex: "^[a-z0-9]+(-[a-z0-9]+)*$"
+                  message: Lowercase Latin letters, digits and hyphens only.
+              - name: ru
+                label: "Русский"
+                type: string
+                pattern:
+                  regex: "^[a-z0-9]+(-[a-z0-9]+)*$"
+                  message: Lowercase Latin letters, digits and hyphens only.
+          - name: meta
+            label: Search engines & browser tab
+            type: object
+            fields:
+              - name: title
+                label: Page title
+                component: line
+              - name: description
+                label: Description
+                component: paragraph
+          - name: sections
+            label: Sections
+            component: sections
       - name: page-blog
         label: Blog
         type: file
@@ -1455,6 +1566,14 @@ content:
           - name: bio
             label: Short bio (About page)
             component: paragraph
+          - name: about
+            label: Full story (own page)
+            component: paragraph
+            description: "New paragraph: an empty line. ## Subheading, **bold**, *italic*, [link text](https://…), lines starting with \"- \" or \"1. \" for lists, \"> \" for a highlighted quote, ![description](images/picture.webp) for a picture."
+          - name: page
+            label: Own page
+            type: string
+            description: The page file, e.g. mariam.html. The cards on Home and About link to it.
           - name: photo
             label: "Photo (square works best; WebP or JPEG)"
             type: image
@@ -2133,6 +2252,13 @@ content:
             component: line
           - name: missingText
             label: Missing text
+            component: line
+      - name: team
+        label: Team
+        type: object
+        fields:
+          - name: more
+            label: More
             component: line
   - name: lampTips
     label: Lamp tips

@@ -1,0 +1,91 @@
+{
+  "path": {
+    "hy": "mariam",
+    "en": "mariam",
+    "ru": "mariam"
+  },
+  "meta": {
+    "title": {
+      "hy": "Մարիամ՝ սոցիալական մեդիա մարքեթինգ Երևանում",
+      "en": "Mariam: Social Media Marketing in Yerevan",
+      "ru": "Мариам: маркетинг в соцсетях в Ереване"
+    },
+    "description": {
+      "hy": "Մարիամը՝ BOTZ-ի համահիմնադիրը, վարում է բիզնեսների սոցցանցերը Երևանում՝ պլաններ, նկարահանումներ, Meta գովազդ և հաշվետվություններ։ Գրեք անմիջապես նրան։",
+      "en": "Mariam, co-founder of BOTZ, runs social media for businesses in Yerevan: monthly plans, shoots, Meta ads and reports. Write to her directly.",
+      "ru": "Мариам, сооснователь BOTZ, ведёт соцсети бизнеса в Ереване: планы на месяц, съёмки, реклама в Meta и отчёты. Напишите ей напрямую."
+    }
+  },
+  "sections": [
+    {
+      "type": "profile",
+      "person": "mariam",
+      "buttons": [
+        {
+          "label": {
+            "hy": "Գրել Մարիամին",
+            "en": "Write to Mariam",
+            "ru": "Написать Мариам"
+          },
+          "href": "#contact",
+          "style": "primary"
+        },
+        {
+          "label": {
+            "hy": "SMM փաթեթներ և գներ",
+            "en": "SMM packages and prices",
+            "ru": "SMM-пакеты и цены"
+          },
+          "href": "pricing.html?cat=smm#pricing",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "servicePackages",
+      "heading": {
+        "hy": "Փաթեթներ, որոնք վարում է Մարիամը",
+        "en": "Packages Mariam runs",
+        "ru": "Пакеты, которые ведёт Мариам"
+      },
+      "intro": {
+        "hy": "Յուրաքանչյուրում հստակ նշված է, թե ինչ է ներառված։ Գները գների էջում են։",
+        "en": "Each one lists exactly what is included. The prices are on the prices page.",
+        "ru": "В каждом точно указано, что входит. Цены — на странице цен."
+      },
+      "category": "smm",
+      "id": "packages",
+      "background": "surface"
+    },
+    {
+      "type": "blogList",
+      "heading": {
+        "hy": "Մարիամի հոդվածները",
+        "en": "Articles by Mariam",
+        "ru": "Статьи Мариам"
+      },
+      "posts": [
+        "what-is-smm",
+        "instagram-post-ideas",
+        "smm-specialist-or-agency"
+      ],
+      "id": "articles"
+    },
+    {
+      "type": "contact",
+      "heading": {
+        "hy": "Գրեք Մարիամին",
+        "en": "Write to Mariam",
+        "ru": "Напишите Мариам"
+      },
+      "intro": {
+        "hy": "Պատմեք ձեր բիզնեսի և էջերի մասին․ Մարիամը կպատասխանի մեկ աշխատանքային օրվա ընթացքում։",
+        "en": "Tell her about your business and your pages. Mariam answers within one working day.",
+        "ru": "Расскажите о своём бизнесе и страницах — Мариам ответит в течение одного рабочего дня."
+      },
+      "service": "smm",
+      "id": "contact",
+      "background": "surface"
+    }
+  ]
+}

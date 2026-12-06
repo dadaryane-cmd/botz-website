@@ -26,6 +26,7 @@ const SECTION_TYPES = [
   'packagePreview',
   'pricing',
   'process',
+  'profile',
   'samples',
   'serviceDetail',
   'servicePackages',
@@ -89,6 +90,25 @@ describe('content', () => {
       assert.ok(
         PAGES.some((name) => htmlFile(name) === target),
         `${id} should lead to a page`,
+      )
+    }
+  })
+
+  it('gives each founder with a page of their own a page that is about them', () => {
+    for (const person of people.filter((member) => member.page)) {
+      const key = PAGES.find((name) => htmlFile(name) === person.page)
+      assert.ok(key, `${person.key}: ${person.page} should be one of the pages`)
+      const profile = pages[key].sections.find((part) => part.type === 'profile')
+      assert.equal(profile?.person, person.key, `${person.page} should be about ${person.key}`)
+    }
+    // And every profile names a founder.
+    const profiles = PAGES.flatMap((key) => pages[key].sections).filter(
+      (part) => part.type === 'profile',
+    )
+    for (const profile of profiles) {
+      assert.ok(
+        people.some((member) => member.key === profile.person),
+        profile.person,
       )
     }
   })

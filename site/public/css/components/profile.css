@@ -1,0 +1,77 @@
+/* A founder's own page: the photo beside the name, role and story (js/components/sections/profile.js). */
+
+.profile {
+  padding-top: clamp(56px, 10vw, 112px);
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: start;
+}
+
+/* The photo files are 200px square: shown no larger, so they stay sharp. */
+.profile-photo {
+  width: clamp(120px, 18vw, 200px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 32px;
+  font-size: 4rem;
+}
+
+.profile-text {
+  max-width: 720px;
+}
+
+/* The page title, set in the hero's tall, condensed font like other page titles. */
+.profile-name {
+  margin: 0;
+  font-family: var(--font-hero);
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 800;
+  font-stretch: extra-condensed;
+  line-height: 0.95;
+}
+
+.profile-role {
+  margin: 12px 0 24px;
+  font: 600 0.95rem var(--font-mono);
+  word-spacing: var(--mono-word-spacing);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.profile-about {
+  margin-top: 24px;
+  line-height: 1.75;
+}
+
+.profile-about p {
+  margin: 0 0 1em;
+}
+
+.profile-about ul {
+  margin: 0 0 1em;
+  padding-left: 1.4em;
+}
+
+.profile-about li {
+  margin-bottom: 0.4em;
+}
+
+.profile-about li::marker {
+  color: var(--accent-text);
+}
+
+.profile .btn-row {
+  margin-top: 32px;
+}
+
+/* Phones: the photo above the name. */
+@media (max-width: 640px) {
+  .profile-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

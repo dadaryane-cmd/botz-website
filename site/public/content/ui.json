@@ -910,5 +910,12 @@
       "en": "The address may be wrong, or the article has been removed.",
       "ru": "Возможно, адрес неверный или статья была удалена."
     }
+  },
+  "team": {
+    "more": {
+      "hy": "Կարդալ ավելին",
+      "en": "Read more",
+      "ru": "Подробнее"
+    }
   }
 }

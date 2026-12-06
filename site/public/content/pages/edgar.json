@@ -1,0 +1,102 @@
+{
+  "path": {
+    "hy": "edgar",
+    "en": "edgar",
+    "ru": "edgar"
+  },
+  "meta": {
+    "title": {
+      "hy": "Էդգար՝ SEO և վեբ կայքերի պատրաստում Երևանում",
+      "en": "Edgar: SEO and Website Development in Yerevan",
+      "ru": "Эдгар: SEO и создание сайтов в Ереване"
+    },
+    "description": {
+      "hy": "Էդգարը՝ BOTZ-ի համահիմնադիրը, օգնում է Երևանի բիզնեսներին երևալ Google-ում և քարտեզներում և ստեղծում արագ կայքեր։ Գրեք անմիջապես նրան։",
+      "en": "Edgar, co-founder of BOTZ, gets businesses in Yerevan found on Google and Google Maps and builds fast websites. Write to him directly.",
+      "ru": "Эдгар, сооснователь BOTZ, помогает бизнесу в Ереване находиться в Google и на картах и делает быстрые сайты. Напишите ему напрямую."
+    }
+  },
+  "sections": [
+    {
+      "type": "profile",
+      "person": "edgar",
+      "buttons": [
+        {
+          "label": {
+            "hy": "Գրել Էդգարին",
+            "en": "Write to Edgar",
+            "ru": "Написать Эдгару"
+          },
+          "href": "#contact",
+          "style": "primary"
+        },
+        {
+          "label": {
+            "hy": "SEO փաթեթներ և գներ",
+            "en": "SEO packages and prices",
+            "ru": "SEO-пакеты и цены"
+          },
+          "href": "pricing.html?cat=seo#pricing",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "servicePackages",
+      "heading": {
+        "hy": "SEO պլաններ, որոնք վարում է Էդգարը",
+        "en": "SEO plans Edgar runs",
+        "ru": "SEO-планы, которые ведёт Эдгар"
+      },
+      "intro": {
+        "hy": "Յուրաքանչյուրում հստակ նշված է, թե ինչ է ներառված։ Գները գների էջում են։",
+        "en": "Each one lists exactly what is included. The prices are on the prices page.",
+        "ru": "В каждом точно указано, что входит. Цены — на странице цен."
+      },
+      "category": "seo",
+      "id": "seo",
+      "background": "surface"
+    },
+    {
+      "type": "servicePackages",
+      "heading": {
+        "hy": "Կայքեր, որոնք ստեղծում է Էդգարը",
+        "en": "Websites Edgar builds",
+        "ru": "Сайты, которые делает Эдгар"
+      },
+      "category": "website",
+      "id": "websites"
+    },
+    {
+      "type": "blogList",
+      "heading": {
+        "hy": "Էդգարի հոդվածները",
+        "en": "Articles by Edgar",
+        "ru": "Статьи Эдгара"
+      },
+      "posts": [
+        "google-business-profile",
+        "digital-marketing-guide",
+        "smm-seo-prices-armenia"
+      ],
+      "id": "articles",
+      "background": "surface"
+    },
+    {
+      "type": "contact",
+      "heading": {
+        "hy": "Գրեք Էդգարին",
+        "en": "Write to Edgar",
+        "ru": "Напишите Эдгару"
+      },
+      "intro": {
+        "hy": "Կցեք ձեր կայքի հասցեն կամ քարտեզի էջը․ Էդգարը կպատասխանի մեկ աշխատանքային օրվա ընթացքում։",
+        "en": "Add your website address or map listing. Edgar answers within one working day.",
+        "ru": "Добавьте адрес сайта или карточку на картах — Эдгар ответит в течение одного рабочего дня."
+      },
+      "service": "seo",
+      "id": "contact",
+      "background": "surface"
+    }
+  ]
+}

@@ -62,6 +62,13 @@ const SLUG_PATTERN = {
   message: 'Lowercase Latin letters, digits and hyphens only.',
 }
 
+const MARKDOWN_HINT =
+  'New paragraph: an empty line. ## Subheading, **bold**, *italic*, [link text](https://…), ' +
+  'lines starting with "- " or "1. " for lists, "> " for a highlighted quote, ' +
+  '![description](images/picture.webp) for a picture.'
+
+const peopleKeys = readContent('people.json').people.map((person) => person.key)
+
 /** A page's or article's address in each language (js/lib/urls.js), e.g. ru/uslugi/. */
 const address = (description) => ({
   name: 'path',
@@ -108,6 +115,16 @@ const sectionBlocks = [
         long: true,
         description: 'Shown under it, in the accent colour.',
       }),
+    ],
+  },
+  {
+    name: 'profile',
+    label: "Founder's page title (photo, name and story)",
+    fields: [
+      // The photo, name, role and story come from Founders (people.json).
+      select('person', 'Founder', peopleKeys),
+      list(button('buttons', 'Buttons'), '{label.en}'),
+      ...layout,
     ],
   },
   {
@@ -338,6 +355,8 @@ const PAGE_LABELS = {
   pricing: 'Pricing',
   audit: 'Free audit',
   about: 'About',
+  mariam: 'About: Mariam',
+  edgar: 'About: Edgar',
   blog: 'Blog',
   contact: 'Contact',
 }
@@ -367,7 +386,6 @@ const lengthLabel = (months) =>
   months === CONTRACT_LENGTHS.at(-1) ? `${months}+ months` : `${months} months`
 
 const packageKeys = readContent('catalog.json').packages.map((pkg) => pkg.key)
-const peopleKeys = readContent('people.json').people.map((person) => person.key)
 
 const catalogEntry = {
   name: 'catalog',
@@ -558,6 +576,10 @@ const peopleEntry = {
         text('name', 'Name'),
         text('role', 'Role'),
         text('bio', 'Short bio (About page)', { long: true }),
+        text('about', 'Full story (own page)', { long: true, description: MARKDOWN_HINT }),
+        string('page', 'Own page', {
+          description: 'The page file, e.g. mariam.html. The cards on Home and About link to it.',
+        }),
         {
           name: 'photo',
           label: 'Photo (square works best; WebP or JPEG)',
@@ -650,11 +672,6 @@ const lampTipsEntry = {
   format: 'json',
   fields: [list(text('tips', 'Tip', { long: true }), '{en}')],
 }
-
-const MARKDOWN_HINT =
-  'New paragraph: an empty line. ## Subheading, **bold**, *italic*, [link text](https://…), ' +
-  'lines starting with "- " or "1. " for lists, "> " for a highlighted quote, ' +
-  '![description](images/picture.webp) for a picture.'
 
 /** One file per article in content/posts, named after its address. */
 const postsEntry = {

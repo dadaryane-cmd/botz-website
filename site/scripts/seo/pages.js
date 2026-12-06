@@ -10,6 +10,7 @@ import {
   breadcrumbs,
   faqPage,
   organization,
+  profilePage,
   schemaDocument,
   service,
   website,
@@ -57,6 +58,12 @@ function services({ page, catalog, language, url, siteUrl }) {
         siteUrl,
       }),
     )
+}
+
+/** The founder a page is about (its "profile" section), else null. */
+function profiledMember(page, people) {
+  const profile = page.sections.find((section) => section.type === 'profile')
+  return profile ? (people.find((member) => member.key === profile.person) ?? null) : null
 }
 
 /**
@@ -108,6 +115,15 @@ export function pageDescription(entry, language, content) {
   const heading = inLanguage(page.meta.title, language)
   const isHome = key === HOME_PAGE
   const faqItems = fullFaqItems(page)
+  const member = profiledMember(page, people)
+  // A founder's page sits under About: Home › About › Mariam.
+  const trail = member
+    ? [
+        home,
+        crumb('about', menuName(navigation, 'about', language)),
+        { name: inLanguage(member.name, language), url },
+      ]
+    : [home, { name: menuName(navigation, key, language) || heading, url }]
   return {
     ...shared,
     heading,
@@ -118,7 +134,8 @@ export function pageDescription(entry, language, content) {
     schema: schemaDocument([
       agency,
       isHome && website({ site, language, siteUrl }),
-      !isHome && breadcrumbs([home, { name: menuName(navigation, key, language) || heading, url }]),
+      !isHome && breadcrumbs(trail),
+      member && profilePage({ member, language, url, siteUrl }),
       ...services({ page, catalog, language, url, siteUrl }),
       faqItems.length > 0 && faqPage(faqItems, language),
     ]),

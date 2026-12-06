@@ -11,6 +11,7 @@ import { renderHero } from './hero.js'
 import { renderPackagePreview } from './package-preview.js'
 import { renderPricing } from './pricing.js'
 import { renderProcess } from './process.js'
+import { renderProfile } from './profile.js'
 import { renderSamples } from './samples.js'
 import { renderServiceDetail } from './service-detail.js'
 import { renderServicePackages } from './service-packages.js'
@@ -30,6 +31,7 @@ const renderers = {
   packagePreview: renderPackagePreview,
   pricing: renderPricing,
   process: renderProcess,
+  profile: renderProfile,
   samples: renderSamples,
   serviceDetail: renderServiceDetail,
   servicePackages: renderServicePackages,

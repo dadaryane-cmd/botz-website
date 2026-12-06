@@ -138,6 +138,17 @@ export const faqPage = (items, language) => ({
 })
 
 /** All of a page's descriptions, as one JSON-LD document. */
+/** A founder's own page: the person, their photo and the agency they work for. */
+export const profilePage = ({ member, language, url, siteUrl }) => ({
+  '@type': 'ProfilePage',
+  url,
+  mainEntity: {
+    ...person(member, language),
+    ...(member.photo && { image: fileUrl(siteUrl, member.photo) }),
+    worksFor: { '@id': organizationId(siteUrl) },
+  },
+})
+
 export const schemaDocument = (nodes) => ({
   '@context': 'https://schema.org',
   '@graph': nodes.filter(Boolean),

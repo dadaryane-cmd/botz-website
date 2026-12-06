@@ -10,6 +10,9 @@ export const PAGES = [
   'pricing',
   'audit',
   'about',
+  // The founders' own pages (people.json `page`).
+  'mariam',
+  'edgar',
   'blog',
   'contact',
 ]
