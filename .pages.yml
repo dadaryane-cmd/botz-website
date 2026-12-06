@@ -121,6 +121,10 @@ components:
                 label: What it includes
                 component: line
                 list: true
+              - name: priceFrom
+                label: "Price \"from\" (AMD)"
+                type: number
+                description: Leave empty to show the lowest price on the price list.
               - name: link
                 label: Link
                 component: link
