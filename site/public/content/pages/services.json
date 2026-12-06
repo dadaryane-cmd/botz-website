@@ -304,6 +304,7 @@
     },
     {
       "type": "split",
+      "variant": "promises",
       "statement": {
         "hy": "Ինչու BOTZ",
         "en": "Why BOTZ",
@@ -313,6 +314,11 @@
         "hy": "Մենք դիտավորյալ փոքր գործակալություն ենք։ Դուք աշխատում եք անմիջապես հիմնադիրների հետ, և այն ամենը, ինչ խոստանում ենք, գրված է։",
         "en": "We are a small agency on purpose. You work directly with the founders, and everything we promise is written down.",
         "ru": "Мы небольшое агентство намеренно. Вы работаете напрямую с основателями, и всё, что мы обещаем, записано."
+      },
+      "sheetTitle": {
+        "hy": "Մեր խոստումները՝ գրավոր",
+        "en": "Our promises, in writing",
+        "ru": "Наши обещания — письменно"
       },
       "points": [
         {

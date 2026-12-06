@@ -96,6 +96,10 @@ components:
           - name: body
             label: Text
             component: paragraph
+          - name: sheetTitle
+            label: Label above the points
+            component: line
+            description: "Only where the points are shown as a signed sheet (Services: Why BOTZ)."
           - name: points
             label: Key points
             type: object
@@ -110,6 +114,10 @@ components:
               collapsible:
                 collapsed: true
                 summary: "{title.en}"
+          - name: variant
+            label: Variant
+            type: string
+            hidden: true
           - name: id
             label: Anchor
             type: string
@@ -2259,6 +2267,9 @@ content:
         fields:
           - name: more
             label: More
+            component: line
+          - name: signed
+            label: Signed
             component: line
   - name: lampTips
     label: Lamp tips

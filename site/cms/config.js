@@ -133,6 +133,9 @@ const sectionBlocks = [
     fields: [
       heading('statement', 'Statement'),
       text('body', 'Text', { long: true }),
+      text('sheetTitle', 'Label above the points', {
+        description: 'Only where the points are shown as a signed sheet (Services: Why BOTZ).',
+      }),
       list(
         object('points', 'Key points', [
           text('title', 'Title'),
@@ -140,6 +143,7 @@ const sectionBlocks = [
         ]),
         '{title.en}',
       ),
+      hidden(string('variant', 'Variant')),
       ...layout,
     ],
   },
