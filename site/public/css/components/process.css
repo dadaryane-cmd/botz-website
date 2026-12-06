@@ -17,6 +17,6 @@
 .step-number {
   display: block;
   margin-bottom: 12px;
-  font: 800 2rem var(--font-display);
+  font: 600 2rem var(--font-mono);
   color: var(--accent-text);
 }

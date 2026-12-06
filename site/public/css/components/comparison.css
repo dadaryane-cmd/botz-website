@@ -30,6 +30,12 @@
   color: var(--accent-text);
 }
 
+/* Prices in the mono font, like the price cards. */
+.comparison td {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
 .comparison th,
 .comparison td {
   padding: 14px 12px;

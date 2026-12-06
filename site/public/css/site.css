@@ -2,7 +2,8 @@
 /* ---- base/fonts.css ---- */
 
 /*
- * The site's fonts, served from /fonts (copied from Google Fonts; all SIL Open Font License).
+ * The site's fonts, served from /fonts (copied from Google Fonts and Fontsource; all SIL Open
+ * Font License).
  * Only the Latin, Cyrillic and Armenian pieces are kept; a browser downloads a piece only when the
  * page has characters in its unicode-range. Noto Sans Armenian is used for Armenian letters only.
  */
@@ -62,42 +63,87 @@
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Body and pricing text: IBM Plex Sans, one variable file per alphabet for every weight. */
+
 @font-face {
-  font-family: 'Golos Text';
+  font-family: 'IBM Plex Sans';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 100 700;
   font-display: swap;
-  src: url('../fonts/golos-text-cyrillic-ext.woff2') format('woff2');
+  src: url('../fonts/ibm-plex-sans-cyrillic-ext.woff2') format('woff2');
   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
 
 @font-face {
-  font-family: 'Golos Text';
+  font-family: 'IBM Plex Sans';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 100 700;
   font-display: swap;
-  src: url('../fonts/golos-text-cyrillic.woff2') format('woff2');
+  src: url('../fonts/ibm-plex-sans-cyrillic.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 @font-face {
-  font-family: 'Golos Text';
+  font-family: 'IBM Plex Sans';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 100 700;
   font-display: swap;
-  src: url('../fonts/golos-text-latin-ext.woff2') format('woff2');
+  src: url('../fonts/ibm-plex-sans-latin-ext.woff2') format('woff2');
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
     U+A720-A7FF;
 }
 
 @font-face {
-  font-family: 'Golos Text';
+  font-family: 'IBM Plex Sans';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 100 700;
   font-display: swap;
-  src: url('../fonts/golos-text-latin.woff2') format('woff2');
+  src: url('../fonts/ibm-plex-sans-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Small tags, numbers and buttons: IBM Plex Mono, SemiBold (600) only. */
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/ibm-plex-mono-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/ibm-plex-mono-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/ibm-plex-mono-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/ibm-plex-mono-latin.woff2') format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -179,7 +225,11 @@
 
   /* Dela Gothic One has Latin and Cyrillic in one weight; Armenian falls back to Noto. */
   --font-display: 'Dela Gothic One', 'Noto Sans Armenian', system-ui, sans-serif;
-  --font-body: 'Golos Text', 'Noto Sans Armenian', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', 'Noto Sans Armenian', system-ui, sans-serif;
+  /* Small tags, numbers and buttons; Armenian letters fall back to Noto Sans Armenian. */
+  --font-mono: 'IBM Plex Mono', 'Noto Sans Armenian', ui-monospace, monospace;
+  /* Armenian words in the mono font keep its wide spaces: tags and buttons pull them closer. */
+  --mono-word-spacing: normal;
   /*
    * Page titles: ultra-condensed and heavy. Anton has no Cyrillic, so Russian falls back to
    * Oswald letter by letter; Armenian uses Noto's extra-condensed width.
@@ -193,6 +243,11 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
   color-scheme: light;
+}
+
+/* Armenian letters come from Noto Sans Armenian, but a space is IBM Plex Mono's (0.6em wide). */
+:root:lang(hy) {
+  --mono-word-spacing: -0.3em;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -347,8 +402,8 @@ p {
 .label {
   display: block;
   margin-bottom: 6px;
-  font-size: 0.8125rem;
-  font-weight: 700;
+  font: 600 0.8125rem var(--font-mono);
+  word-spacing: var(--mono-word-spacing);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -503,7 +558,8 @@ h1.heading {
   padding: 12px 24px;
   border: 2px solid transparent;
   border-radius: 999px;
-  font: 700 1rem/1.2 var(--font-body);
+  font: 600 0.95rem/1.2 var(--font-mono);
+  word-spacing: var(--mono-word-spacing);
   text-decoration: none;
   text-align: center;
   cursor: pointer;
@@ -654,8 +710,8 @@ h1.heading {
   padding: 4px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font: 600 0.75rem var(--font-mono);
+  word-spacing: var(--mono-word-spacing);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -1923,8 +1979,8 @@ h1.heading {
   border-radius: 999px;
   background: var(--text);
   color: var(--bg);
-  font-size: 0.78rem;
-  font-weight: 800;
+  font: 600 0.75rem var(--font-mono);
+  word-spacing: var(--mono-word-spacing);
   white-space: nowrap;
   box-shadow: 0 8px 20px rgb(0 0 0 / 0.18);
   opacity: 0;
@@ -3068,7 +3124,7 @@ a.social-link:focus-visible {
 .step-number {
   display: block;
   margin-bottom: 12px;
-  font: 800 2rem var(--font-display);
+  font: 600 2rem var(--font-mono);
   color: var(--accent-text);
 }
 
@@ -3254,8 +3310,8 @@ a.social-link:focus-visible {
 
 .length-saving {
   display: block;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font: 600 0.75rem var(--font-mono);
+  word-spacing: var(--mono-word-spacing);
   color: var(--accent-text);
 }
 
@@ -3457,7 +3513,7 @@ a.social-link:focus-visible {
 }
 
 .price {
-  font: 800 clamp(1.4rem, 2.6vw, 1.8rem) / 1.2 var(--font-display);
+  font: 600 clamp(1.4rem, 2.6vw, 1.8rem) / 1.2 var(--font-mono);
   /* Digits of equal width, so prices side by side compare at a glance. */
   font-variant-numeric: tabular-nums;
 }
@@ -3570,7 +3626,7 @@ a.social-link:focus-visible {
 
 .estimate-row dd {
   margin: 0;
-  font-weight: 600;
+  font: 600 0.95rem var(--font-mono);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -3814,7 +3870,9 @@ a.social-link:focus-visible {
 
 .preview-tag {
   color: var(--accent-text);
+  font-family: var(--font-mono);
   font-weight: 600;
+  word-spacing: var(--mono-word-spacing);
 }
 
 .preview-tag::before {
@@ -3826,7 +3884,7 @@ a.social-link:focus-visible {
 
 .preview-price {
   margin-left: auto;
-  font: 700 1.2rem var(--font-body);
+  font: 600 1.15rem var(--font-mono);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -3892,6 +3950,12 @@ a.social-link:focus-visible {
   text-align: left;
   font: 700 1.1rem var(--font-display);
   color: var(--accent-text);
+}
+
+/* Prices in the mono font, like the price cards. */
+.comparison td {
+  font-family: var(--font-mono);
+  font-weight: 600;
 }
 
 .comparison th,
@@ -4531,7 +4595,7 @@ a.social-link:focus-visible {
   border-radius: 999px;
   background: var(--text);
   color: var(--bg);
-  font: 700 0.85rem var(--font-body);
+  font: 600 0.85rem var(--font-mono);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   box-shadow: var(--shadow);

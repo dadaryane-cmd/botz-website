@@ -56,7 +56,9 @@
 
 .preview-tag {
   color: var(--accent-text);
+  font-family: var(--font-mono);
   font-weight: 600;
+  word-spacing: var(--mono-word-spacing);
 }
 
 .preview-tag::before {
@@ -68,7 +70,7 @@
 
 .preview-price {
   margin-left: auto;
-  font: 700 1.2rem var(--font-body);
+  font: 600 1.15rem var(--font-mono);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

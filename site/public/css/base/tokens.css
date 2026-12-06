@@ -21,7 +21,11 @@
 
   /* Dela Gothic One has Latin and Cyrillic in one weight; Armenian falls back to Noto. */
   --font-display: 'Dela Gothic One', 'Noto Sans Armenian', system-ui, sans-serif;
-  --font-body: 'Golos Text', 'Noto Sans Armenian', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', 'Noto Sans Armenian', system-ui, sans-serif;
+  /* Small tags, numbers and buttons; Armenian letters fall back to Noto Sans Armenian. */
+  --font-mono: 'IBM Plex Mono', 'Noto Sans Armenian', ui-monospace, monospace;
+  /* Armenian words in the mono font keep its wide spaces: tags and buttons pull them closer. */
+  --mono-word-spacing: normal;
   /*
    * Page titles: ultra-condensed and heavy. Anton has no Cyrillic, so Russian falls back to
    * Oswald letter by letter; Armenian uses Noto's extra-condensed width.
@@ -35,6 +39,11 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
   color-scheme: light;
+}
+
+/* Armenian letters come from Noto Sans Armenian, but a space is IBM Plex Mono's (0.6em wide). */
+:root:lang(hy) {
+  --mono-word-spacing: -0.3em;
 }
 
 @media (prefers-color-scheme: dark) {

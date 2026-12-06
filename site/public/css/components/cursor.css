@@ -23,7 +23,7 @@
   border-radius: 999px;
   background: var(--text);
   color: var(--bg);
-  font: 700 0.85rem var(--font-body);
+  font: 600 0.85rem var(--font-mono);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   box-shadow: var(--shadow);

@@ -38,8 +38,8 @@
 
 .length-saving {
   display: block;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font: 600 0.75rem var(--font-mono);
+  word-spacing: var(--mono-word-spacing);
   color: var(--accent-text);
 }
 
@@ -241,7 +241,7 @@
 }
 
 .price {
-  font: 800 clamp(1.4rem, 2.6vw, 1.8rem) / 1.2 var(--font-display);
+  font: 600 clamp(1.4rem, 2.6vw, 1.8rem) / 1.2 var(--font-mono);
   /* Digits of equal width, so prices side by side compare at a glance. */
   font-variant-numeric: tabular-nums;
 }
@@ -354,7 +354,7 @@
 
 .estimate-row dd {
   margin: 0;
-  font-weight: 600;
+  font: 600 0.95rem var(--font-mono);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
