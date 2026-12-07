@@ -2488,7 +2488,8 @@ a.social-link:focus-visible {
 
 /* Page titles in the heading font, heavier (Black) and larger than other headings. */
 .hero h1.heading {
-  max-width: 22ch;
+  /* Narrow enough that a long title wraps into a block ("Digital Marketing / Agency"). */
+  max-width: 16ch;
   font-family: var(--font-display);
   /* On the narrowest phones a little smaller, so the longest words fit on the screen. */
   font-size: clamp(min(2.9rem, 11.5vw), 8vw, 6.5rem);
