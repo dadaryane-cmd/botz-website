@@ -20,18 +20,20 @@
   --ok: #1e7a3c;
   --error: #b42318;
 
-  /* Dela Gothic One has Latin and Cyrillic in one weight; Armenian falls back to Noto. */
-  --font-display: 'Dela Gothic One', 'Noto Sans Armenian', system-ui, sans-serif;
+  /*
+   * Headings and page titles. Degular Display has Latin letters only: Russian and Armenian
+   * headings switch to Inter Tight (below), so a heading never mixes the two.
+   */
+  --font-display: 'Degular Display', 'Inter Tight', 'Noto Sans Armenian', system-ui, sans-serif;
+  /* Degular Display is set tight; Inter Tight already is. */
+  --heading-tracking: -0.01em;
+  /* Page titles at full width; Armenian ones a little narrower (below). */
+  --title-stretch: normal;
   --font-body: 'IBM Plex Sans', 'Noto Sans Armenian', system-ui, sans-serif;
   /* Small tags, numbers and buttons; Armenian letters fall back to Noto Sans Armenian. */
   --font-mono: 'IBM Plex Mono', 'Noto Sans Armenian', ui-monospace, monospace;
   /* Armenian words in the mono font keep its wide spaces: tags and buttons pull them closer. */
   --mono-word-spacing: normal;
-  /*
-   * Page titles: ultra-condensed and heavy. Anton has no Cyrillic, so Russian falls back to
-   * Oswald letter by letter; Armenian uses Noto's extra-condensed width.
-   */
-  --font-hero: 'Anton', 'Oswald', 'Noto Sans Armenian', 'Arial Narrow', sans-serif;
   --radius: 28px;
   --radius-small: 14px;
   --gutter: clamp(16px, 4vw, 40px);
@@ -42,9 +44,17 @@
   color-scheme: light;
 }
 
-/* Armenian letters come from Noto Sans Armenian, but a space is IBM Plex Mono's (0.6em wide). */
+/* Russian and Armenian headings: Inter Tight for Cyrillic and Latin, Noto for Armenian letters. */
+:root:is(:lang(ru), :lang(hy)) {
+  --font-display: 'Inter Tight', 'Noto Sans Armenian', system-ui, sans-serif;
+  --heading-tracking: 0;
+}
+
 :root:lang(hy) {
+  /* Armenian letters come from Noto Sans Armenian, but a space is IBM Plex Mono's (0.6em wide). */
   --mono-word-spacing: -0.3em;
+  /* Armenian words are long ("գործակալություն"): titles use Noto's semi-condensed width. */
+  --title-stretch: semi-condensed;
 }
 
 @media (prefers-color-scheme: dark) {

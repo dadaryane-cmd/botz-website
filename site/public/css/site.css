@@ -2,62 +2,81 @@
 /* ---- base/fonts.css ---- */
 
 /*
- * The site's fonts, served from /fonts (copied from Google Fonts and Fontsource; all SIL Open
- * Font License).
+ * The site's fonts, served from /fonts. Degular Display is OH no Type Co.'s, under their licence
+ * (ohnotype.co/license); the rest are from Google Fonts and Fontsource (SIL Open Font License).
  * Only the Latin, Cyrillic and Armenian pieces are kept; a browser downloads a piece only when the
  * page has characters in its unicode-range. Noto Sans Armenian is used for Armenian letters only.
  */
 
-@font-face {
-  font-family: 'Anton';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('../fonts/anton-latin-ext.woff2') format('woff2');
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-}
+/*
+ * Headings in English: Degular Display, Bold (700) and Black (800 and heavier). Latin letters
+ * only, so Russian and Armenian headings use Inter Tight and Noto Sans Armenian (tokens.css).
+ */
 
 @font-face {
-  font-family: 'Anton';
+  font-family: 'Degular Display';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 700;
   font-display: swap;
-  src: url('../fonts/anton-latin.woff2') format('woff2');
+  src: url('../fonts/degular-display-bold-latin.woff2') format('woff2');
+  /* Its capitals are 0.6em tall; scaled to Inter Tight's and Noto Sans Armenian's 0.72em. */
+  size-adjust: 120%;
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'Dela Gothic One';
+  font-family: 'Degular Display';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 800 900;
   font-display: swap;
-  src: url('../fonts/dela-gothic-one-cyrillic.woff2') format('woff2');
+  src: url('../fonts/degular-display-black-latin.woff2') format('woff2');
+  /* Its capitals are 0.6em tall; scaled to Inter Tight's and Noto Sans Armenian's 0.72em. */
+  size-adjust: 120%;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Headings in Russian, and Latin words in Armenian headings: Inter Tight, one variable file. */
+
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/inter-tight-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/inter-tight-cyrillic.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 @font-face {
-  font-family: 'Dela Gothic One';
+  font-family: 'Inter Tight';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('../fonts/dela-gothic-one-latin-ext.woff2') format('woff2');
+  src: url('../fonts/inter-tight-latin-ext.woff2') format('woff2');
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
     U+A720-A7FF;
 }
 
 @font-face {
-  font-family: 'Dela Gothic One';
+  font-family: 'Inter Tight';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('../fonts/dela-gothic-one-latin.woff2') format('woff2');
+  src: url('../fonts/inter-tight-latin.woff2') format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -159,47 +178,6 @@
   unicode-range: U+0308, U+0530-058F, U+2010, U+2024, U+25CC, U+FB13-FB17;
 }
 
-@font-face {
-  font-family: 'Oswald';
-  font-style: normal;
-  font-weight: 500 700;
-  font-display: swap;
-  src: url('../fonts/oswald-cyrillic-ext.woff2') format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-
-@font-face {
-  font-family: 'Oswald';
-  font-style: normal;
-  font-weight: 500 700;
-  font-display: swap;
-  src: url('../fonts/oswald-cyrillic.woff2') format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-
-@font-face {
-  font-family: 'Oswald';
-  font-style: normal;
-  font-weight: 500 700;
-  font-display: swap;
-  src: url('../fonts/oswald-latin-ext.woff2') format('woff2');
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-}
-
-@font-face {
-  font-family: 'Oswald';
-  font-style: normal;
-  font-weight: 500 700;
-  font-display: swap;
-  src: url('../fonts/oswald-latin.woff2') format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 /* ---- base/tokens.css ---- */
 
 /*
@@ -224,18 +202,20 @@
   --ok: #1e7a3c;
   --error: #b42318;
 
-  /* Dela Gothic One has Latin and Cyrillic in one weight; Armenian falls back to Noto. */
-  --font-display: 'Dela Gothic One', 'Noto Sans Armenian', system-ui, sans-serif;
+  /*
+   * Headings and page titles. Degular Display has Latin letters only: Russian and Armenian
+   * headings switch to Inter Tight (below), so a heading never mixes the two.
+   */
+  --font-display: 'Degular Display', 'Inter Tight', 'Noto Sans Armenian', system-ui, sans-serif;
+  /* Degular Display is set tight; Inter Tight already is. */
+  --heading-tracking: -0.01em;
+  /* Page titles at full width; Armenian ones a little narrower (below). */
+  --title-stretch: normal;
   --font-body: 'IBM Plex Sans', 'Noto Sans Armenian', system-ui, sans-serif;
   /* Small tags, numbers and buttons; Armenian letters fall back to Noto Sans Armenian. */
   --font-mono: 'IBM Plex Mono', 'Noto Sans Armenian', ui-monospace, monospace;
   /* Armenian words in the mono font keep its wide spaces: tags and buttons pull them closer. */
   --mono-word-spacing: normal;
-  /*
-   * Page titles: ultra-condensed and heavy. Anton has no Cyrillic, so Russian falls back to
-   * Oswald letter by letter; Armenian uses Noto's extra-condensed width.
-   */
-  --font-hero: 'Anton', 'Oswald', 'Noto Sans Armenian', 'Arial Narrow', sans-serif;
   --radius: 28px;
   --radius-small: 14px;
   --gutter: clamp(16px, 4vw, 40px);
@@ -246,9 +226,17 @@
   color-scheme: light;
 }
 
-/* Armenian letters come from Noto Sans Armenian, but a space is IBM Plex Mono's (0.6em wide). */
+/* Russian and Armenian headings: Inter Tight for Cyrillic and Latin, Noto for Armenian letters. */
+:root:is(:lang(ru), :lang(hy)) {
+  --font-display: 'Inter Tight', 'Noto Sans Armenian', system-ui, sans-serif;
+  --heading-tracking: 0;
+}
+
 :root:lang(hy) {
+  /* Armenian letters come from Noto Sans Armenian, but a space is IBM Plex Mono's (0.6em wide). */
   --mono-word-spacing: -0.3em;
+  /* Armenian words are long ("գործակալություն"): titles use Noto's semi-condensed width. */
+  --title-stretch: semi-condensed;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -376,6 +364,7 @@ h3 {
   line-height: 1.15;
   font-family: var(--font-display);
   font-weight: 700;
+  letter-spacing: var(--heading-tracking);
   overflow-wrap: break-word;
 }
 
@@ -2497,15 +2486,20 @@ a.social-link:focus-visible {
   padding: clamp(56px, 10vw, 128px) 0 clamp(40px, 6vw, 72px);
 }
 
-/* Page titles in the tall, condensed hero font, set larger and tighter than other headings. */
+/* Page titles in the heading font, heavier (Black) and larger than other headings. */
 .hero h1.heading {
   max-width: 22ch;
-  font-family: var(--font-hero);
-  /* On the narrowest phones a little smaller, so "գործակալություն" fits on the screen. */
+  font-family: var(--font-display);
+  /* On the narrowest phones a little smaller, so the longest words fit on the screen. */
   font-size: clamp(min(2.9rem, 11.5vw), 8vw, 6.5rem);
   font-weight: 800;
-  font-stretch: extra-condensed;
+  font-stretch: var(--title-stretch);
   line-height: 0.95;
+}
+
+/* Armenian titles' longest words ("ծառայություններ") are 8.75 times the font size wide. */
+:lang(hy) .hero h1.heading {
+  font-size: clamp(min(2.9rem, 9.6vw), 8vw, 6.5rem);
 }
 
 /* Compact title (Contact page): less space and a smaller size, so the form starts near the top. */
@@ -2556,23 +2550,24 @@ a.social-link:focus-visible {
 /*
  * The logo inside a title (`{logo}`), sized so its "B" (with the flame) is exactly as tall as
  * a capital letter of the title font. Measured: the B fills 84% of the image height and ends
- * 11% above its bottom edge; Anton's capitals are 0.88em tall. So 0.88 / 0.84 = 1.05em, and
- * the image drops 0.11 × 1.05 = 0.115em below the baseline to stand the B on it.
+ * 11% above its bottom edge; the title fonts' capitals are 0.72em tall (Degular Display scaled
+ * to match, fonts.css). So 0.72 / 0.84 = 0.86em, and the image drops 0.11 × 0.86 = 0.095em below
+ * the baseline to stand the B on it.
  */
 .inline-logo img {
-  height: 1.05em;
+  height: 0.86em;
   width: auto;
-  vertical-align: -0.115em;
+  vertical-align: -0.095em;
 }
 
 /*
  * Letters after the logo stand on the same line as the capital before them, and reach the top
  * of the logo's "OTZ": from the baseline (the bottom of the B) up to the top of OTZ is
- * (0.89 − 0.28) × 1.05em ≈ 0.63em. font-size-adjust sets the lowercase height directly, so this
- * holds in every font (Anton, Noto Sans Armenian…).
+ * (0.89 − 0.28) × 0.86em ≈ 0.52em. font-size-adjust sets the lowercase height directly, so this
+ * holds in every font (Degular Display, Inter Tight, Noto Sans Armenian).
  */
 .logo-letters {
-  font-size-adjust: ex-height 0.63;
+  font-size-adjust: ex-height 0.52;
 }
 
 /* On every page title, the highlighted phrase starts its own line. */
@@ -2742,19 +2737,24 @@ a.social-link:focus-visible {
   pointer-events: none;
 }
 
-/* In the page title's tall, condensed font (hero.css), so the two read as one voice. */
+/* In the page titles' font and weight (hero.css), so the two read as one voice. */
 .statement-title {
   /*
    * On phones as large as the longest word allows, so the words fill the screen: --fit is how
-   * many times the font size that word is wide ("с творческим" 5.6, "creative twist." 5.8, with
-   * a little to spare).
+   * many times the font size that word is wide ("creative twist." 6.7, "с творческим" 6.8, with
+   * a little to spare; Armenian below).
    */
-  --fit: 6.2;
+  --fit: 7.1;
   max-width: 20ch;
   margin: 0 auto;
-  font: 800 min((100vw - 2 * var(--gutter)) / var(--fit), 6rem) / 1 var(--font-hero);
-  font-stretch: extra-condensed;
+  font: 800 min((100vw - 2 * var(--gutter)) / var(--fit), 6rem) / 1 var(--font-display);
+  font-stretch: var(--title-stretch);
   text-wrap: balance;
+}
+
+/* "Ռազմավարություն՝" is 9.75 times the font size wide. */
+:lang(hy) .statement-title {
+  --fit: 10.2;
 }
 
 .statement-line {
@@ -3306,13 +3306,13 @@ a.social-link:focus-visible {
   max-width: 720px;
 }
 
-/* The page title, set in the hero's tall, condensed font like other page titles. */
+/* The page title, set heavy and large like other page titles (hero.css). */
 .profile-name {
   margin: 0;
-  font-family: var(--font-hero);
+  font-family: var(--font-display);
   font-size: clamp(3rem, 8vw, 5.5rem);
   font-weight: 800;
-  font-stretch: extra-condensed;
+  font-stretch: var(--title-stretch);
   line-height: 0.95;
 }
 
@@ -4825,10 +4825,10 @@ a.social-link:focus-visible {
 
 /* Like the page titles, a little smaller: article titles are longer. */
 .article-title {
-  font-family: var(--font-hero);
+  font-family: var(--font-display);
   font-size: clamp(2.2rem, 5vw, 3.6rem);
   font-weight: 800;
-  font-stretch: extra-condensed;
+  font-stretch: var(--title-stretch);
   line-height: 1;
 }
 

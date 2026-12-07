@@ -82,6 +82,7 @@ h3 {
   line-height: 1.15;
   font-family: var(--font-display);
   font-weight: 700;
+  letter-spacing: var(--heading-tracking);
   overflow-wrap: break-word;
 }
 

@@ -126,10 +126,10 @@
 
 /* Like the page titles, a little smaller: article titles are longer. */
 .article-title {
-  font-family: var(--font-hero);
+  font-family: var(--font-display);
   font-size: clamp(2.2rem, 5vw, 3.6rem);
   font-weight: 800;
-  font-stretch: extra-condensed;
+  font-stretch: var(--title-stretch);
   line-height: 1;
 }
 

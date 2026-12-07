@@ -44,7 +44,7 @@ describe('css/site.css (all stylesheets in one)', () => {
   })
 
   it('rewrites a path one folder up, as for the fonts', () => {
-    assert.ok(bundle.includes("url('../fonts/anton-latin.woff2')"))
+    assert.ok(bundle.includes("url('../fonts/ibm-plex-sans-latin.woff2')"))
   })
 })
 

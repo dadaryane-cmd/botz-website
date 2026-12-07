@@ -167,34 +167,34 @@
           location.replace(alternate.href + search + location.hash)
         }
 
-        // The header and first section in each language (css/base/fonts.css): page titles (Anton;
-        // Russian falls back to Oswald, Armenian to Noto), body text (IBM Plex Sans) and the buttons
-        // (IBM Plex Mono). Each font with a sample letter, which picks the right piece of it (Latin,
-        // Cyrillic or Armenian). Armenian and Russian titles also have Latin words ("SMM, SEO"), drawn
-        // in Anton.
+        // The header and first section in each language (css/base/fonts.css): page titles (Degular
+        // Display Black in English; Inter Tight in Russian, and Noto Sans Armenian with Inter Tight for
+        // Latin words in Armenian), body text (IBM Plex Sans) and the buttons (IBM Plex Mono). Each font
+        // with a sample letter, which picks the right piece of it (Latin, Cyrillic or Armenian), and the
+        // titles' weight, which picks Degular's Black file.
         const FIRST_SCREEN_FONTS = {
           hy: [
-            ['Noto Sans Armenian', 'Ա'],
-            ['Anton', 'A'],
+            ['Noto Sans Armenian', 'Ա', 800],
+            ['Inter Tight', 'A', 800],
             ['IBM Plex Sans', 'A'],
             ['IBM Plex Mono', 'A'],
           ],
           en: [
-            ['Anton', 'A'],
+            ['Degular Display', 'A', 800],
             ['IBM Plex Sans', 'A'],
             ['IBM Plex Mono', 'A'],
           ],
           ru: [
-            ['Oswald', 'Б'],
-            ['Anton', 'A'],
+            ['Inter Tight', 'Б', 800],
+            ['Inter Tight', 'A', 800],
             ['IBM Plex Sans', 'Б'],
             ['IBM Plex Sans', 'A'],
             ['IBM Plex Mono', 'Б'],
           ],
         }
-        for (const [family, sample] of FIRST_SCREEN_FONTS[language]) {
+        for (const [family, sample, weight = 400] of FIRST_SCREEN_FONTS[language]) {
           // Loading through the font set (not a <link> preload) lets main.js wait on document.fonts.
-          document.fonts.load(`1em "${family}"`, sample).catch(() => {})
+          document.fonts.load(`${weight} 1em "${family}"`, sample).catch(() => {})
         }
 
         // The home page's first screen is the fire picture (a CSS background). Browsers without AVIF

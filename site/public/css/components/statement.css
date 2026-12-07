@@ -47,19 +47,24 @@
   pointer-events: none;
 }
 
-/* In the page title's tall, condensed font (hero.css), so the two read as one voice. */
+/* In the page titles' font and weight (hero.css), so the two read as one voice. */
 .statement-title {
   /*
    * On phones as large as the longest word allows, so the words fill the screen: --fit is how
-   * many times the font size that word is wide ("с творческим" 5.6, "creative twist." 5.8, with
-   * a little to spare).
+   * many times the font size that word is wide ("creative twist." 6.7, "с творческим" 6.8, with
+   * a little to spare; Armenian below).
    */
-  --fit: 6.2;
+  --fit: 7.1;
   max-width: 20ch;
   margin: 0 auto;
-  font: 800 min((100vw - 2 * var(--gutter)) / var(--fit), 6rem) / 1 var(--font-hero);
-  font-stretch: extra-condensed;
+  font: 800 min((100vw - 2 * var(--gutter)) / var(--fit), 6rem) / 1 var(--font-display);
+  font-stretch: var(--title-stretch);
   text-wrap: balance;
+}
+
+/* "Ռազմավարություն՝" is 9.75 times the font size wide. */
+:lang(hy) .statement-title {
+  --fit: 10.2;
 }
 
 .statement-line {
