@@ -23,9 +23,9 @@
       "buttons": [
         {
           "label": {
-            "hy": "Գրել Մարիամին",
-            "en": "Write to Mariam",
-            "ru": "Написать Мариам"
+            "hy": "Խորհրդակցել SMM մասնագետի հետ",
+            "en": "Consult with SMM Specialist",
+            "ru": "Консультация SMM-специалиста"
           },
           "href": "#contact",
           "style": "primary"
