@@ -30,9 +30,11 @@
   /* Page titles at full width; Armenian ones a little narrower (below). */
   --title-stretch: normal;
   --font-body: 'IBM Plex Sans', 'Noto Sans Armenian', system-ui, sans-serif;
-  /* Small tags, numbers and buttons; Armenian letters fall back to Noto Sans Armenian. */
+  /* Buttons, in every language: Inter Tight for Latin and Cyrillic, Noto for Armenian letters. */
+  --font-button: 'Inter Tight', 'Noto Sans Armenian', system-ui, sans-serif;
+  /* Small tags and numbers; Armenian letters fall back to Noto Sans Armenian. */
   --font-mono: 'IBM Plex Mono', 'Noto Sans Armenian', ui-monospace, monospace;
-  /* Armenian words in the mono font keep its wide spaces: tags and buttons pull them closer. */
+  /* Armenian words in the mono font keep its wide spaces: tags pull them closer. */
   --mono-word-spacing: normal;
   --radius: 28px;
   --radius-small: 14px;

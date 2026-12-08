@@ -9,8 +9,7 @@
   padding: 12px 24px;
   border: 2px solid transparent;
   border-radius: 999px;
-  font: 600 0.95rem/1.2 var(--font-mono);
-  word-spacing: var(--mono-word-spacing);
+  font: 600 1rem/1.2 var(--font-button);
   text-decoration: none;
   text-align: center;
   cursor: pointer;
