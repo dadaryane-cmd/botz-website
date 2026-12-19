@@ -182,23 +182,24 @@
 
 /*
  * Design tokens: colours (light and dark), fonts, radii, spacing.
- * "Sunset" palette: #24213B night navy, #EA4823 sunset red, #9D282B crimson, #602332 plum
- * (the fire) and #F4EBEA blush. In the light theme the red is a shade deeper (#CF3A18), so the
- * white labels on it stay readable; in the dark theme labels on the red are deep navy.
+ * Brand palette (December 2026 rebrand): #931C16 red, #FFFFFF white and #1E2225 charcoal.
+ * The light theme is white with charcoal text and the red as is. On the charcoal of the dark
+ * theme that red is too dark to see, so buttons use a brighter shade of it and red text a
+ * lighter one; labels on the red are white in both themes.
  */
 
 :root {
-  --bg: #f4ebea;
-  --surface: #ebdedd;
-  --card: #fbf6f5;
-  --text: #24213b;
-  --muted: #57536a;
-  --border: #dfcfcd;
-  --accent: #cf3a18;
-  --accent-text: #9d282b;
+  --bg: #ffffff;
+  --surface: #f3f3f3;
+  --card: #ffffff;
+  --text: #1e2225;
+  --muted: #5a5f64;
+  --border: #e2e2e2;
+  --accent: #931c16;
+  --accent-text: #931c16;
   --on-accent: #ffffff;
-  --inverse-bg: #24213b;
-  --inverse-text: #f4ebea;
+  --inverse-bg: #1e2225;
+  --inverse-text: #ffffff;
   --ok: #1e7a3c;
   --error: #b42318;
 
@@ -221,7 +222,7 @@
   --radius: 28px;
   --radius-small: 14px;
   --gutter: clamp(16px, 4vw, 40px);
-  --shadow: 0 1px 2px rgb(36 33 59 / 0.05), 0 8px 24px rgb(36 33 59 / 0.08);
+  --shadow: 0 1px 2px rgb(30 34 37 / 0.05), 0 8px 24px rgb(30 34 37 / 0.08);
   /* Motion curves: things arrive quickly and settle softly, and leave quickly. */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
@@ -243,17 +244,17 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #2b2748;
-    --surface: #36315a;
-    --card: #332f55;
-    --text: #fdf8f7;
-    --muted: #d6cfdc;
-    --border: #4c4673;
-    --accent: #f4532b;
-    --accent-text: #ff7a52;
-    --on-accent: #15132a;
-    --inverse-bg: #f4ebea;
-    --inverse-text: #24213b;
+    --bg: #1e2225;
+    --surface: #282d31;
+    --card: #252a2e;
+    --text: #ffffff;
+    --muted: #b4b9be;
+    --border: #3b4146;
+    --accent: #c42d22;
+    --accent-text: #ef7366;
+    --on-accent: #ffffff;
+    --inverse-bg: #ffffff;
+    --inverse-text: #1e2225;
     --ok: #6ee09b;
     --error: #ff8a80;
     --shadow: none;
@@ -261,19 +262,19 @@
   }
 }
 
-/* Night navy, lifted a little (December 2026) so the page reads bright, not faded. */
+/* The brand charcoal. */
 :root[data-theme='dark'] {
-  --bg: #2b2748;
-  --surface: #36315a;
-  --card: #332f55;
-  --text: #fdf8f7;
-  --muted: #d6cfdc;
-  --border: #4c4673;
-  --accent: #f4532b;
-  --accent-text: #ff7a52;
-  --on-accent: #15132a;
-  --inverse-bg: #f4ebea;
-  --inverse-text: #24213b;
+  --bg: #1e2225;
+  --surface: #282d31;
+  --card: #252a2e;
+  --text: #ffffff;
+  --muted: #b4b9be;
+  --border: #3b4146;
+  --accent: #c42d22;
+  --accent-text: #ef7366;
+  --on-accent: #ffffff;
+  --inverse-bg: #ffffff;
+  --inverse-text: #1e2225;
   --ok: #6ee09b;
   --error: #ff8a80;
   --shadow: none;
@@ -2206,7 +2207,7 @@ h1.heading {
 }
 
 [data-theme='dark'] .site-footer {
-  --footer-bg: #1b1930;
+  --footer-bg: #16191b;
   --footer-text: var(--text);
 }
 
@@ -2550,26 +2551,26 @@ a.social-link:focus-visible {
 }
 
 /*
- * The logo inside a title (`{logo}`), sized so its "B" (with the flame) is exactly as tall as
- * a capital letter of the title font. Measured: the B fills 84% of the image height and ends
- * 11% above its bottom edge; the title fonts' capitals are 0.72em tall (Degular Display scaled
- * to match, fonts.css). So 0.72 / 0.84 = 0.86em, and the image drops 0.11 × 0.86 = 0.095em below
- * the baseline to stand the B on it.
+ * The logo inside a title (`{logo}`), sized so its "B" is exactly as tall as a capital letter of
+ * the title font. Measured: the B fills 90% of the logo's height and ends 1% above its bottom
+ * edge (the z's wave dips below); the title fonts' capitals are 0.72em tall (Degular Display
+ * scaled to match, fonts.css). So 0.72 / 0.9 = 0.8em, and the logo drops 0.01 × 0.8em below the
+ * baseline to stand the B on it.
  */
 .inline-logo img {
-  height: 0.86em;
+  height: 0.8em;
   width: auto;
-  vertical-align: -0.095em;
+  vertical-align: -0.008em;
 }
 
 /*
- * Letters after the logo stand on the same line as the capital before them, and reach the top
- * of the logo's "OTZ": from the baseline (the bottom of the B) up to the top of OTZ is
- * (0.89 − 0.28) × 0.86em ≈ 0.52em. font-size-adjust sets the lowercase height directly, so this
- * holds in every font (Degular Display, Inter Tight, Noto Sans Armenian).
+ * Letters after the logo stand on the same line as the capital before them, and are as tall as
+ * the logo's "otz": 77% of the B, so 0.77 × 0.72em ≈ 0.56em. font-size-adjust sets the
+ * lowercase height directly, so this holds in every font (Degular Display, Inter Tight, Noto
+ * Sans Armenian).
  */
 .logo-letters {
-  font-size-adjust: ex-height 0.52;
+  font-size-adjust: ex-height 0.56;
 }
 
 /* On every page title, the highlighted phrase starts its own line. */
@@ -4348,9 +4349,9 @@ a.social-link:focus-visible {
   margin-left: 8px;
 }
 
-/* At night the highlighted row is lighter than the page: a lighter orange keeps the tag legible. */
+/* At night the highlighted row is lighter than the page: the lighter red keeps the tag legible. */
 :root[data-theme='dark'] .comparison .is-recommended .preview-tag {
-  color: #f47a5a;
+  color: var(--accent-text);
 }
 
 .comparison .is-unavailable {
@@ -4712,13 +4713,11 @@ a.social-link:focus-visible {
   background: var(--surface);
 }
 
-/* An article without a cover: the logo on the fire colours, night navy in both themes. */
+/* An article without a cover: the white logo on the brand red, in both themes. */
 .post-cover-empty {
   display: grid;
   place-items: center;
-  background:
-    radial-gradient(circle at 24% 130%, #ea4823 0, #9d282b 28%, #602332 52%, transparent 80%),
-    #24213b;
+  background: #931c16;
 }
 
 .post-cover-logo {

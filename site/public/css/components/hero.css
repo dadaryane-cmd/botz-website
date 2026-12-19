@@ -68,26 +68,26 @@
 }
 
 /*
- * The logo inside a title (`{logo}`), sized so its "B" (with the flame) is exactly as tall as
- * a capital letter of the title font. Measured: the B fills 84% of the image height and ends
- * 11% above its bottom edge; the title fonts' capitals are 0.72em tall (Degular Display scaled
- * to match, fonts.css). So 0.72 / 0.84 = 0.86em, and the image drops 0.11 × 0.86 = 0.095em below
- * the baseline to stand the B on it.
+ * The logo inside a title (`{logo}`), sized so its "B" is exactly as tall as a capital letter of
+ * the title font. Measured: the B fills 90% of the logo's height and ends 1% above its bottom
+ * edge (the z's wave dips below); the title fonts' capitals are 0.72em tall (Degular Display
+ * scaled to match, fonts.css). So 0.72 / 0.9 = 0.8em, and the logo drops 0.01 × 0.8em below the
+ * baseline to stand the B on it.
  */
 .inline-logo img {
-  height: 0.86em;
+  height: 0.8em;
   width: auto;
-  vertical-align: -0.095em;
+  vertical-align: -0.008em;
 }
 
 /*
- * Letters after the logo stand on the same line as the capital before them, and reach the top
- * of the logo's "OTZ": from the baseline (the bottom of the B) up to the top of OTZ is
- * (0.89 − 0.28) × 0.86em ≈ 0.52em. font-size-adjust sets the lowercase height directly, so this
- * holds in every font (Degular Display, Inter Tight, Noto Sans Armenian).
+ * Letters after the logo stand on the same line as the capital before them, and are as tall as
+ * the logo's "otz": 77% of the B, so 0.77 × 0.72em ≈ 0.56em. font-size-adjust sets the
+ * lowercase height directly, so this holds in every font (Degular Display, Inter Tight, Noto
+ * Sans Armenian).
  */
 .logo-letters {
-  font-size-adjust: ex-height 0.52;
+  font-size-adjust: ex-height 0.56;
 }
 
 /* On every page title, the highlighted phrase starts its own line. */

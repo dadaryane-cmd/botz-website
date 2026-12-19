@@ -14,7 +14,7 @@
 }
 
 [data-theme='dark'] .site-footer {
-  --footer-bg: #1b1930;
+  --footer-bg: #16191b;
   --footer-text: var(--text);
 }
 

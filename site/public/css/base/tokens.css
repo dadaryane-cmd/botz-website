@@ -1,22 +1,23 @@
 /*
  * Design tokens: colours (light and dark), fonts, radii, spacing.
- * "Sunset" palette: #24213B night navy, #EA4823 sunset red, #9D282B crimson, #602332 plum
- * (the fire) and #F4EBEA blush. In the light theme the red is a shade deeper (#CF3A18), so the
- * white labels on it stay readable; in the dark theme labels on the red are deep navy.
+ * Brand palette (December 2026 rebrand): #931C16 red, #FFFFFF white and #1E2225 charcoal.
+ * The light theme is white with charcoal text and the red as is. On the charcoal of the dark
+ * theme that red is too dark to see, so buttons use a brighter shade of it and red text a
+ * lighter one; labels on the red are white in both themes.
  */
 
 :root {
-  --bg: #f4ebea;
-  --surface: #ebdedd;
-  --card: #fbf6f5;
-  --text: #24213b;
-  --muted: #57536a;
-  --border: #dfcfcd;
-  --accent: #cf3a18;
-  --accent-text: #9d282b;
+  --bg: #ffffff;
+  --surface: #f3f3f3;
+  --card: #ffffff;
+  --text: #1e2225;
+  --muted: #5a5f64;
+  --border: #e2e2e2;
+  --accent: #931c16;
+  --accent-text: #931c16;
   --on-accent: #ffffff;
-  --inverse-bg: #24213b;
-  --inverse-text: #f4ebea;
+  --inverse-bg: #1e2225;
+  --inverse-text: #ffffff;
   --ok: #1e7a3c;
   --error: #b42318;
 
@@ -39,7 +40,7 @@
   --radius: 28px;
   --radius-small: 14px;
   --gutter: clamp(16px, 4vw, 40px);
-  --shadow: 0 1px 2px rgb(36 33 59 / 0.05), 0 8px 24px rgb(36 33 59 / 0.08);
+  --shadow: 0 1px 2px rgb(30 34 37 / 0.05), 0 8px 24px rgb(30 34 37 / 0.08);
   /* Motion curves: things arrive quickly and settle softly, and leave quickly. */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
@@ -61,17 +62,17 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #2b2748;
-    --surface: #36315a;
-    --card: #332f55;
-    --text: #fdf8f7;
-    --muted: #d6cfdc;
-    --border: #4c4673;
-    --accent: #f4532b;
-    --accent-text: #ff7a52;
-    --on-accent: #15132a;
-    --inverse-bg: #f4ebea;
-    --inverse-text: #24213b;
+    --bg: #1e2225;
+    --surface: #282d31;
+    --card: #252a2e;
+    --text: #ffffff;
+    --muted: #b4b9be;
+    --border: #3b4146;
+    --accent: #c42d22;
+    --accent-text: #ef7366;
+    --on-accent: #ffffff;
+    --inverse-bg: #ffffff;
+    --inverse-text: #1e2225;
     --ok: #6ee09b;
     --error: #ff8a80;
     --shadow: none;
@@ -79,19 +80,19 @@
   }
 }
 
-/* Night navy, lifted a little (December 2026) so the page reads bright, not faded. */
+/* The brand charcoal. */
 :root[data-theme='dark'] {
-  --bg: #2b2748;
-  --surface: #36315a;
-  --card: #332f55;
-  --text: #fdf8f7;
-  --muted: #d6cfdc;
-  --border: #4c4673;
-  --accent: #f4532b;
-  --accent-text: #ff7a52;
-  --on-accent: #15132a;
-  --inverse-bg: #f4ebea;
-  --inverse-text: #24213b;
+  --bg: #1e2225;
+  --surface: #282d31;
+  --card: #252a2e;
+  --text: #ffffff;
+  --muted: #b4b9be;
+  --border: #3b4146;
+  --accent: #c42d22;
+  --accent-text: #ef7366;
+  --on-accent: #ffffff;
+  --inverse-bg: #ffffff;
+  --inverse-text: #1e2225;
   --ok: #6ee09b;
   --error: #ff8a80;
   --shadow: none;

@@ -11,13 +11,11 @@
   background: var(--surface);
 }
 
-/* An article without a cover: the logo on the fire colours, night navy in both themes. */
+/* An article without a cover: the white logo on the brand red, in both themes. */
 .post-cover-empty {
   display: grid;
   place-items: center;
-  background:
-    radial-gradient(circle at 24% 130%, #ea4823 0, #9d282b 28%, #602332 52%, transparent 80%),
-    #24213b;
+  background: #931c16;
 }
 
 .post-cover-logo {

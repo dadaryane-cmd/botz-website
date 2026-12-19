@@ -42,14 +42,8 @@ export function cover(post, { eager = false } = {}) {
     return h(
       'div',
       { class: 'post-cover post-cover-empty', 'aria-hidden': 'true' },
-      // The light-on-dark logo: the panel is night navy in both themes (blog.css).
-      logoPicture('dark', {
-        alt: '',
-        class: 'post-cover-logo',
-        sizes: '200px',
-        width: 600,
-        height: 235,
-      }),
+      // The white logo: the panel is the brand red in both themes (blog.css).
+      logoPicture('dark', { alt: '', class: 'post-cover-logo' }),
     )
   }
   return picture({
