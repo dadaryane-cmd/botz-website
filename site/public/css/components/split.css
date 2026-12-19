@@ -71,7 +71,6 @@
 .promise-sheet-title {
   margin: 0 0 8px;
   font: 600 0.8125rem var(--font-mono);
-  word-spacing: var(--mono-word-spacing);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
@@ -128,7 +127,6 @@
 
 .promise-signed {
   font: 600 0.75rem var(--font-mono);
-  word-spacing: var(--mono-word-spacing);
   color: var(--sheet-muted);
 }
 

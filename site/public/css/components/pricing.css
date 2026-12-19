@@ -39,7 +39,6 @@
 .length-saving {
   display: block;
   font: 600 0.75rem var(--font-mono);
-  word-spacing: var(--mono-word-spacing);
   color: var(--accent-text);
 }
 

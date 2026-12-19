@@ -30,14 +30,12 @@
   font-family: var(--font-display);
   font-size: clamp(3rem, 8vw, 5.5rem);
   font-weight: 800;
-  font-stretch: var(--title-stretch);
   line-height: 0.95;
 }
 
 .profile-role {
   margin: 12px 0 24px;
   font: 600 0.95rem var(--font-mono);
-  word-spacing: var(--mono-word-spacing);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--accent-text);

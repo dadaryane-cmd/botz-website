@@ -167,31 +167,27 @@
           location.replace(alternate.href + search + location.hash)
         }
 
-        // The header and first section in each language (css/base/fonts.css): page titles (Degular
-        // Display Black in English; Inter Tight in Russian, and Noto Sans Armenian with Inter Tight for
-        // Latin words in Armenian), body text (IBM Plex Sans) and the buttons (IBM Plex Mono). Each font
-        // with a sample letter, which picks the right piece of it (Latin, Cyrillic or Armenian), and the
-        // titles' weight, which picks Degular's Black file.
+        // The header and first section in each language are all Mardoto (css/base/fonts.css): page
+        // titles in Black (800), the menu and buttons in Bold (600 and 700) and body text in Regular.
+        // A sample letter picks the file for the page's script (Latin, Armenian, or Roboto's Cyrillic,
+        // one variable file for every weight).
         const FIRST_SCREEN_FONTS = {
           hy: [
-            ['Noto Sans Armenian', 'Ա', 800],
-            ['Inter Tight', 'A', 800],
-            ['IBM Plex Sans', 'A'],
-            ['IBM Plex Mono', 'A'],
+            ['Mardoto', 'Ա', 800],
+            ['Mardoto', 'Ա', 700],
+            ['Mardoto', 'Ա'],
+            ['Mardoto', 'A'],
           ],
           en: [
-            ['Degular Display', 'A', 800],
-            // The buttons' font (the header's "Free audit" is on the first screen).
-            ['Inter Tight', 'A', 600],
-            ['IBM Plex Sans', 'A'],
-            ['IBM Plex Mono', 'A'],
+            ['Mardoto', 'A', 800],
+            ['Mardoto', 'A', 700],
+            ['Mardoto', 'A'],
           ],
           ru: [
-            ['Inter Tight', 'Б', 800],
-            ['Inter Tight', 'A', 800],
-            ['IBM Plex Sans', 'Б'],
-            ['IBM Plex Sans', 'A'],
-            ['IBM Plex Mono', 'Б'],
+            ['Mardoto', 'Б'],
+            ['Mardoto', 'A', 800],
+            ['Mardoto', 'A', 700],
+            ['Mardoto', 'A'],
           ],
         }
         for (const [family, sample, weight = 400] of FIRST_SCREEN_FONTS[language]) {

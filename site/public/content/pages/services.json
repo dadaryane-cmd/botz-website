@@ -252,7 +252,8 @@
         },
         "href": "contact.html"
       },
-      "id": "strategy"
+      "id": "strategy",
+      "background": "surface"
     },
     {
       "type": "process",
@@ -300,7 +301,7 @@
         }
       ],
       "id": "approach",
-      "background": "surface"
+      "background": "inverse"
     },
     {
       "type": "split",

@@ -477,7 +477,6 @@
   background: var(--text);
   color: var(--bg);
   font: 600 0.75rem var(--font-mono);
-  word-spacing: var(--mono-word-spacing);
   white-space: nowrap;
   box-shadow: 0 8px 20px rgb(0 0 0 / 0.18);
   opacity: 0;

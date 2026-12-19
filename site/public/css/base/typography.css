@@ -17,7 +17,6 @@
   display: block;
   margin-bottom: 6px;
   font: 600 0.8125rem var(--font-mono);
-  word-spacing: var(--mono-word-spacing);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);

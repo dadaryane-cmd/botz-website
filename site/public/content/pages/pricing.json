@@ -121,7 +121,7 @@
           "style": "primary"
         }
       ],
-      "background": "inverse"
+      "background": "brand"
     },
     {
       "type": "faq",

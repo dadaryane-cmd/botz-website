@@ -65,7 +65,8 @@
         "ru": "Сайты, которые делает Эдгар"
       },
       "category": "website",
-      "id": "websites"
+      "id": "websites",
+      "background": "inverse"
     },
     {
       "type": "blogList",
@@ -96,7 +97,7 @@
       },
       "service": "seo",
       "id": "contact",
-      "background": "surface"
+      "background": "brand"
     }
   ]
 }

@@ -57,7 +57,7 @@
     },
     {
       "type": "split",
-      "background": "surface",
+      "background": "inverse",
       "statement": {
         "hy": "Ինչպես ենք աշխատում ձեզ հետ",
         "en": "Working with us",

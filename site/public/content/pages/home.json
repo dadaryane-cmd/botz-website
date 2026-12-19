@@ -181,7 +181,8 @@
           }
         }
       ],
-      "id": "services"
+      "id": "services",
+      "background": "inverse"
     },
     {
       "type": "team",
@@ -276,7 +277,7 @@
         "ru": "Позвоните, напишите в WhatsApp или отправьте форму."
       },
       "id": "contact",
-      "background": "surface"
+      "background": "brand"
     }
   ]
 }

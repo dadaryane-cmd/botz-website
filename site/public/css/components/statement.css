@@ -51,20 +51,14 @@
 .statement-title {
   /*
    * On phones as large as the longest word allows, so the words fill the screen: --fit is how
-   * many times the font size that word is wide ("creative twist." 6.7, "с творческим" 6.8, with
-   * a little to spare; Armenian below).
+   * many times the font size that word is wide in Mardoto ("creative twist." 6.4, "с творческим"
+   * 6.5, with a little to spare; Armenian below).
    */
-  --fit: 7.1;
+  --fit: 6.8;
   max-width: 20ch;
   margin: 0 auto;
   font: 800 min((100vw - 2 * var(--gutter)) / var(--fit), 6rem) / 1 var(--font-display);
-  font-stretch: var(--title-stretch);
   text-wrap: balance;
-}
-
-/* "Ռազմավարություն՝" is 9.75 times the font size wide. */
-:lang(hy) .statement-title {
-  --fit: 10.2;
 }
 
 .statement-line {
@@ -85,9 +79,9 @@
   transition: opacity 0.2s linear;
 }
 
-/* "Ռազմավարություն՝" is 8.4 times the font size wide and must stay one word. */
+/* "Ռազմավարություն՝" is 9.4 times the font size wide and must stay one word. */
 :lang(hy) .statement-title {
-  --fit: 8.7;
+  --fit: 9.8;
 }
 
 /* Armenian capitals are all of a height and hard to read spaced out: normal letters there. */

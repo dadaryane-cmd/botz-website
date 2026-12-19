@@ -7,8 +7,11 @@
  */
 
 :root {
+  /* The brand red as is, in both themes (the red band, layout.css). */
+  --brand-red: #931c16;
   --bg: #ffffff;
-  --surface: #f3f3f3;
+  /* A soft blush of the brand red, so light bands alternate warm and white, not grey. */
+  --surface: #f7efee;
   --card: #ffffff;
   --text: #1e2225;
   --muted: #5a5f64;
@@ -18,25 +21,22 @@
   --on-accent: #ffffff;
   --inverse-bg: #1e2225;
   --inverse-text: #ffffff;
+  /* On a charcoal band the red is the dark theme's brighter shades, to be seen. */
+  --inverse-accent: #c42d22;
+  --inverse-accent-text: #ef7366;
   --ok: #1e7a3c;
   --error: #b42318;
 
   /*
-   * Headings and page titles. Degular Display has Latin letters only: Russian and Armenian
-   * headings switch to Inter Tight (below), so a heading never mixes the two.
+   * One brand font, Mardoto, for every text in every language (fonts.css: its Russian letters
+   * come from Roboto, which Mardoto is drawn from). The roles stay separate tokens so a
+   * heading or tag font can change on its own later.
    */
-  --font-display: 'Degular Display', 'Inter Tight', 'Noto Sans Armenian', system-ui, sans-serif;
-  /* Degular Display is set tight; Inter Tight already is. */
+  --font-display: 'Mardoto', system-ui, sans-serif;
   --heading-tracking: -0.01em;
-  /* Page titles at full width; Armenian ones a little narrower (below). */
-  --title-stretch: normal;
-  --font-body: 'IBM Plex Sans', 'Noto Sans Armenian', system-ui, sans-serif;
-  /* Buttons, in every language: Inter Tight for Latin and Cyrillic, Noto for Armenian letters. */
-  --font-button: 'Inter Tight', 'Noto Sans Armenian', system-ui, sans-serif;
-  /* Small tags and numbers; Armenian letters fall back to Noto Sans Armenian. */
-  --font-mono: 'IBM Plex Mono', 'Noto Sans Armenian', ui-monospace, monospace;
-  /* Armenian words in the mono font keep its wide spaces: tags pull them closer. */
-  --mono-word-spacing: normal;
+  --font-body: 'Mardoto', system-ui, sans-serif;
+  --font-button: 'Mardoto', system-ui, sans-serif;
+  --font-mono: 'Mardoto', system-ui, sans-serif;
   --radius: 28px;
   --radius-small: 14px;
   --gutter: clamp(16px, 4vw, 40px);
@@ -45,19 +45,6 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
   color-scheme: light;
-}
-
-/* Russian and Armenian headings: Inter Tight for Cyrillic and Latin, Noto for Armenian letters. */
-:root:is(:lang(ru), :lang(hy)) {
-  --font-display: 'Inter Tight', 'Noto Sans Armenian', system-ui, sans-serif;
-  --heading-tracking: 0;
-}
-
-:root:lang(hy) {
-  /* Armenian letters come from Noto Sans Armenian, but a space is IBM Plex Mono's (0.6em wide). */
-  --mono-word-spacing: -0.3em;
-  /* Armenian words are long ("գործակալություն"): titles use Noto's semi-condensed width. */
-  --title-stretch: semi-condensed;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -73,6 +60,8 @@
     --on-accent: #ffffff;
     --inverse-bg: #ffffff;
     --inverse-text: #1e2225;
+    --inverse-accent: #931c16;
+    --inverse-accent-text: #931c16;
     --ok: #6ee09b;
     --error: #ff8a80;
     --shadow: none;
@@ -93,6 +82,8 @@
   --on-accent: #ffffff;
   --inverse-bg: #ffffff;
   --inverse-text: #1e2225;
+  --inverse-accent: #931c16;
+  --inverse-accent-text: #931c16;
   --ok: #6ee09b;
   --error: #ff8a80;
   --shadow: none;

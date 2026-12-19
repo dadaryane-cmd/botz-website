@@ -13,11 +13,10 @@
   /* On the narrowest phones a little smaller, so the longest words fit on the screen. */
   font-size: clamp(min(2.9rem, 11.5vw), 8vw, 6.5rem);
   font-weight: 800;
-  font-stretch: var(--title-stretch);
   line-height: 0.95;
 }
 
-/* Armenian titles' longest words ("ծառայություններ") are 8.75 times the font size wide. */
+/* Armenian titles' longest words ("ծառայություններ") are 8.45 times the font size wide. */
 :lang(hy) .hero h1.heading {
   font-size: clamp(min(2.9rem, 9.6vw), 8vw, 6.5rem);
 }
@@ -70,24 +69,22 @@
 /*
  * The logo inside a title (`{logo}`), sized so its "B" is exactly as tall as a capital letter of
  * the title font. Measured: the B fills 90% of the logo's height and ends 1% above its bottom
- * edge (the z's wave dips below); the title fonts' capitals are 0.72em tall (Degular Display
- * scaled to match, fonts.css). So 0.72 / 0.9 = 0.8em, and the logo drops 0.01 × 0.8em below the
- * baseline to stand the B on it.
+ * edge (the z's wave dips below); Mardoto's capitals are 0.711em tall. So 0.711 / 0.9 = 0.79em,
+ * and the logo drops 0.01 × 0.79em below the baseline to stand the B on it.
  */
 .inline-logo img {
-  height: 0.8em;
+  height: 0.79em;
   width: auto;
   vertical-align: -0.008em;
 }
 
 /*
  * Letters after the logo stand on the same line as the capital before them, and are as tall as
- * the logo's "otz": 77% of the B, so 0.77 × 0.72em ≈ 0.56em. font-size-adjust sets the
- * lowercase height directly, so this holds in every font (Degular Display, Inter Tight, Noto
- * Sans Armenian).
+ * the logo's "otz": 77% of the B, so 0.77 × 0.711em ≈ 0.55em. font-size-adjust sets the
+ * lowercase height directly, so this holds for Armenian and Cyrillic letters too.
  */
 .logo-letters {
-  font-size-adjust: ex-height 0.56;
+  font-size-adjust: ex-height 0.55;
 }
 
 /* On every page title, the highlighted phrase starts its own line. */

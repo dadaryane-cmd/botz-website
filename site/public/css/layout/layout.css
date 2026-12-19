@@ -39,9 +39,11 @@
  * above, or the gap between them would be twice as tall as anywhere else. (A page title keeps its
  * own smaller gap, hero.css.)
  */
-.section:not(.hero, .bg-surface, .bg-inverse) + .section:not(.bg-surface, .bg-inverse),
+.section:not(.hero, .bg-surface, .bg-inverse, .bg-brand)
+  + .section:not(.bg-surface, .bg-inverse, .bg-brand),
 .bg-surface + .section.bg-surface,
-.bg-inverse + .section.bg-inverse {
+.bg-inverse + .section.bg-inverse,
+.bg-brand + .section.bg-brand {
   padding-top: 0;
 }
 
@@ -56,7 +58,26 @@
   --border: color-mix(in srgb, var(--inverse-text) 20%, var(--inverse-bg));
   --surface: color-mix(in srgb, var(--inverse-text) 8%, var(--inverse-bg));
   --card: color-mix(in srgb, var(--inverse-text) 6%, var(--inverse-bg));
-  --accent-text: var(--accent);
+  --accent: var(--inverse-accent);
+  --accent-text: var(--inverse-accent-text);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/*
+ * A band in the brand red, the same in both themes, for a page's closing call to action. On red
+ * the accent is white: buttons turn white with red text, cards and fields are a light veil.
+ */
+.bg-brand {
+  --bg: var(--brand-red);
+  --text: #ffffff;
+  --muted: #f3d6d3;
+  --border: rgb(255 255 255 / 0.28);
+  --surface: rgb(255 255 255 / 0.1);
+  --card: rgb(255 255 255 / 0.08);
+  --accent: #ffffff;
+  --accent-text: #ffffff;
+  --on-accent: var(--brand-red);
   background: var(--bg);
   color: var(--text);
 }

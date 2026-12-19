@@ -220,7 +220,7 @@
         }
       ],
       "id": "faq",
-      "background": "surface"
+      "background": "inverse"
     },
     {
       "type": "blogList",
@@ -250,7 +250,7 @@
       },
       "service": "smm",
       "id": "contact",
-      "background": "surface"
+      "background": "brand"
     }
   ]
 }

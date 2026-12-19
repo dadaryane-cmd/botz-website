@@ -58,7 +58,6 @@
   color: var(--accent-text);
   font-family: var(--font-mono);
   font-weight: 600;
-  word-spacing: var(--mono-word-spacing);
 }
 
 .preview-tag::before {

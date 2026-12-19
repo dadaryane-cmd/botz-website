@@ -2,180 +2,168 @@
 /* ---- base/fonts.css ---- */
 
 /*
- * The site's fonts, served from /fonts. Degular Display is OH no Type Co.'s, under their licence
- * (ohnotype.co/license); the rest are from Google Fonts and Fontsource (SIL Open Font License).
- * Only the Latin, Cyrillic and Armenian pieces are kept; a browser downloads a piece only when the
- * page has characters in its unicode-range. Noto Sans Armenian is used for Armenian letters only.
+ * The brand font, Mardoto (github.com/vahanhovh/mardoto), served from /fonts. Mardoto is Roboto
+ * with Armenian letters added, and has no Cyrillic: Russian letters come from Roboto itself,
+ * declared under the same family name, so every page uses one font. Both are under the SIL Open
+ * Font License. Each file holds one script; a browser downloads it only when the page has
+ * characters in its unicode-range. Mardoto's weights: Regular, Italic, Medium, Bold (also used
+ * for 600) and Black (800 and heavier); Roboto's Cyrillic is one variable file per style.
  */
 
-/*
- * Headings in English: Degular Display, Bold (700) and Black (800 and heavier). Latin letters
- * only, so Russian and Armenian headings use Inter Tight and Noto Sans Armenian (tokens.css).
- */
+/* ---- Latin ---- */
 
 @font-face {
-  font-family: 'Degular Display';
+  font-family: 'Mardoto';
   font-style: normal;
-  font-weight: 700;
+  font-weight: 400;
   font-display: swap;
-  src: url('../fonts/degular-display-bold-latin.woff2') format('woff2');
-  /* Its capitals are 0.6em tall; scaled to Inter Tight's and Noto Sans Armenian's 0.72em. */
-  size-adjust: 120%;
+  src: url('../fonts/mardoto-regular-latin.woff2') format('woff2');
   unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC,
+    U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'Degular Display';
+  font-family: 'Mardoto';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/mardoto-italic-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC,
+    U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Mardoto';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/mardoto-medium-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC,
+    U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Mardoto';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('../fonts/mardoto-bold-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC,
+    U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Mardoto';
   font-style: normal;
   font-weight: 800 900;
   font-display: swap;
-  src: url('../fonts/degular-display-black-latin.woff2') format('woff2');
-  /* Its capitals are 0.6em tall; scaled to Inter Tight's and Noto Sans Armenian's 0.72em. */
-  size-adjust: 120%;
+  src: url('../fonts/mardoto-black-latin.woff2') format('woff2');
   unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC,
+    U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Headings in Russian, and Latin words in Armenian headings: Inter Tight, one variable file. */
+/* ---- Armenian (with the dram sign ֏) ---- */
 
 @font-face {
-  font-family: 'Inter Tight';
+  font-family: 'Mardoto';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400;
   font-display: swap;
-  src: url('../fonts/inter-tight-cyrillic-ext.woff2') format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  src: url('../fonts/mardoto-regular-armenian.woff2') format('woff2');
+  unicode-range: U+0530-058F, U+FB13-FB17;
 }
 
 @font-face {
-  font-family: 'Inter Tight';
-  font-style: normal;
-  font-weight: 100 900;
+  font-family: 'Mardoto';
+  font-style: italic;
+  font-weight: 400;
   font-display: swap;
-  src: url('../fonts/inter-tight-cyrillic.woff2') format('woff2');
+  src: url('../fonts/mardoto-italic-armenian.woff2') format('woff2');
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+
+@font-face {
+  font-family: 'Mardoto';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/mardoto-medium-armenian.woff2') format('woff2');
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+
+@font-face {
+  font-family: 'Mardoto';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('../fonts/mardoto-bold-armenian.woff2') format('woff2');
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+
+@font-face {
+  font-family: 'Mardoto';
+  font-style: normal;
+  font-weight: 800 900;
+  font-display: swap;
+  src: url('../fonts/mardoto-black-armenian.woff2') format('woff2');
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+
+/*
+ * ---- Cyrillic, from Roboto ----
+ * One variable file, declared once for each of Mardoto's weights above: a browser first picks the
+ * faces whose weight and style match, then splits them by unicode-range, so a face declared
+ * 100–900 would be picked alone and Latin and Armenian letters would fall back to a system font.
+ */
+
+@font-face {
+  font-family: 'Mardoto';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/roboto-cyrillic.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 @font-face {
-  font-family: 'Inter Tight';
-  font-style: normal;
-  font-weight: 100 900;
+  font-family: 'Mardoto';
+  font-style: italic;
+  font-weight: 400;
   font-display: swap;
-  src: url('../fonts/inter-tight-latin-ext.woff2') format('woff2');
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-}
-
-@font-face {
-  font-family: 'Inter Tight';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('../fonts/inter-tight-latin.woff2') format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-/* Body and pricing text: IBM Plex Sans, one variable file per alphabet for every weight. */
-
-@font-face {
-  font-family: 'IBM Plex Sans';
-  font-style: normal;
-  font-weight: 100 700;
-  font-display: swap;
-  src: url('../fonts/ibm-plex-sans-cyrillic-ext.woff2') format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-
-@font-face {
-  font-family: 'IBM Plex Sans';
-  font-style: normal;
-  font-weight: 100 700;
-  font-display: swap;
-  src: url('../fonts/ibm-plex-sans-cyrillic.woff2') format('woff2');
+  src: url('../fonts/roboto-cyrillic-italic.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 @font-face {
-  font-family: 'IBM Plex Sans';
+  font-family: 'Mardoto';
   font-style: normal;
-  font-weight: 100 700;
+  font-weight: 500;
   font-display: swap;
-  src: url('../fonts/ibm-plex-sans-latin-ext.woff2') format('woff2');
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-}
-
-@font-face {
-  font-family: 'IBM Plex Sans';
-  font-style: normal;
-  font-weight: 100 700;
-  font-display: swap;
-  src: url('../fonts/ibm-plex-sans-latin.woff2') format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-/* Small tags, numbers and buttons: IBM Plex Mono, SemiBold (600) only. */
-
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('../fonts/ibm-plex-mono-cyrillic-ext.woff2') format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('../fonts/ibm-plex-mono-cyrillic.woff2') format('woff2');
+  src: url('../fonts/roboto-cyrillic.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 @font-face {
-  font-family: 'IBM Plex Mono';
+  font-family: 'Mardoto';
   font-style: normal;
-  font-weight: 600;
+  font-weight: 600 700;
   font-display: swap;
-  src: url('../fonts/ibm-plex-mono-latin-ext.woff2') format('woff2');
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
+  src: url('../fonts/roboto-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 @font-face {
-  font-family: 'IBM Plex Mono';
+  font-family: 'Mardoto';
   font-style: normal;
-  font-weight: 600;
+  font-weight: 800 900;
   font-display: swap;
-  src: url('../fonts/ibm-plex-mono-latin.woff2') format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: 'Noto Sans Armenian';
-  font-style: normal;
-  font-weight: 400 800;
-  font-stretch: 62.5% 100%;
-  font-display: swap;
-  src: url('../fonts/noto-sans-armenian-armenian.woff2') format('woff2');
-  unicode-range: U+0308, U+0530-058F, U+2010, U+2024, U+25CC, U+FB13-FB17;
+  src: url('../fonts/roboto-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 /* ---- base/tokens.css ---- */
@@ -189,8 +177,11 @@
  */
 
 :root {
+  /* The brand red as is, in both themes (the red band, layout.css). */
+  --brand-red: #931c16;
   --bg: #ffffff;
-  --surface: #f3f3f3;
+  /* A soft blush of the brand red, so light bands alternate warm and white, not grey. */
+  --surface: #f7efee;
   --card: #ffffff;
   --text: #1e2225;
   --muted: #5a5f64;
@@ -200,25 +191,22 @@
   --on-accent: #ffffff;
   --inverse-bg: #1e2225;
   --inverse-text: #ffffff;
+  /* On a charcoal band the red is the dark theme's brighter shades, to be seen. */
+  --inverse-accent: #c42d22;
+  --inverse-accent-text: #ef7366;
   --ok: #1e7a3c;
   --error: #b42318;
 
   /*
-   * Headings and page titles. Degular Display has Latin letters only: Russian and Armenian
-   * headings switch to Inter Tight (below), so a heading never mixes the two.
+   * One brand font, Mardoto, for every text in every language (fonts.css: its Russian letters
+   * come from Roboto, which Mardoto is drawn from). The roles stay separate tokens so a
+   * heading or tag font can change on its own later.
    */
-  --font-display: 'Degular Display', 'Inter Tight', 'Noto Sans Armenian', system-ui, sans-serif;
-  /* Degular Display is set tight; Inter Tight already is. */
+  --font-display: 'Mardoto', system-ui, sans-serif;
   --heading-tracking: -0.01em;
-  /* Page titles at full width; Armenian ones a little narrower (below). */
-  --title-stretch: normal;
-  --font-body: 'IBM Plex Sans', 'Noto Sans Armenian', system-ui, sans-serif;
-  /* Buttons, in every language: Inter Tight for Latin and Cyrillic, Noto for Armenian letters. */
-  --font-button: 'Inter Tight', 'Noto Sans Armenian', system-ui, sans-serif;
-  /* Small tags and numbers; Armenian letters fall back to Noto Sans Armenian. */
-  --font-mono: 'IBM Plex Mono', 'Noto Sans Armenian', ui-monospace, monospace;
-  /* Armenian words in the mono font keep its wide spaces: tags pull them closer. */
-  --mono-word-spacing: normal;
+  --font-body: 'Mardoto', system-ui, sans-serif;
+  --font-button: 'Mardoto', system-ui, sans-serif;
+  --font-mono: 'Mardoto', system-ui, sans-serif;
   --radius: 28px;
   --radius-small: 14px;
   --gutter: clamp(16px, 4vw, 40px);
@@ -227,19 +215,6 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
   color-scheme: light;
-}
-
-/* Russian and Armenian headings: Inter Tight for Cyrillic and Latin, Noto for Armenian letters. */
-:root:is(:lang(ru), :lang(hy)) {
-  --font-display: 'Inter Tight', 'Noto Sans Armenian', system-ui, sans-serif;
-  --heading-tracking: 0;
-}
-
-:root:lang(hy) {
-  /* Armenian letters come from Noto Sans Armenian, but a space is IBM Plex Mono's (0.6em wide). */
-  --mono-word-spacing: -0.3em;
-  /* Armenian words are long ("գործակալություն"): titles use Noto's semi-condensed width. */
-  --title-stretch: semi-condensed;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -255,6 +230,8 @@
     --on-accent: #ffffff;
     --inverse-bg: #ffffff;
     --inverse-text: #1e2225;
+    --inverse-accent: #931c16;
+    --inverse-accent-text: #931c16;
     --ok: #6ee09b;
     --error: #ff8a80;
     --shadow: none;
@@ -275,6 +252,8 @@
   --on-accent: #ffffff;
   --inverse-bg: #ffffff;
   --inverse-text: #1e2225;
+  --inverse-accent: #931c16;
+  --inverse-accent-text: #931c16;
   --ok: #6ee09b;
   --error: #ff8a80;
   --shadow: none;
@@ -396,7 +375,6 @@ p {
   display: block;
   margin-bottom: 6px;
   font: 600 0.8125rem var(--font-mono);
-  word-spacing: var(--mono-word-spacing);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -503,9 +481,11 @@ h1.heading {
  * above, or the gap between them would be twice as tall as anywhere else. (A page title keeps its
  * own smaller gap, hero.css.)
  */
-.section:not(.hero, .bg-surface, .bg-inverse) + .section:not(.bg-surface, .bg-inverse),
+.section:not(.hero, .bg-surface, .bg-inverse, .bg-brand)
+  + .section:not(.bg-surface, .bg-inverse, .bg-brand),
 .bg-surface + .section.bg-surface,
-.bg-inverse + .section.bg-inverse {
+.bg-inverse + .section.bg-inverse,
+.bg-brand + .section.bg-brand {
   padding-top: 0;
 }
 
@@ -520,7 +500,26 @@ h1.heading {
   --border: color-mix(in srgb, var(--inverse-text) 20%, var(--inverse-bg));
   --surface: color-mix(in srgb, var(--inverse-text) 8%, var(--inverse-bg));
   --card: color-mix(in srgb, var(--inverse-text) 6%, var(--inverse-bg));
-  --accent-text: var(--accent);
+  --accent: var(--inverse-accent);
+  --accent-text: var(--inverse-accent-text);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/*
+ * A band in the brand red, the same in both themes, for a page's closing call to action. On red
+ * the accent is white: buttons turn white with red text, cards and fields are a light veil.
+ */
+.bg-brand {
+  --bg: var(--brand-red);
+  --text: #ffffff;
+  --muted: #f3d6d3;
+  --border: rgb(255 255 255 / 0.28);
+  --surface: rgb(255 255 255 / 0.1);
+  --card: rgb(255 255 255 / 0.08);
+  --accent: #ffffff;
+  --accent-text: #ffffff;
+  --on-accent: var(--brand-red);
   background: var(--bg);
   color: var(--text);
 }
@@ -703,7 +702,6 @@ h1.heading {
   border: 1px solid var(--border);
   border-radius: 999px;
   font: 600 0.75rem var(--font-mono);
-  word-spacing: var(--mono-word-spacing);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -1972,7 +1970,6 @@ h1.heading {
   background: var(--text);
   color: var(--bg);
   font: 600 0.75rem var(--font-mono);
-  word-spacing: var(--mono-word-spacing);
   white-space: nowrap;
   box-shadow: 0 8px 20px rgb(0 0 0 / 0.18);
   opacity: 0;
@@ -2496,11 +2493,10 @@ a.social-link:focus-visible {
   /* On the narrowest phones a little smaller, so the longest words fit on the screen. */
   font-size: clamp(min(2.9rem, 11.5vw), 8vw, 6.5rem);
   font-weight: 800;
-  font-stretch: var(--title-stretch);
   line-height: 0.95;
 }
 
-/* Armenian titles' longest words ("ծառայություններ") are 8.75 times the font size wide. */
+/* Armenian titles' longest words ("ծառայություններ") are 8.45 times the font size wide. */
 :lang(hy) .hero h1.heading {
   font-size: clamp(min(2.9rem, 9.6vw), 8vw, 6.5rem);
 }
@@ -2553,24 +2549,22 @@ a.social-link:focus-visible {
 /*
  * The logo inside a title (`{logo}`), sized so its "B" is exactly as tall as a capital letter of
  * the title font. Measured: the B fills 90% of the logo's height and ends 1% above its bottom
- * edge (the z's wave dips below); the title fonts' capitals are 0.72em tall (Degular Display
- * scaled to match, fonts.css). So 0.72 / 0.9 = 0.8em, and the logo drops 0.01 × 0.8em below the
- * baseline to stand the B on it.
+ * edge (the z's wave dips below); Mardoto's capitals are 0.711em tall. So 0.711 / 0.9 = 0.79em,
+ * and the logo drops 0.01 × 0.79em below the baseline to stand the B on it.
  */
 .inline-logo img {
-  height: 0.8em;
+  height: 0.79em;
   width: auto;
   vertical-align: -0.008em;
 }
 
 /*
  * Letters after the logo stand on the same line as the capital before them, and are as tall as
- * the logo's "otz": 77% of the B, so 0.77 × 0.72em ≈ 0.56em. font-size-adjust sets the
- * lowercase height directly, so this holds in every font (Degular Display, Inter Tight, Noto
- * Sans Armenian).
+ * the logo's "otz": 77% of the B, so 0.77 × 0.711em ≈ 0.55em. font-size-adjust sets the
+ * lowercase height directly, so this holds for Armenian and Cyrillic letters too.
  */
 .logo-letters {
-  font-size-adjust: ex-height 0.56;
+  font-size-adjust: ex-height 0.55;
 }
 
 /* On every page title, the highlighted phrase starts its own line. */
@@ -2744,20 +2738,14 @@ a.social-link:focus-visible {
 .statement-title {
   /*
    * On phones as large as the longest word allows, so the words fill the screen: --fit is how
-   * many times the font size that word is wide ("creative twist." 6.7, "с творческим" 6.8, with
-   * a little to spare; Armenian below).
+   * many times the font size that word is wide in Mardoto ("creative twist." 6.4, "с творческим"
+   * 6.5, with a little to spare; Armenian below).
    */
-  --fit: 7.1;
+  --fit: 6.8;
   max-width: 20ch;
   margin: 0 auto;
   font: 800 min((100vw - 2 * var(--gutter)) / var(--fit), 6rem) / 1 var(--font-display);
-  font-stretch: var(--title-stretch);
   text-wrap: balance;
-}
-
-/* "Ռազմավարություն՝" is 9.75 times the font size wide. */
-:lang(hy) .statement-title {
-  --fit: 10.2;
 }
 
 .statement-line {
@@ -2778,9 +2766,9 @@ a.social-link:focus-visible {
   transition: opacity 0.2s linear;
 }
 
-/* "Ռազմավարություն՝" is 8.4 times the font size wide and must stay one word. */
+/* "Ռազմավարություն՝" is 9.4 times the font size wide and must stay one word. */
 :lang(hy) .statement-title {
-  --fit: 8.7;
+  --fit: 9.8;
 }
 
 /* Armenian capitals are all of a height and hard to read spaced out: normal letters there. */
@@ -2871,7 +2859,6 @@ a.social-link:focus-visible {
 .promise-sheet-title {
   margin: 0 0 8px;
   font: 600 0.8125rem var(--font-mono);
-  word-spacing: var(--mono-word-spacing);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
@@ -2928,7 +2915,6 @@ a.social-link:focus-visible {
 
 .promise-signed {
   font: 600 0.75rem var(--font-mono);
-  word-spacing: var(--mono-word-spacing);
   color: var(--sheet-muted);
 }
 
@@ -3006,7 +2992,6 @@ a.social-link:focus-visible {
   font-family: var(--font-mono);
   font-weight: 600;
   white-space: nowrap;
-  word-spacing: var(--mono-word-spacing);
 }
 
 .service-price-from {
@@ -3315,14 +3300,12 @@ a.social-link:focus-visible {
   font-family: var(--font-display);
   font-size: clamp(3rem, 8vw, 5.5rem);
   font-weight: 800;
-  font-stretch: var(--title-stretch);
   line-height: 0.95;
 }
 
 .profile-role {
   margin: 12px 0 24px;
   font: 600 0.95rem var(--font-mono);
-  word-spacing: var(--mono-word-spacing);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--accent-text);
@@ -3663,7 +3646,6 @@ a.social-link:focus-visible {
 .length-saving {
   display: block;
   font: 600 0.75rem var(--font-mono);
-  word-spacing: var(--mono-word-spacing);
   color: var(--accent-text);
 }
 
@@ -4224,7 +4206,6 @@ a.social-link:focus-visible {
   color: var(--accent-text);
   font-family: var(--font-mono);
   font-weight: 600;
-  word-spacing: var(--mono-word-spacing);
 }
 
 .preview-tag::before {
@@ -4829,7 +4810,6 @@ a.social-link:focus-visible {
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 5vw, 3.6rem);
   font-weight: 800;
-  font-stretch: var(--title-stretch);
   line-height: 1;
 }
 

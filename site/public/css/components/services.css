@@ -47,7 +47,6 @@
   font-family: var(--font-mono);
   font-weight: 600;
   white-space: nowrap;
-  word-spacing: var(--mono-word-spacing);
 }
 
 .service-price-from {
