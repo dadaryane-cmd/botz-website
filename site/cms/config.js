@@ -99,6 +99,11 @@ const sectionBlocks = [
       heading(),
       text('subheading', 'Subheading', { long: true }),
       list(button('buttons', 'Buttons'), '{label.en}'),
+      list(
+        text('facts', 'Short facts', {
+          description: 'Home page only: a few words each, shown in a row under the buttons.',
+        }),
+      ),
       hidden(string('variant', 'Variant')),
       ...layout,
     ],

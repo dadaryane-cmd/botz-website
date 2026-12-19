@@ -56,6 +56,13 @@ export function renderPricing(config) {
             { class: 'grid package-grid' },
             packages.map((pkg) => packageCard(pkg, selection, { wide: isWayIn(pkg) })),
           ),
+          // The free first step for the undecided: said once under the cards, not on each.
+          h(
+            'p',
+            { class: 'pricing-audit' },
+            `${ui('pricing', 'auditNotSure')} `,
+            h('a', { class: 'text-link', href: 'audit.html' }, ui('pricing', 'auditLink')),
+          ),
           h('p', { class: 'muted small pricing-scope' }, ui('pricing', 'scopeInProposal')),
           // Said up front, so the monthly fee is never mistaken for the advertising budget.
           category !== 'website' && h('p', { class: 'muted small' }, ui('pricing', 'adSpend')),

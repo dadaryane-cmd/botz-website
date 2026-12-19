@@ -120,7 +120,7 @@
     <link rel="modulepreload" href="js/services/web3forms.js" />
     <script>
       // Classic script in <head>, run before the page paints (block-scoped: no globals).
-      // 1. Theme: the saved choice, else dark, set now so the page never flashes the other theme.
+      // 1. Theme: the saved choice, else light (the brand's red on white), set now so the page never flashes the other theme.
       // 2. Early fetches for the first screen, which the browser would otherwise find only once the
       //    script has drawn the page: the fonts its text uses in the page's language and, on the home
       //    page, the fire picture for this theme. Fonts that arrive after the text is drawn re-wrap it
@@ -141,7 +141,7 @@
         }
 
         const savedTheme = readSaved('theme')
-        const theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark'
+        const theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'light'
         root.dataset.theme = theme
 
         // The language is the address's (js/lib/urls.js): the en/ and ru/ folders under the site's

@@ -32,6 +32,11 @@ components:
               collapsible:
                 collapsed: true
                 summary: "{label.en}"
+          - name: facts
+            label: Short facts
+            component: line
+            description: "Home page only: a few words each, shown in a row under the buttons."
+            list: true
           - name: variant
             label: Variant
             type: string
@@ -1834,6 +1839,9 @@ content:
             component: line
           - name: recommended
             label: Recommended
+            component: line
+          - name: wayIn
+            label: Way in
             component: line
           - name: seePrice
             label: See price

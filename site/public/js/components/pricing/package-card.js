@@ -18,7 +18,7 @@ const openLists = new Set()
 
 /**
  * `wide`: the card spans its row, with what's included on the left and the price on the right
- * (Launch Month above the monthly packages).
+ * (Launch Month above the monthly packages), and is marked as the way to start.
  */
 export function packageCard(pkg, selection, { wide = false } = {}) {
   const isSelected = selection.packageKey === pkg.key
@@ -37,6 +37,7 @@ export function packageCard(pkg, selection, { wide = false } = {}) {
     // data-package: the cursor's price tip finds the package by it (components/cursor/price-tip.js).
     { class: classes.filter(Boolean).join(' '), 'data-package': pkg.key },
     pkg.recommended && h('span', { class: 'badge badge-accent' }, ui('pricing', 'recommended')),
+    wide && h('span', { class: 'badge badge-start' }, ui('pricing', 'wayIn')),
     h(
       'div',
       { class: 'package-about' },
@@ -52,7 +53,7 @@ export function packageCard(pkg, selection, { wide = false } = {}) {
   )
 }
 
-/** The price, the select and WhatsApp buttons, and the free audit for the undecided. */
+/** The price and the select and WhatsApp buttons. */
 function buyingDetails(pkg, selection, price, isSelected) {
   const unavailable = isRecurring(pkg) && !price
   return [
@@ -85,12 +86,6 @@ function buyingDetails(pkg, selection, price, isSelected) {
         whatsappIcon(),
         'WhatsApp',
       ),
-    h(
-      'p',
-      { class: 'small muted package-audit' },
-      `${ui('pricing', 'auditNotSure')} `,
-      h('a', { class: 'text-link', href: 'audit.html' }, ui('pricing', 'auditLink')),
-    ),
   ]
 }
 

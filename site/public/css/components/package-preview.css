@@ -60,13 +60,6 @@
   font-weight: 600;
 }
 
-.preview-tag::before {
-  content: '●';
-  margin-right: 4px;
-  font-size: 0.6em;
-  vertical-align: 0.2em;
-}
-
 .preview-price {
   margin-left: auto;
   font: 600 1.15rem var(--font-mono);

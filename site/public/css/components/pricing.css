@@ -104,7 +104,8 @@
  * card's padding, card.css); the names of all cards in a row then line up. It shines now and
  * then (badge-shine.css).
  */
-.package-card .badge-accent {
+.package-card .badge-accent,
+.package-card .badge-start {
   position: absolute;
   top: 0;
   left: clamp(20px, 3vw, 32px);
@@ -115,6 +116,13 @@
 
 .package-card.is-recommended {
   border-color: var(--accent);
+}
+
+/* "Best way to start" on Launch Month: outlined in the text colour, so "Recommended" stays the one red tag. */
+.package-card .badge-start {
+  border-color: var(--text);
+  background: var(--card);
+  color: var(--text);
 }
 
 .package-card.is-selected {
@@ -193,11 +201,10 @@
   flex: none;
 }
 
-/* "Not sure which one? … Free audit": the free first step, at the foot of every card. */
-.package-audit {
-  margin: 14px 0 0;
-  text-align: center;
-  text-wrap: balance;
+/* "Not sure which one? … Free audit": the free first step, once under the cards. */
+.pricing-audit {
+  margin: 24px 0 8px;
+  font-weight: 500;
 }
 
 /* The price and buttons sit at the foot of the card, level across a row of cards. */
@@ -279,17 +286,19 @@
   margin-top: 40px;
 }
 
+/* Two columns where there is room, so the list of extras stays short. */
 .addon-list {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* The name wraps, the Add button (or the stepper) stays on the right. */
 .addon {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -301,6 +310,8 @@
 
 .addon > div:first-child {
   display: grid;
+  flex: 1;
+  min-width: 0;
 }
 
 .addon.is-selected {

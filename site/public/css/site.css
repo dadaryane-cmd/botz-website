@@ -417,13 +417,7 @@ h1.heading {
   margin-bottom: 8px;
 }
 
-.check-list li::before {
-  content: '✓';
-  position: absolute;
-  left: 0;
-  font-weight: 800;
-  color: var(--accent-text);
-}
+/* Its bullet is the logo's dot (dot.css). */
 
 /* Read by screen readers, not shown. */
 .sr-only {
@@ -710,6 +704,71 @@ h1.heading {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--on-accent);
+}
+
+/* ---- components/dot.css ---- */
+
+/*
+ * The logo's dot (the round mark over its "B") as the brand's one small graphic: list bullets,
+ * the dot before "Recommended", and a mark above section headings. Always a circle in the accent
+ * colour, so on a red band (layout.css) it turns white by itself.
+ */
+
+:root {
+  --dot-size: 0.42em;
+}
+
+/* Lists: a dot in the middle of the first line's lowercase letters, in place of a tick. */
+.check-list li::before,
+.dot-list li::before {
+  content: '';
+  position: absolute;
+  left: 0.15em;
+  top: calc(0.5lh - var(--dot-size) / 2 + 0.06em);
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.dot-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dot-list li {
+  position: relative;
+  padding-left: 1.3em;
+}
+
+/* "Recommended" tags and badges start with a dot, like the logo's. */
+.preview-tag::before,
+.badge-accent::before {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.4em;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 0.05em;
+}
+
+/* Section headings: the dot sits above the first letter, as it sits over the logo's "B". */
+h2.heading::before {
+  content: '';
+  display: block;
+  width: 0.28em;
+  height: 0.28em;
+  margin: 0 0 0.22em 0.08em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Centred headings (the call-to-action band) keep their dot centred above them. */
+.cta h2.heading::before {
+  margin-inline: auto;
 }
 
 /* ---- components/form.css ---- */
@@ -2600,6 +2659,23 @@ a.social-link:focus-visible {
   backdrop-filter: blur(6px);
 }
 
+/* Short facts under the buttons, in a row that wraps (dots from dot.css). */
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: clamp(24px, 4vh, 40px);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Phones: one under another, so none breaks in the middle. */
+@media (max-width: 759px) {
+  .hero-facts {
+    flex-direction: column;
+  }
+}
+
 @media (max-width: 759px) {
   /* Phones: copy and buttons first, the fire as a strip below them. */
   .hero-stage {
@@ -3711,7 +3787,8 @@ a.social-link:focus-visible {
  * card's padding, card.css); the names of all cards in a row then line up. It shines now and
  * then (badge-shine.css).
  */
-.package-card .badge-accent {
+.package-card .badge-accent,
+.package-card .badge-start {
   position: absolute;
   top: 0;
   left: clamp(20px, 3vw, 32px);
@@ -3722,6 +3799,13 @@ a.social-link:focus-visible {
 
 .package-card.is-recommended {
   border-color: var(--accent);
+}
+
+/* "Best way to start" on Launch Month: outlined in the text colour, so "Recommended" stays the one red tag. */
+.package-card .badge-start {
+  border-color: var(--text);
+  background: var(--card);
+  color: var(--text);
 }
 
 .package-card.is-selected {
@@ -3800,11 +3884,10 @@ a.social-link:focus-visible {
   flex: none;
 }
 
-/* "Not sure which one? … Free audit": the free first step, at the foot of every card. */
-.package-audit {
-  margin: 14px 0 0;
-  text-align: center;
-  text-wrap: balance;
+/* "Not sure which one? … Free audit": the free first step, once under the cards. */
+.pricing-audit {
+  margin: 24px 0 8px;
+  font-weight: 500;
 }
 
 /* The price and buttons sit at the foot of the card, level across a row of cards. */
@@ -3886,17 +3969,19 @@ a.social-link:focus-visible {
   margin-top: 40px;
 }
 
+/* Two columns where there is room, so the list of extras stays short. */
 .addon-list {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* The name wraps, the Add button (or the stepper) stays on the right. */
 .addon {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -3908,6 +3993,8 @@ a.social-link:focus-visible {
 
 .addon > div:first-child {
   display: grid;
+  flex: 1;
+  min-width: 0;
 }
 
 .addon.is-selected {
@@ -4206,13 +4293,6 @@ a.social-link:focus-visible {
   color: var(--accent-text);
   font-family: var(--font-mono);
   font-weight: 600;
-}
-
-.preview-tag::before {
-  content: '●';
-  margin-right: 4px;
-  font-size: 0.6em;
-  vertical-align: 0.2em;
 }
 
 .preview-price {

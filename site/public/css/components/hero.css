@@ -120,6 +120,23 @@
   backdrop-filter: blur(6px);
 }
 
+/* Short facts under the buttons, in a row that wraps (dots from dot.css). */
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: clamp(24px, 4vh, 40px);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Phones: one under another, so none breaks in the middle. */
+@media (max-width: 759px) {
+  .hero-facts {
+    flex-direction: column;
+  }
+}
+
 @media (max-width: 759px) {
   /* Phones: copy and buttons first, the fire as a strip below them. */
   .hero-stage {

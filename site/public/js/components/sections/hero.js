@@ -1,5 +1,5 @@
 import { h, richText } from '../../lib/dom.js'
-import { hasText } from '../../lib/i18n.js'
+import { hasText, t } from '../../lib/i18n.js'
 import { renderFlameBackground } from '../flame/flame-background.js'
 import { inlineLogo, matchLogoLetters } from '../logo.js'
 import { buttonRow, lead } from './section.js'
@@ -15,6 +15,7 @@ export function renderHero(config) {
     hasText(config.heading) && title(config.heading),
     lead(config.subheading),
     buttonRow(config.buttons),
+    facts(config.facts),
   )
 
   if (config.variant !== 'home') {
@@ -31,6 +32,17 @@ export function renderHero(config) {
       renderFlameBackground(),
       h('div', { class: 'container container-wide hero-content' }, text),
     ),
+  )
+}
+
+/** Short facts under the buttons (how to start, how fast we reply), each after a brand dot. */
+function facts(items = []) {
+  const shown = items.filter(hasText)
+  if (shown.length === 0) return null
+  return h(
+    'ul',
+    { class: 'hero-facts dot-list' },
+    shown.map((item) => h('li', {}, t(item))),
   )
 }
 

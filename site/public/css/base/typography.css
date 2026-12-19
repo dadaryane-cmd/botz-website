@@ -59,13 +59,7 @@ h1.heading {
   margin-bottom: 8px;
 }
 
-.check-list li::before {
-  content: '✓';
-  position: absolute;
-  left: 0;
-  font-weight: 800;
-  color: var(--accent-text);
-}
+/* Its bullet is the logo's dot (dot.css). */
 
 /* Read by screen readers, not shown. */
 .sr-only {
