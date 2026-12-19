@@ -3,7 +3,8 @@
  *
  * 2D simplex noise → fBm, domain-warped so the tongues sway and curl while scrolling upward;
  * heat is strongest at the bottom edge and falls off with height. Adds heat haze, rising embers
- * and a soft bloom. The light theme (uLight = 1) draws a calm warm glow with golden motes instead.
+ * and a soft bloom, all in the brand reds. The light theme (uLight = 1) draws a calm soft-red glow
+ * with red motes instead.
  * Output is premultiplied alpha, so the fire never darkens the page behind it.
  */
 
@@ -55,13 +56,13 @@ float fbm(vec2 p){
 }
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 
-// Heat → colour, the site palette: #602332 plum → #9D282B crimson → #EA4823 red → #FF9F1C → #FFE7A8
+// Heat → colour, the brand reds: #3D0D0A ember → #931C16 brand red → #C42D22 → #EB3F2C → #FF9A86
 vec3 ramp(float h){
-  vec3 c0 = vec3(0.376, 0.137, 0.196);
-  vec3 c1 = vec3(0.616, 0.157, 0.169);
-  vec3 c2 = vec3(0.918, 0.282, 0.137);
-  vec3 c3 = vec3(1.000, 0.624, 0.110);
-  vec3 c4 = vec3(1.000, 0.906, 0.659);
+  vec3 c0 = vec3(0.239, 0.051, 0.039);
+  vec3 c1 = vec3(0.576, 0.110, 0.086);
+  vec3 c2 = vec3(0.769, 0.176, 0.133);
+  vec3 c3 = vec3(0.922, 0.247, 0.173);
+  vec3 c4 = vec3(1.000, 0.604, 0.525);
   h = clamp(h, 0.0, 1.0) * 4.0;
   if (h < 1.0) return mix(c0, c1, h);
   if (h < 2.0) return mix(c1, c2, h - 1.0);
@@ -69,16 +70,16 @@ vec3 ramp(float h){
   return mix(c3, c4, h - 3.0);
 }
 
-// Light theme: no fire — a calm wash of warm light rising from the bottom, with golden motes.
+// Light theme: no fire — a calm wash of soft red light rising from the bottom, with red motes.
 vec4 warmGlow(vec2 uv, vec2 p, float t){
   float g = fbm(p * vec2(0.9, 0.7) + vec2(t * 0.05, -t * 0.07)) * 0.5 + 0.5;
   float g2 = fbm(p * 1.6 + vec2(-t * 0.04, -t * 0.11) + 3.7) * 0.5 + 0.5;
   float shape = 1.0 - smoothstep(0.0, uHeight * 1.25, uv.y);
   shape *= shape;
-  vec3 col = mix(vec3(1.0, 0.851, 0.69), vec3(1.0, 0.624, 0.11), g * 0.55 + g2 * 0.25);
+  vec3 col = mix(vec3(0.984, 0.816, 0.800), vec3(0.769, 0.176, 0.133), g * 0.55 + g2 * 0.25);
   float a = shape * (0.26 + 0.5 * g * g2) * uIntensity * uFade;
   vec3 pm = col * a;
-  // Golden dust motes drifting slowly upward.
+  // Red dust motes drifting slowly upward.
   float motes = 0.0;
   for (int i = 0; i < 2; i++){
     float fi = float(i);
@@ -96,7 +97,7 @@ vec4 warmGlow(vec2 uv, vec2 p, float t){
     }
   }
   float ma = clamp(motes * 0.75 * uEmbers * uFade, 0.0, 1.0);
-  vec3 moteCol = vec3(1.0, 0.62, 0.18);
+  vec3 moteCol = vec3(0.576, 0.110, 0.086);
   pm = moteCol * ma + pm * (1.0 - ma);
   a = ma + a * (1.0 - ma);
   return vec4(pm, a);
@@ -127,20 +128,20 @@ void main(){
   vec3 fireCol = ramp(heat);
   // On the light theme the coolest tips lean ember-red instead of near-black.
   fireCol = mix(fireCol, ramp(0.25 + heat * 0.75), uLight * (1.0 - smoothstep(0.2, 0.55, heat)));
-  fireCol += vec3(1.0, 0.86, 0.6) * pow(clamp(heat, 0.0, 1.0), 3.0) * 0.22;   // bloom on hottest parts
+  fireCol += vec3(1.0, 0.6, 0.5) * pow(clamp(heat, 0.0, 1.0), 3.0) * 0.22;   // bloom on hottest parts
   float fireA = smoothstep(0.02, mix(0.36, 0.26, uLight), heat);
   vec3 pm = fireCol * fireA;
   float alpha = fireA;
 
   // Soft glow hugging the bottom edge (behind the flames).
   float glow = exp(-uv.y / max(uHeight * 0.45, 0.01)) * 0.22 * uIntensity * uFade * mix(1.0, 0.6, uLight);
-  pm += vec3(1.0, 0.42, 0.12) * glow * (1.0 - alpha);
+  pm += vec3(0.769, 0.176, 0.133) * glow * (1.0 - alpha);
   alpha += glow * (1.0 - alpha);
 
   // Heat haze: a faint shimmering band just above the flames.
   float band = smoothstep(uHeight * 0.6, uHeight * 0.9, uv.y) * (1.0 - smoothstep(uHeight * 0.9, uHeight * 1.3, uv.y));
   float haze = (snoise(vec2(p.x * 7.0, p.y * 11.0 - t * 1.6)) * 0.5 + 0.5) * band * 0.035 * uFade * mix(1.0, 0.5, uLight);
-  pm += vec3(1.0, 0.62, 0.28) * haze * (1.0 - alpha);
+  pm += vec3(1.0, 0.55, 0.5) * haze * (1.0 - alpha);
   alpha += haze * (1.0 - alpha);
 
   // Embers: sparse procedural sparks rising at different speeds, fading out (drawn on top).
@@ -162,7 +163,8 @@ void main(){
     }
   }
   float sa = clamp(sparks * uEmbers * uFade, 0.0, 1.0);
-  vec3 sparkCol = mix(vec3(1.0, 0.82, 0.45), vec3(1.0, 0.45, 0.12), uLight);
+  // Pale red sparks on the charcoal, the brand red on white.
+  vec3 sparkCol = mix(vec3(1.0, 0.72, 0.66), vec3(0.576, 0.110, 0.086), uLight);
   pm = sparkCol * sa + pm * (1.0 - sa);
   alpha = sa + alpha * (1.0 - sa);
 
