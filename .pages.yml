@@ -59,6 +59,18 @@ components:
             label: Tagline
             component: paragraph
             description: Shown under it, in the accent colour.
+          - name: id
+            label: Anchor
+            type: string
+            hidden: true
+          - name: background
+            label: Background
+            type: string
+            hidden: true
+          - name: width
+            label: Width
+            type: string
+            hidden: true
       - name: profile
         label: Founder's page title (photo, name and story)
         fields:

@@ -115,6 +115,7 @@ const sectionBlocks = [
         long: true,
         description: 'Shown under it, in the accent colour.',
       }),
+      ...layout,
     ],
   },
   {
