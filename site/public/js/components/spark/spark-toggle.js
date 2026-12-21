@@ -1,13 +1,15 @@
 /**
  * The theme switch: two dots, like two flint stones. Switching to light mode, one strikes the
- * other, sparks fly and the light spreads from the spark. Switching to dark mode they part and
- * cool down while the dark closes in on them (a quiet placeholder until that switch is designed).
+ * other, sparks fly and the light spreads from the spark. Switching to dark mode the fire goes
+ * out: the dots glow like embers, cool to grey stones and give off a wisp of smoke while the dark
+ * closes in on them.
  *
- * The dots move with the Web Animations API (transform and opacity only); the colours are CSS
- * (css/components/spark-toggle.css). Visitors who ask for less motion get an instant switch.
+ * The dots move with the Web Animations API (transform and opacity only: an ember is a glowing
+ * layer over each dot that fades); the colours are CSS (css/components/spark-toggle.css).
+ * Visitors who ask for less motion get an instant switch.
  */
 import { prefersReducedMotion } from '../../lib/animation.js'
-import { h } from '../../lib/dom.js'
+import { fromMarkup, h } from '../../lib/dom.js'
 import { ui } from '../../lib/i18n.js'
 import { getTheme, setTheme } from '../../lib/theme.js'
 import { sparkTrails } from './spark-burst.js'
@@ -20,7 +22,15 @@ const TIMING = {
   impactAt: 0.5,
   /** The sparks glow in the dark for a moment before the light catches. */
   catchMs: 70,
-  partMs: 380,
+  /** The embers' glow, and when the dark starts closing in (at their brightest). */
+  emberMs: 950,
+  darkAfterMs: 260,
+  /** A new click is taken once the dark has mostly closed in; the embers fade on regardless. */
+  emberLockMs: 500,
+  /** The smoke rises once the embers start to cool; the second wisp a little later. */
+  smokeMs: 1300,
+  smokeAfterMs: 320,
+  smokeStaggerMs: 140,
   flashMs: 260,
   sayingMs: 2600,
 }
@@ -46,20 +56,53 @@ const ANVIL_FRAMES = [
   { offset: 0.66, transform: 'translate(-1px, 0)' },
 ]
 
-/** Switching to dark: the dots drift apart and come back to rest. */
-const partFrames = (direction) => [{ offset: 0.4, transform: `translate(${direction * 4}px, 0)` }]
+/** Switching to dark: each dot flares up like a coal, then cools (its ember layer fades). */
+const EMBER_FRAMES = [
+  { opacity: 0 },
+  { opacity: 1, offset: 0.16 },
+  { opacity: 1, offset: 0.35 },
+  { opacity: 0 },
+]
+
+/** The warm halo behind the dots while they glow. */
+const HALO_FRAMES = [
+  { opacity: 0, transform: 'scale(0.6)' },
+  { opacity: 1, transform: 'scale(1)', offset: 0.25 },
+  { opacity: 0, transform: 'scale(1.15)' },
+]
+
+/** A wisp of smoke: it rises from the dots, stretching a little, and thins away. */
+const SMOKE_FRAMES = [
+  { opacity: 0, transform: 'translateY(4px) scaleY(0.7)' },
+  { opacity: 0.8, offset: 0.35 },
+  { opacity: 0, transform: 'translateY(-10px) scaleY(1.1)' },
+]
+
+/** Two thin curls (static, trusted markup). */
+const SMOKE_SVG = `
+<svg class="spark-smoke" viewBox="0 0 22 24" focusable="false">
+  <path d="M9 23c-3-3 2.5-5 0-9s2-6 0-10" />
+  <path d="M13.5 23c2-3-2-4.5.5-8s-1.5-5 .5-8" />
+</svg>`
 
 /** Where the dots touch, from the switch's centre (px): see the impact frames above. */
 const CONTACT = { x: -1, y: 0 }
 
+/** A dot: the stone (or the lit brand dot) with an ember layer over it, hidden until it glows. */
+const renderDot = () => h('span', { class: 'spark-dot' }, h('span', { class: 'spark-ember' }))
+
 export function renderSparkToggle() {
-  const anvil = h('span', { class: 'spark-dot' })
-  const striker = h('span', { class: 'spark-dot' })
+  const anvil = renderDot()
+  const striker = renderDot()
+  const embers = [anvil, striker].map((dot) => dot.firstChild)
+  const halo = h('span', { class: 'spark-halo' })
+  const smoke = fromMarkup(SMOKE_SVG)
   const burst = h('span', { class: 'spark-burst' })
   const button = h(
     'button',
     { type: 'button', class: 'spark-toggle' },
-    h('span', { class: 'spark-dots', 'aria-hidden': 'true' }, anvil, striker, burst),
+    // The dots come first: the hover style picks them by position.
+    h('span', { class: 'spark-dots', 'aria-hidden': 'true' }, anvil, striker, halo, smoke, burst),
   )
   const tip = h('span', { class: 'spark-tip', 'aria-hidden': 'true' }, ui('trust', 'themeTooltip'))
   // Its lines when someone keeps switching ("One more time?").
@@ -137,16 +180,32 @@ export function renderSparkToggle() {
     }, impactMs + TIMING.catchMs)
   }
 
-  /** Light → dark: the dots part while the dark closes in on them. */
-  function part() {
+  /**
+   * Light → dark: the fire goes out. The embers flare and cool; the dark closes in at their
+   * brightest, so the dots turn to grey stones under the fading glow; then the smoke rises.
+   */
+  function emberOut() {
     busy = true
-    const options = { duration: TIMING.partMs, easing: 'ease-in-out' }
-    anvil.animate(partFrames(-1), options)
-    striker.animate(partFrames(1), options).onfinish = () => {
+    const origin = contactPoint() // measured before anything moves
+    embers.forEach((ember) => {
+      ember.animate(EMBER_FRAMES, { duration: TIMING.emberMs, easing: 'linear' })
+    })
+    setTimeout(() => {
       busy = false
-    }
-    setTheme('dark', { origin: contactPoint() })
-    afterSwitch('dark')
+    }, TIMING.emberLockMs)
+    halo.animate(HALO_FRAMES, { duration: TIMING.emberMs * 0.9, easing: 'ease-out' })
+    smoke.querySelectorAll('path').forEach((wisp, i) => {
+      wisp.animate(SMOKE_FRAMES, {
+        duration: TIMING.smokeMs,
+        delay: TIMING.smokeAfterMs + i * TIMING.smokeStaggerMs,
+        easing: 'ease-out',
+        fill: 'backwards',
+      })
+    })
+    setTimeout(() => {
+      setTheme('dark', { origin })
+      afterSwitch('dark')
+    }, TIMING.darkAfterMs)
   }
 
   function toggle() {
@@ -161,7 +220,7 @@ export function renderSparkToggle() {
     if (toLight) {
       strike()
     } else {
-      part()
+      emberOut()
     }
   }
 

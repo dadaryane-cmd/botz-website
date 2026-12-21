@@ -1,6 +1,7 @@
 /*
  * Theme switch: two dots like two flint stones (js/components/spark/spark-toggle.js). Grey stones
  * in dark mode; struck together they throw sparks, the light comes on and they glow brand red.
+ * Switched off, they flare like embers, cool to stones and give off a wisp of smoke.
  */
 
 :root {
@@ -39,6 +40,8 @@
 
 .spark-dots {
   position: relative;
+  /* The halo sits behind the dots without slipping behind the header. */
+  isolation: isolate;
   display: flex;
   gap: var(--spark-gap);
   pointer-events: none;
@@ -46,6 +49,7 @@
 
 /* Lit: the brand's dot, twice. */
 .spark-dot {
+  position: relative;
   width: var(--spark-dot-size);
   height: var(--spark-dot-size);
   border-radius: 50%;
@@ -73,6 +77,56 @@
   .spark-toggle:hover .spark-dot:nth-child(2) {
     transform: translateX(-1px);
   }
+}
+
+/* ---- the fire going out: embers over the dots, a warm halo behind them, then smoke ---- */
+
+/* A glowing coal over each dot, hidden until it flares; as it fades the dot below shows again. */
+.spark-ember {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #ffc27a, #ff6a14 55%, #b3360d);
+  opacity: 0;
+}
+
+.spark-halo {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 24px;
+  margin: -12px 0 0 -20px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 150 60 / 0.8),
+    rgb(255 90 20 / 0.3) 55%,
+    transparent
+  );
+  opacity: 0;
+}
+
+/* Two curls rising from between the dots; each wisp stretches up from its foot. */
+.spark-smoke {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  width: 18px;
+  height: 20px;
+  margin-left: -9px;
+  overflow: visible;
+}
+
+.spark-smoke path {
+  fill: none;
+  stroke: #9aa0a6;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
 }
 
 /* ---- the strike: a flash and sparks from where the dots meet (1px left of the centre) ---- */
