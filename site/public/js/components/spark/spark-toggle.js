@@ -1,11 +1,12 @@
 /**
- * The theme switch: two dots, like two flint stones. Switching to light mode, one strikes the
- * other, sparks fly and the light spreads from the spark. Switching to dark mode the fire goes
- * out: the dots glow like embers, cool to grey stones and give off a wisp of smoke while the dark
- * closes in on them.
+ * The theme switch: one dot, a flint stone. The logo's dot is the other stone. Switching to
+ * light mode, the logo's dot flies over and strikes it (spark/logo-stone.js): sparks fly and the
+ * light spreads from where they touch, and the dot flies home. Switching to dark mode the fire
+ * goes out: the stone glows like an ember, cools to grey and gives off a wisp of smoke while the
+ * dark closes in on it.
  *
- * The dots move with the Web Animations API (transform and opacity only: an ember is a glowing
- * layer over each dot that fades); the colours are CSS (css/components/spark-toggle.css).
+ * Everything moves with the Web Animations API (transform and opacity only: the ember is a
+ * glowing layer over the stone that fades); the colours are CSS (css/components/spark-toggle.css).
  * Visitors who ask for less motion get an instant switch.
  */
 import { prefersReducedMotion } from '../../lib/animation.js'
@@ -13,22 +14,25 @@ import { fromMarkup, h } from '../../lib/dom.js'
 import { ui } from '../../lib/i18n.js'
 import { load, save } from '../../lib/storage.js'
 import { getTheme, setTheme } from '../../lib/theme.js'
+import { strikeWithLogoDot } from './logo-stone.js'
 import { sparkTrails } from './spark-burst.js'
 import { FIRST_TIP_STRIKE, strikeReaction } from './strike-play.js'
 import { showNextTip } from './tip-card.js'
 
 const TIMING = {
-  strikeMs: 420,
-  /** Share of the strike at which the dots meet: the sparks fly from there. */
-  impactAt: 0.5,
   /** The sparks glow in the dark for a moment before the light catches. */
   catchMs: 70,
-  /** The embers' glow, and when the dark starts closing in (at their brightest). */
+  /** A new click is taken once the light has spread a little (the dot may still fly home). */
+  afterLightMs: 220,
+  /** The stone, knocked by the strike, and how far (px). */
+  knockMs: 260,
+  knockPx: 3,
+  /** The ember's glow, and when the dark starts closing in (at its brightest). */
   emberMs: 950,
   darkAfterMs: 260,
-  /** A new click is taken once the dark has mostly closed in; the embers fade on regardless. */
+  /** A new click is taken once the dark has mostly closed in; the ember fades on regardless. */
   emberLockMs: 500,
-  /** The smoke rises once the embers start to cool; the second wisp a little later. */
+  /** The smoke rises once the ember starts to cool; the second wisp a little later. */
   smokeMs: 1300,
   smokeAfterMs: 320,
   smokeStaggerMs: 140,
@@ -40,47 +44,16 @@ const TIMING = {
 const SPARK_COUNT = { usual: 9, celebration: 18, tap: 5 }
 
 /**
- * The stones introduce themselves once per visitor: a moment after the page opens they tap
- * together twice (tak-tak, a few sparks, nothing switches) and a bubble says what they do.
+ * The stones introduce themselves once per visitor: a moment after the page opens the logo's dot
+ * flies over and taps the switch twice (tak-tak, a few sparks, nothing switches), and a bubble
+ * says what they do.
  */
-const INTRO = {
-  storageKey: 'stonesIntro',
-  delayMs: 2200,
-  tapMs: 260,
-  pauseMs: 110,
-  /** Share of a tap at which the dots touch. */
-  touchAt: 0.45,
-  visibleMs: 5000,
-}
-
-/** A tap: the dots meet in the middle and come back (keyframes as for the strike). */
-const TAP_FRAMES = {
-  anvil: [{ offset: INTRO.touchAt, transform: 'translate(2px, 0)' }],
-  striker: [{ offset: INTRO.touchAt, transform: 'translate(-4px, 0)' }],
-}
+const INTRO = { storageKey: 'stonesIntro', delayMs: 2200, touches: 2, visibleMs: 5000 }
 
 /** Once per page load too: a new header after a language change does not play it again. */
 let introOnThisPage = false
 
-/*
- * The keyframes leave out the first and last frame, so each move starts from and returns to the
- * dot's resting place, whatever CSS puts it at (it leans in a little on hover).
- * The striker (right dot) winds up, comes down across the other and settles back.
- */
-const STRIKER_FRAMES = [
-  { offset: 0.32, transform: 'translate(4px, -5px)', easing: 'cubic-bezier(0.6, 0, 1, 1)' },
-  { offset: TIMING.impactAt, transform: 'translate(-4px, 1px)', easing: 'ease-out' },
-  { offset: 0.62, transform: 'translate(-3px, 4px)', easing: 'cubic-bezier(0.2, 0, 0.2, 1)' },
-]
-
-/** The anvil (left dot) braces, takes the hit and rocks back. */
-const ANVIL_FRAMES = [
-  { offset: 0.32, transform: 'translate(-2px, 0)' },
-  { offset: TIMING.impactAt, transform: 'translate(2px, 0)' },
-  { offset: 0.66, transform: 'translate(-1px, 0)' },
-]
-
-/** Switching to dark: each dot flares up like a coal, then cools (its ember layer fades). */
+/** The stone flares up like a coal, then cools (its ember layer fades). */
 const EMBER_FRAMES = [
   { opacity: 0 },
   { opacity: 1, offset: 0.16 },
@@ -88,14 +61,14 @@ const EMBER_FRAMES = [
   { opacity: 0 },
 ]
 
-/** The warm halo behind the dots while they glow. */
+/** The warm halo behind the stone while it glows. */
 const HALO_FRAMES = [
   { opacity: 0, transform: 'scale(0.6)' },
   { opacity: 1, transform: 'scale(1)', offset: 0.25 },
   { opacity: 0, transform: 'scale(1.15)' },
 ]
 
-/** A wisp of smoke: it rises from the dots, stretching a little, and thins away. */
+/** A wisp of smoke: it rises from the stone, stretching a little, and thins away. */
 const SMOKE_FRAMES = [
   { opacity: 0, transform: 'translateY(4px) scaleY(0.7)' },
   { opacity: 0.8, offset: 0.35 },
@@ -109,35 +82,32 @@ const SMOKE_SVG = `
   <path d="M13.5 23c2-3-2-4.5.5-8s-1.5-5 .5-8" />
 </svg>`
 
-/** Where the dots touch, from the switch's centre (px): see the impact frames above. */
-const CONTACT = { x: -1, y: 0 }
-
-/** A dot: the stone (or the lit brand dot) with an ember layer over it, hidden until it glows. */
-const renderDot = () => h('span', { class: 'spark-dot' }, h('span', { class: 'spark-ember' }))
-
 /**
  * The switch for the header: `element` to place, `toggle` to switch from elsewhere.
- * `onSwitch(theme)` is called with the theme being switched to.
+ * `onSwitch(theme)` is called with the theme being switched to; `logoDot` is the logo's dot, the
+ * stone that strikes (without it the switch's stone sparks on its own).
  */
-export function renderSparkToggle({ onSwitch } = {}) {
-  const anvil = renderDot()
-  const striker = renderDot()
-  const embers = [anvil, striker].map((dot) => dot.firstChild)
+export function renderSparkToggle({ onSwitch, logoDot } = {}) {
+  // The stone (or the lit brand dot) with an ember layer over it, hidden until it glows.
+  const ember = h('span', { class: 'spark-ember' })
+  const stone = h('span', { class: 'spark-dot' }, ember)
   const halo = h('span', { class: 'spark-halo' })
   const smoke = fromMarkup(SMOKE_SVG)
   const burst = h('span', { class: 'spark-burst' })
   const button = h(
     'button',
     { type: 'button', class: 'spark-toggle' },
-    // The dots come first: the hover style picks them by position.
-    h('span', { class: 'spark-dots', 'aria-hidden': 'true' }, anvil, striker, halo, smoke, burst),
+    h('span', { class: 'spark-dots', 'aria-hidden': 'true' }, stone, halo, smoke, burst),
   )
   const tip = h('span', { class: 'spark-tip', 'aria-hidden': 'true' }, ui('trust', 'themeTooltip'))
   // Its lines when someone keeps switching ("One more time?").
   const saying = h('span', { class: 'spark-saying', 'aria-hidden': 'true' })
 
   let strikes = 0
+  /** A switch is under way: clicks wait. */
   let busy = false
+  /** The logo's dot is away from the logo: a strike meanwhile is made without it. */
+  let flying = false
   let sayingTimer = null
 
   /** `theme`: the one being switched to (the page commits it a moment later, after a snapshot). */
@@ -147,14 +117,24 @@ export function renderSparkToggle({ onSwitch } = {}) {
     button.setAttribute('aria-pressed', String(isLight))
   }
 
-  /** The contact point in viewport px: where the new theme starts spreading from. */
-  function contactPoint() {
-    const box = button.getBoundingClientRect()
-    return { x: box.left + box.width / 2 + CONTACT.x, y: box.top + box.height / 2 + CONTACT.y }
+  /** The stone's centre in viewport px. */
+  function stoneCentre() {
+    const box = stone.getBoundingClientRect()
+    return { x: box.left + box.width / 2, y: box.top + box.height / 2 }
   }
 
-  /** A short flash and a spray of sparks from the contact point; each removes itself. */
-  function throwSparks(count) {
+  /** The stone gives a little the way it was hit, and comes back. */
+  function knock(direction) {
+    const shift = `translate(${direction.x * TIMING.knockPx}px, ${direction.y * TIMING.knockPx}px)`
+    stone.animate([{ offset: 0.3, transform: shift }], {
+      duration: TIMING.knockMs,
+      easing: 'ease-out',
+    })
+  }
+
+  /** A short flash and a spray of sparks from `at` (px from the stone's centre); each removes itself. */
+  function throwSparks(count, at) {
+    burst.style.transform = `translate(${at.x}px, ${at.y}px)`
     const flash = h('span', { class: 'spark-flash' })
     burst.append(flash)
     flash.animate(
@@ -189,35 +169,53 @@ export function renderSparkToggle({ onSwitch } = {}) {
     }
   }
 
-  /** Dark → light: the strike; the theme changes at the moment the dots meet. */
-  function strike() {
-    busy = true
-    const origin = contactPoint() // measured before anything moves
-    const celebrate = strikes + 1 === FIRST_TIP_STRIKE
-    anvil.animate(ANVIL_FRAMES, { duration: TIMING.strikeMs })
-    striker.animate(STRIKER_FRAMES, { duration: TIMING.strikeMs }).onfinish = () => {
-      busy = false
-    }
-    const impactMs = TIMING.strikeMs * TIMING.impactAt
+  /** The stones touch: a knock, the sparks, and the light catches from the spark. */
+  function impact(hit, sparkCount) {
+    knock(hit.direction)
+    throwSparks(sparkCount, hit.contact)
     setTimeout(() => {
-      throwSparks(celebrate ? SPARK_COUNT.celebration : SPARK_COUNT.usual)
-    }, impactMs)
-    setTimeout(() => {
-      setTheme('light', { origin })
+      setTheme('light', { origin: hit.origin })
       afterSwitch('light')
-    }, impactMs + TIMING.catchMs)
+      setTimeout(() => {
+        busy = false
+      }, TIMING.afterLightMs)
+    }, TIMING.catchMs)
   }
 
   /**
-   * Light → dark: the fire goes out. The embers flare and cool; the dark closes in at their
-   * brightest, so the dots turn to grey stones under the fading glow; then the smoke rises.
+   * Dark → light: the logo's dot flies over and strikes the stone. If it cannot (still on its way
+   * home from the last strike, or not shown), the stone is struck where it is.
+   */
+  function strike() {
+    busy = true
+    const sparkCount =
+      strikes + 1 === FIRST_TIP_STRIKE ? SPARK_COUNT.celebration : SPARK_COUNT.usual
+    // `onTouch` is called once the dot arrives, long after `flight` is set.
+    const flight =
+      logoDot && !flying
+        ? strikeWithLogoDot(logoDot, stone, { onTouch: () => impact(flight, sparkCount) })
+        : null
+    if (!flight) {
+      impact(
+        { origin: stoneCentre(), contact: { x: 0, y: 0 }, direction: { x: 0, y: 1 } },
+        sparkCount,
+      )
+      return
+    }
+    flying = true
+    flight.finished.then(() => {
+      flying = false
+    })
+  }
+
+  /**
+   * Light → dark: the fire goes out. The ember flares and cools; the dark closes in at its
+   * brightest, so the stone turns grey under the fading glow; then the smoke rises.
    */
   function emberOut() {
     busy = true
-    const origin = contactPoint() // measured before anything moves
-    embers.forEach((ember) => {
-      ember.animate(EMBER_FRAMES, { duration: TIMING.emberMs, easing: 'linear' })
-    })
+    const origin = stoneCentre() // measured before anything moves
+    ember.animate(EMBER_FRAMES, { duration: TIMING.emberMs, easing: 'linear' })
     setTimeout(() => {
       busy = false
     }, TIMING.emberLockMs)
@@ -287,20 +285,29 @@ export function renderSparkToggle({ onSwitch } = {}) {
     save(INTRO.storageKey, true)
   }
 
-  function tap(delayMs) {
-    const options = { duration: INTRO.tapMs, delay: delayMs, easing: 'ease-in-out' }
-    anvil.animate(TAP_FRAMES.anvil, options)
-    striker.animate(TAP_FRAMES.striker, options)
-    setTimeout(() => throwSparks(SPARK_COUNT.tap), delayMs + INTRO.tapMs * INTRO.touchAt)
+  /** The logo's dot taps the stone twice, a few sparks each time; the theme stays. */
+  function tapTwice() {
+    if (!logoDot || busy || flying) return
+    // `onTouch` is called once the dot arrives, long after `flight` is set.
+    const flight = strikeWithLogoDot(logoDot, stone, {
+      touches: INTRO.touches,
+      onTouch: () => {
+        knock(flight.direction)
+        throwSparks(SPARK_COUNT.tap, flight.contact)
+      },
+    })
+    if (!flight) return
+    flying = true
+    flight.finished.then(() => {
+      flying = false
+    })
   }
 
   function playIntro() {
     if (!button.isConnected) return
     markIntroSeen()
     say(ui('common', 'strikeHint'), INTRO.visibleMs)
-    if (prefersReducedMotion()) return
-    tap(0)
-    tap(INTRO.tapMs + INTRO.pauseMs)
+    if (!prefersReducedMotion()) tapTwice()
   }
 
   if (!introOnThisPage && !load(INTRO.storageKey)) {

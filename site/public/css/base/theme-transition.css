@@ -41,35 +41,45 @@ html[data-vt='off'][data-vt-soft]::view-transition-old(root) {
   --vt-r: 400vmax;
 }
 
-/* The switch gets its own live layer, so its dots and sparks keep moving during the reveal. */
+/*
+ * The switch and the logo's dot flying to strike it get live layers of their own, so they and the
+ * sparks keep moving during the reveal. The dot's layer covers the page and never moves itself.
+ */
 html[data-vt] .spark-toggle {
   view-transition-name: theme-switch;
 }
 
+html[data-vt] .stone-flight {
+  view-transition-name: theme-stone;
+}
+
 ::view-transition-group(theme-switch),
-::view-transition-new(theme-switch) {
+::view-transition-new(theme-switch),
+::view-transition-group(theme-stone),
+::view-transition-new(theme-stone) {
   animation: none;
 }
 
-::view-transition-old(theme-switch) {
+::view-transition-old(theme-switch),
+::view-transition-old(theme-stone) {
   display: none;
 }
 
 /* Snapshots must show final colours, not mid-transition ones (the live switch keeps its own). */
 html[data-vt],
-html[data-vt] *:not(.spark-toggle, .spark-toggle *) {
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-flight *) {
   transition: none !important;
 }
 
 /*
  * Frame rate: the new page is drawn live under the spreading circle, and anything still moving
  * on it (headings sliding in…) makes the browser redraw the whole screen on every frame. Holding
- * those animations for the moment of the reveal lets it reuse one picture; only the switch keeps
- * moving.
+ * those animations for the moment of the reveal lets it reuse one picture; only the switch and
+ * the logo's dot keep moving.
  */
-html[data-vt] *:not(.spark-toggle, .spark-toggle *),
-html[data-vt] *:not(.spark-toggle, .spark-toggle *)::before,
-html[data-vt] *:not(.spark-toggle, .spark-toggle *)::after {
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-flight *),
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-flight *)::before,
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-flight *)::after {
   animation-play-state: paused !important;
 }
 

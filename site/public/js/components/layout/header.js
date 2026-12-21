@@ -4,7 +4,7 @@ import { h } from '../../lib/dom.js'
 import { getLanguage, rememberLanguage, t, ui } from '../../lib/i18n.js'
 import { phoneHref } from '../../lib/links.js'
 import { currentFile, currentPageIn } from '../../lib/page.js'
-import { logoImages } from '../logo.js'
+import { headerLogo } from '../logo.js'
 import { button } from '../sections/section.js'
 import { renderSparkToggle } from '../spark/spark-toggle.js'
 import { renderThemeRow } from '../spark/theme-row.js'
@@ -17,13 +17,15 @@ const isWideScreen = () => window.matchMedia(`(min-width: ${WIDE_NAV_MIN_PX}px)`
 
 /**
  * Logo, navigation (with a "Services" submenu), WhatsApp, the offer button (a free audit), the
- * language menu, the theme switch (two dots) and the phone menu button. On phones the menu fills the
+ * language menu, the theme switch (a dot the logo's dot strikes) and the phone menu button. On phones the menu fills the
  * screen and also holds a labelled theme row, the languages and call / WhatsApp buttons.
  */
 export function renderHeader(header) {
-  // The theme switch (two stones) and its labelled row in the phone menu, kept in step.
+  // The logo's dot is the second stone: it flies to strike the theme switch's.
+  const logo = headerLogo()
+  // The theme switch and its labelled row in the phone menu, kept in step.
   const themeRow = renderThemeRow(() => themeSwitch.toggle())
-  const themeSwitch = renderSparkToggle({ onSwitch: themeRow.update })
+  const themeSwitch = renderSparkToggle({ onSwitch: themeRow.update, logoDot: logo.dot })
 
   const nav = h(
     'nav',
@@ -71,7 +73,7 @@ export function renderHeader(header) {
       { class: 'container container-wide header-bar' },
       // Both logos are rendered; CSS shows the one for the current theme, so a theme change
       // never re-renders the header (and never interrupts the switch's animation).
-      h('a', { class: 'logo', href: 'index.html' }, logoImages()),
+      h('a', { class: 'logo', href: 'index.html' }, logo.element),
       nav,
       h('div', { class: 'header-tools' }, languageMenu(), themeSwitch.element, menuToggle),
     ),

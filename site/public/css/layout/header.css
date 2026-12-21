@@ -47,6 +47,8 @@
 }
 
 .header-bar {
+  /* Phones and tablets centre the theme switch in it (spark-toggle.css). */
+  position: relative;
   display: flex;
   align-items: center;
   gap: 20px;
@@ -66,18 +68,53 @@
 
 /*
  * Compact, the logo is scaled from its left edge (104px of 128px): a transform costs the browser
- * nothing per frame, where a changing width would lay out the header again each time.
+ * nothing per frame, where a changing width would lay out the header again each time. The letters
+ * and the dot are scaled together.
  */
-.logo img {
+.logo-mark {
+  position: relative;
   display: block;
-  width: 128px;
-  height: auto;
   transform-origin: left center;
   transition: transform 0.25s var(--ease-out);
 }
 
-.is-compact .logo img {
+.logo img {
+  display: block;
+  width: 128px;
+  height: auto;
+}
+
+.is-compact .logo-mark {
   transform: scale(0.8125);
+}
+
+/*
+ * The logo's dot, where the drawing has it (measured from the picture drawn at 128px: the dot
+ * is 10.96px across, centred 41.75px from the left and 5.94px from the top). Red by day, white
+ * at night, like the letters.
+ * While it is away striking the theme switch, its place stays empty (its flying copy has the same
+ * colour: css/components/spark-toggle.css).
+ */
+:root {
+  --logo-dot: #931c16;
+}
+
+[data-theme='dark'] {
+  --logo-dot: #ffffff;
+}
+
+.logo-dot {
+  position: absolute;
+  top: 1.07%;
+  left: 28.34%;
+  width: 8.56%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--logo-dot);
+}
+
+.logo-dot.is-away {
+  visibility: hidden;
 }
 
 /* One logo per theme; switching themes is pure CSS. */
@@ -606,7 +643,7 @@
   }
 
   /* 84px of 100px. */
-  .is-compact .logo img {
+  .is-compact .logo-mark {
     transform: scale(0.84);
   }
 }

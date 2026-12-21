@@ -1,11 +1,13 @@
 /*
- * Theme switch: two dots like two flint stones (js/components/spark/spark-toggle.js). Grey stones
- * in dark mode; struck together they throw sparks, the light comes on and they glow brand red.
- * Switched off, they flare like embers, cool to stones and give off a wisp of smoke.
+ * Theme switch: one dot, a flint stone (js/components/spark/spark-toggle.js); the logo's dot is
+ * the other. Grey in dark mode; the logo's dot flies over and strikes it, sparks fly, the light
+ * comes on and it glows brand red. Switched off, it flares like an ember, cools to a stone and
+ * gives off a wisp of smoke.
  */
 
 :root {
   --spark-dot-size: 10px;
+  /* The phone menu's row shows two stones side by side. */
   --spark-gap: 6px;
   /* A pale head and a deep orange body: the body still shows once the page behind turns white. */
   --spark-hot: #ffe7a3;
@@ -40,14 +42,13 @@
 
 .spark-dots {
   position: relative;
-  /* The halo sits behind the dots without slipping behind the header. */
+  /* The halo sits behind the stone without slipping behind the header. */
   isolation: isolate;
   display: flex;
-  gap: var(--spark-gap);
   pointer-events: none;
 }
 
-/* Lit: the brand's dot, twice. */
+/* Lit: the brand's dot. */
 .spark-dot {
   position: relative;
   width: var(--spark-dot-size);
@@ -59,7 +60,7 @@
     transform 0.2s var(--ease-out);
 }
 
-/* Dark: two grey stones, lit a little from above. */
+/* Dark: a grey stone, lit a little from above. */
 [data-theme='dark'] .spark-dot {
   background: radial-gradient(
     circle at 35% 30%,
@@ -68,20 +69,16 @@
   );
 }
 
-/* Hover: the stones lean towards each other, ready to strike. */
+/* Hover: the stone swells a little, ready to be struck. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .spark-toggle:hover .spark-dot:first-child {
-    transform: translateX(1px);
-  }
-
-  .spark-toggle:hover .spark-dot:nth-child(2) {
-    transform: translateX(-1px);
+  .spark-toggle:hover .spark-dot {
+    transform: scale(1.2);
   }
 }
 
-/* ---- the fire going out: embers over the dots, a warm halo behind them, then smoke ---- */
+/* ---- the fire going out: an ember over the stone, a warm halo behind it, then smoke ---- */
 
-/* A glowing coal over each dot, hidden until it flares; as it fades the dot below shows again. */
+/* A glowing coal over the stone, hidden until it flares; as it fades the stone shows again. */
 .spark-ember {
   position: absolute;
   inset: 0;
@@ -95,9 +92,9 @@
   z-index: -1;
   top: 50%;
   left: 50%;
-  width: 40px;
+  width: 30px;
   height: 24px;
-  margin: -12px 0 0 -20px;
+  margin: -12px 0 0 -15px;
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
@@ -108,7 +105,7 @@
   opacity: 0;
 }
 
-/* Two curls rising from between the dots; each wisp stretches up from its foot. */
+/* Two curls rising from the stone; each wisp stretches up from its foot. */
 .spark-smoke {
   position: absolute;
   bottom: 50%;
@@ -129,12 +126,12 @@
   transform-origin: 50% 100%;
 }
 
-/* ---- the strike: a flash and sparks from where the dots meet (1px left of the centre) ---- */
+/* ---- the strike: a flash and sparks from where the stones touch (moved there from JS) ---- */
 
 .spark-burst {
   position: absolute;
   top: 50%;
-  left: calc(50% - 1px);
+  left: 50%;
   width: 0;
   height: 0;
 }
@@ -169,6 +166,24 @@
   );
   box-shadow: 0 0 4px var(--spark-glow);
   transform-origin: 100% 50%;
+}
+
+/*
+ * ---- the logo's dot in flight: a copy of it in a layer over the whole page (the theme's reveal
+ * keeps that layer live: css/base/theme-transition.css) ----
+ */
+
+.stone-flight {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.logo-stone {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--logo-dot);
 }
 
 /* ---- tooltip (hover / keyboard focus) ---- */
@@ -242,6 +257,41 @@
 .spark-saying.is-visible {
   opacity: 1;
   transform: none;
+}
+
+/*
+ * Phones and tablets: the switch sits in the middle of the header, between the logo and ☰, with
+ * its tooltip and bubble centred under it (beside it, the tooltip would cover the logo).
+ * Computers keep it at the right end, beside the language.
+ */
+@media (max-width: 1119px) {
+  .spark-switch {
+    position: absolute;
+    top: calc(50% - 22px);
+    left: calc(50% - 22px);
+  }
+
+  .spark-tip {
+    top: calc(100% + 8px);
+    right: auto;
+    left: 50%;
+    transform: translate(-50%, -4px);
+  }
+
+  .spark-toggle:hover ~ .spark-tip,
+  .spark-toggle:focus-visible ~ .spark-tip {
+    transform: translateX(-50%);
+  }
+
+  .spark-saying {
+    right: auto;
+    left: 50%;
+    transform: translate(-50%, -6px);
+  }
+
+  .spark-saying.is-visible {
+    transform: translateX(-50%);
+  }
 }
 
 /* ---- the phone menu's row: the stones, and what striking them does ---- */
