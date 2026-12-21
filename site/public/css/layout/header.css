@@ -570,12 +570,17 @@
     display: contents;
   }
 
-  /* The three languages share the width equally. */
+  /* At the bottom: the theme row (spark-toggle.css), then the three languages, sharing the width. */
+  .nav-theme {
+    order: 1;
+    margin-top: auto;
+  }
+
   .nav-extras .language-switch {
     order: 1;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    margin-top: auto;
+    margin-top: 8px;
   }
 
   /* Full size here, as the call and WhatsApp buttons under it (the header's is small). */

@@ -7,6 +7,7 @@ import { currentFile, currentPageIn } from '../../lib/page.js'
 import { logoImages } from '../logo.js'
 import { button } from '../sections/section.js'
 import { renderSparkToggle } from '../spark/spark-toggle.js'
+import { renderThemeRow } from '../spark/theme-row.js'
 import { whatsappIcon, whatsappLinkAttributes } from '../whatsapp-link.js'
 
 /** From this width the full navigation shows and the phone menu is not used (header.css). */
@@ -17,9 +18,13 @@ const isWideScreen = () => window.matchMedia(`(min-width: ${WIDE_NAV_MIN_PX}px)`
 /**
  * Logo, navigation (with a "Services" submenu), WhatsApp, the offer button (a free audit), the
  * language menu, the theme switch (two dots) and the phone menu button. On phones the menu fills the
- * screen and also holds the languages and call / WhatsApp buttons.
+ * screen and also holds a labelled theme row, the languages and call / WhatsApp buttons.
  */
 export function renderHeader(header) {
+  // The theme switch (two stones) and its labelled row in the phone menu, kept in step.
+  const themeRow = renderThemeRow(() => themeSwitch.toggle())
+  const themeSwitch = renderSparkToggle({ onSwitch: themeRow.update })
+
   const nav = h(
     'nav',
     { class: 'nav', id: 'site-nav', 'aria-label': ui('common', 'menu') },
@@ -27,10 +32,11 @@ export function renderHeader(header) {
     whatsappLink(),
     // The offer (a free audit): its note prefills the contact form's message.
     button(navigation.cta, { size: 'small' }),
-    // Phone menu only (header.css): languages and direct contact at the bottom.
+    // Phone menu only (header.css): the theme row, languages and direct contact at the bottom.
     h(
       'div',
       { class: 'nav-extras' },
+      themeRow.element,
       languageSwitch(),
       h(
         'div',
@@ -67,7 +73,7 @@ export function renderHeader(header) {
       // never re-renders the header (and never interrupts the switch's animation).
       h('a', { class: 'logo', href: 'index.html' }, logoImages()),
       nav,
-      h('div', { class: 'header-tools' }, languageMenu(), renderSparkToggle(), menuToggle),
+      h('div', { class: 'header-tools' }, languageMenu(), themeSwitch.element, menuToggle),
     ),
   )
 }

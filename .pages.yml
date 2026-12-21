@@ -1705,6 +1705,12 @@ content:
           - name: switchToDark
             label: Switch to dark
             component: line
+          - name: strikeHint
+            label: Strike hint
+            component: line
+          - name: strikeStones
+            label: Strike stones
+            component: line
       - name: services
         label: Services
         type: object

@@ -11,6 +11,7 @@
 import { prefersReducedMotion } from '../../lib/animation.js'
 import { fromMarkup, h } from '../../lib/dom.js'
 import { ui } from '../../lib/i18n.js'
+import { load, save } from '../../lib/storage.js'
 import { getTheme, setTheme } from '../../lib/theme.js'
 import { sparkTrails } from './spark-burst.js'
 import { FIRST_TIP_STRIKE, strikeReaction } from './strike-play.js'
@@ -35,8 +36,31 @@ const TIMING = {
   sayingMs: 2600,
 }
 
-/** More sparks on the strike that brings the first tip. */
-const SPARK_COUNT = { usual: 9, celebration: 18 }
+/** More sparks on the strike that brings the first tip; a few on each tap of the intro. */
+const SPARK_COUNT = { usual: 9, celebration: 18, tap: 5 }
+
+/**
+ * The stones introduce themselves once per visitor: a moment after the page opens they tap
+ * together twice (tak-tak, a few sparks, nothing switches) and a bubble says what they do.
+ */
+const INTRO = {
+  storageKey: 'stonesIntro',
+  delayMs: 2200,
+  tapMs: 260,
+  pauseMs: 110,
+  /** Share of a tap at which the dots touch. */
+  touchAt: 0.45,
+  visibleMs: 5000,
+}
+
+/** A tap: the dots meet in the middle and come back (keyframes as for the strike). */
+const TAP_FRAMES = {
+  anvil: [{ offset: INTRO.touchAt, transform: 'translate(2px, 0)' }],
+  striker: [{ offset: INTRO.touchAt, transform: 'translate(-4px, 0)' }],
+}
+
+/** Once per page load too: a new header after a language change does not play it again. */
+let introOnThisPage = false
 
 /*
  * The keyframes leave out the first and last frame, so each move starts from and returns to the
@@ -91,7 +115,11 @@ const CONTACT = { x: -1, y: 0 }
 /** A dot: the stone (or the lit brand dot) with an ember layer over it, hidden until it glows. */
 const renderDot = () => h('span', { class: 'spark-dot' }, h('span', { class: 'spark-ember' }))
 
-export function renderSparkToggle() {
+/**
+ * The switch for the header: `element` to place, `toggle` to switch from elsewhere.
+ * `onSwitch(theme)` is called with the theme being switched to.
+ */
+export function renderSparkToggle({ onSwitch } = {}) {
   const anvil = renderDot()
   const striker = renderDot()
   const embers = [anvil, striker].map((dot) => dot.firstChild)
@@ -227,6 +255,7 @@ export function renderSparkToggle() {
   /** After every switch: the new label, and a line or a tip when someone keeps switching. */
   function afterSwitch(theme) {
     updateLabel(theme)
+    onSwitch?.(theme)
     strikes += 1
     const reaction = strikeReaction(strikes)
     if (reaction === 'tip') {
@@ -237,7 +266,7 @@ export function renderSparkToggle() {
   }
 
   /** Show one of the lines for a moment (the hover tooltip steps aside meanwhile). */
-  function say(text) {
+  function say(text, visibleMs = TIMING.sayingMs) {
     saying.textContent = text
     saying.classList.add('is-visible')
     tip.classList.add('is-suppressed')
@@ -245,11 +274,51 @@ export function renderSparkToggle() {
     sayingTimer = setTimeout(() => {
       saying.classList.remove('is-visible')
       tip.classList.remove('is-suppressed')
-    }, TIMING.sayingMs)
+    }, visibleMs)
   }
 
-  button.addEventListener('click', toggle)
+  /* ---------- the stones introduce themselves (first visit only) ---------- */
+
+  let introTimer = null
+
+  /** Seen: the intro never plays again for this visitor (also once they used the switch). */
+  function markIntroSeen() {
+    clearTimeout(introTimer)
+    save(INTRO.storageKey, true)
+  }
+
+  function tap(delayMs) {
+    const options = { duration: INTRO.tapMs, delay: delayMs, easing: 'ease-in-out' }
+    anvil.animate(TAP_FRAMES.anvil, options)
+    striker.animate(TAP_FRAMES.striker, options)
+    setTimeout(() => throwSparks(SPARK_COUNT.tap), delayMs + INTRO.tapMs * INTRO.touchAt)
+  }
+
+  function playIntro() {
+    if (!button.isConnected) return
+    markIntroSeen()
+    say(ui('common', 'strikeHint'), INTRO.visibleMs)
+    if (prefersReducedMotion()) return
+    tap(0)
+    tap(INTRO.tapMs + INTRO.pauseMs)
+  }
+
+  if (!introOnThisPage && !load(INTRO.storageKey)) {
+    introOnThisPage = true
+    introTimer = setTimeout(playIntro, INTRO.delayMs)
+  }
+
+  function onClick() {
+    markIntroSeen()
+    toggle()
+  }
+
+  button.addEventListener('click', onClick)
   updateLabel()
-  // The texts sit beside the button, not in it, so they are not read as part of its name.
-  return h('span', { class: 'spark-switch' }, button, tip, saying)
+  return {
+    // The texts sit beside the button, not in it, so they are not read as part of its name.
+    element: h('span', { class: 'spark-switch' }, button, tip, saying),
+    /** Switch from elsewhere (the phone menu's row): the stones here do the strike. */
+    toggle: onClick,
+  }
 }

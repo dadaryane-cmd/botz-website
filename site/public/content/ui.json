@@ -24,6 +24,16 @@
       "hy": "Միացնել մուգ թեման",
       "en": "Switch to dark mode",
       "ru": "Включить тёмную тему"
+    },
+    "strikeHint": {
+      "hy": "Զարկեք քարերը իրար՝ բաց / մուգ թեմա",
+      "en": "Strike the stones: light / dark mode",
+      "ru": "Столкните камни: светлая / тёмная тема"
+    },
+    "strikeStones": {
+      "hy": "Զարկեք քարերը իրար",
+      "en": "Strike the stones",
+      "ru": "Столкните камни"
     }
   },
   "services": {

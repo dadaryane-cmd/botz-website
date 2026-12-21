@@ -1512,12 +1512,17 @@ h2.heading::before {
     display: contents;
   }
 
-  /* The three languages share the width equally. */
+  /* At the bottom: the theme row (spark-toggle.css), then the three languages, sharing the width. */
+  .nav-theme {
+    order: 1;
+    margin-top: auto;
+  }
+
   .nav-extras .language-switch {
     order: 1;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    margin-top: auto;
+    margin-top: 8px;
   }
 
   /* Full size here, as the call and WhatsApp buttons under it (the header's is small). */
@@ -1781,7 +1786,7 @@ h2.heading::before {
   display: none;
 }
 
-/* ---- its lines when someone keeps switching: a bubble under the switch ---- */
+/* ---- its lines (the first-visit intro, or when someone keeps switching): a bubble under it ---- */
 
 .spark-saying {
   position: absolute;
@@ -1792,11 +1797,14 @@ h2.heading::before {
   width: max-content;
   max-width: min(240px, 60vw);
   padding: 6px 12px;
-  border-radius: 999px;
+  /* Round at one line, still neat when a longer line wraps to two. */
+  border-radius: 14px;
   background: var(--text);
   color: var(--bg);
   font: 600 0.75rem var(--font-mono);
   text-align: center;
+  /* Two even lines when it wraps, never one word left alone. */
+  text-wrap: balance;
   box-shadow: 0 8px 20px rgb(0 0 0 / 0.18);
   opacity: 0;
   transform: translateY(-6px);
@@ -1809,6 +1817,43 @@ h2.heading::before {
 .spark-saying.is-visible {
   opacity: 1;
   transform: none;
+}
+
+/* ---- the phone menu's row: the stones, and what striking them does ---- */
+
+.nav-theme {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.nav-theme-stones {
+  display: flex;
+  flex: none;
+  gap: var(--spark-gap);
+}
+
+.nav-theme-text {
+  display: grid;
+}
+
+.nav-theme-title {
+  font-weight: 700;
+}
+
+.nav-theme-action {
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 /* ---- components/tip-card.css ---- */
