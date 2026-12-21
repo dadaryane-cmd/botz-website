@@ -82,6 +82,10 @@ void main(){
   float slopeX = surface(p + vec2(e, 0.0), bend, t) - height;
   float slopeY = surface(p + vec2(0.0, e), bend, t) - height;
   vec3 normal = normalize(vec3(-slopeX / e * 0.11, -slopeY / e * 0.11, 1.0));
+  // Toward the bottom edge the cloth lies flat: the folds settle gradually over its lower half,
+  // so they never stop along a line.
+  float settle = 1.0 - smoothstep(0.0, uHeight * 0.6, uv.y);
+  normal = normalize(mix(normal, vec3(0.0, 0.0, 1.0), settle));
   // The hem curls under a little: its last strip faces downward.
   float curl = 1.0 - smoothstep(0.0, 0.05, inside);
   normal = normalize(normal + vec3(0.0, -0.9, 0.0) * curl);
@@ -99,9 +103,9 @@ void main(){
   vec3 colour = mix(deep, brand, smoothstep(0.05, 0.55, diffuse));
   colour = mix(colour, lit, smoothstep(0.55, 0.95, diffuse));
   colour += vec3(1.0, 0.78, 0.74) * sheen * mix(0.4, 0.5, uLight);
-  // Toward the bottom edge the folds smooth out into flat brand red, the colour of the section
-  // that follows, so the silk flows on into it.
-  colour = mix(colour, brand, 1.0 - smoothstep(0.0, uHeight * 0.2, uv.y));
+  // And its colour settles on flat brand red, the colour of the section that follows, so the
+  // silk flows on into it.
+  colour = mix(colour, brand, 1.0 - smoothstep(0.0, uHeight * 0.45, uv.y));
 
   float alpha = cloth;
   vec3 premultiplied = colour * alpha;
