@@ -1,12 +1,11 @@
 import { h, richText } from '../../lib/dom.js'
 import { hasText, t } from '../../lib/i18n.js'
-import { renderDotTwist } from '../dots/dot-twist.js'
 import { inlineLogo, matchLogoLetters } from '../logo.js'
 import { buttonRow, lead } from './section.js'
 
 /**
- * Page title: the headline enters word by word. The home variant fills the first screen, over a
- * grid of the logo's dot that twists now and then.
+ * Page title: the headline enters word by word. The home variant fills the first screen with
+ * large type alone, the logo's dot above it.
  */
 export function renderHero(config) {
   const text = h(
@@ -26,12 +25,7 @@ export function renderHero(config) {
   return h(
     'section',
     { class: 'hero hero-home' },
-    h(
-      'div',
-      { class: 'hero-stage' },
-      renderDotTwist(text),
-      h('div', { class: 'container container-wide hero-content' }, text),
-    ),
+    h('div', { class: 'container container-wide' }, text),
   )
 }
 
