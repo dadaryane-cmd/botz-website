@@ -108,8 +108,9 @@
 }
 
 /*
- * Touch screens: a link of one text line is hard to hit, so its tap area reaches 8px above and
- * below the text (an invisible layer; nothing on the page moves).
+ * Touch screens: a link of one text line is hard to hit, so its tap area grows to at least 44px
+ * tall, centred on the text (an invisible layer; nothing on the page moves). The small buttons
+ * grow to the same height.
  */
 @media (pointer: coarse) {
   .text-link,
@@ -121,7 +122,11 @@
   .comparison tbody th a::after {
     content: '';
     position: absolute;
-    inset: -8px 0;
+    inset: min(0px, calc(50% - 22px)) 0;
+  }
+
+  .btn-small {
+    min-height: 44px;
   }
 }
 

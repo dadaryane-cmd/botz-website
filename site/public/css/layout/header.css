@@ -55,9 +55,15 @@
   min-height: var(--header-row);
 }
 
-/* The logo keeps its size; the menu moves into ☰ before there is too little room for both. */
+/*
+ * The logo keeps its size; the menu moves into ☰ before there is too little room for both. The
+ * link is at least 44px tall so it is easy to tap home.
+ */
 .logo {
   flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 /*

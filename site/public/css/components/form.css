@@ -81,6 +81,15 @@
   resize: vertical;
 }
 
+/*
+ * The section's muted text colour, a shade towards the field so a hint never looks typed in. It
+ * stays readable on every background (5:1 on the red band); the browser's grey is not on red.
+ */
+.field ::placeholder {
+  color: color-mix(in srgb, var(--muted) 88%, var(--bg));
+  opacity: 1;
+}
+
 .field [aria-invalid='true'] {
   border-color: var(--error);
 }

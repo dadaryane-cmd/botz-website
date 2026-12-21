@@ -50,7 +50,7 @@
 }
 
 .service-price-from {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
@@ -62,7 +62,7 @@
 /* The term on its own line under the amount. */
 .service-price-term {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 

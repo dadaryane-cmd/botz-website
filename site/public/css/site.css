@@ -643,8 +643,9 @@ h1.heading {
 }
 
 /*
- * Touch screens: a link of one text line is hard to hit, so its tap area reaches 8px above and
- * below the text (an invisible layer; nothing on the page moves).
+ * Touch screens: a link of one text line is hard to hit, so its tap area grows to at least 44px
+ * tall, centred on the text (an invisible layer; nothing on the page moves). The small buttons
+ * grow to the same height.
  */
 @media (pointer: coarse) {
   .text-link,
@@ -656,7 +657,11 @@ h1.heading {
   .comparison tbody th a::after {
     content: '';
     position: absolute;
-    inset: -8px 0;
+    inset: min(0px, calc(50% - 22px)) 0;
+  }
+
+  .btn-small {
+    min-height: 44px;
   }
 }
 
@@ -856,6 +861,15 @@ h2.heading::before {
   resize: vertical;
 }
 
+/*
+ * The section's muted text colour, a shade towards the field so a hint never looks typed in. It
+ * stays readable on every background (5:1 on the red band); the browser's grey is not on red.
+ */
+.field ::placeholder {
+  color: color-mix(in srgb, var(--muted) 88%, var(--bg));
+  opacity: 1;
+}
+
 .field [aria-invalid='true'] {
   border-color: var(--error);
 }
@@ -983,9 +997,15 @@ h2.heading::before {
   min-height: var(--header-row);
 }
 
-/* The logo keeps its size; the menu moves into ☰ before there is too little room for both. */
+/*
+ * The logo keeps its size; the menu moves into ☰ before there is too little room for both. The
+ * link is at least 44px tall so it is easy to tap home.
+ */
 .logo {
   flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 /*
@@ -2420,8 +2440,8 @@ h2.heading::before {
 .social-link {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--border);
   border-radius: 12px;
   color: inherit;
@@ -2970,7 +2990,7 @@ a.social-link:focus-visible {
 }
 
 .service-price-from {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
@@ -2982,7 +3002,7 @@ a.social-link:focus-visible {
 /* The term on its own line under the amount. */
 .service-price-term {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
