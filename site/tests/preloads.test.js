@@ -17,7 +17,7 @@ describe('preloads', () => {
 
   it('finds the whole module graph of main.js', () => {
     assert.ok(modules.includes('js/content/index.js'))
-    assert.ok(modules.includes('js/components/silk/shaders.js'), 'nested imports are followed')
+    assert.ok(modules.includes('js/components/dots/twist-field.js'), 'nested imports are followed')
     for (const file of modules) assert.ok(existsSync(join(PUBLIC_DIR, file)), `missing ${file}`)
   })
 

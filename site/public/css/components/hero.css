@@ -1,4 +1,4 @@
-/* Hero section. The home variant fills the first screen with moving red silk. */
+/* Hero section. The home variant fills the first screen, over a grid of twisting dots. */
 
 .hero {
   position: relative;
@@ -35,7 +35,7 @@
   padding-top: clamp(16px, 3vw, 40px);
 }
 
-/* ---- home: silk stage ---- */
+/* ---- home: the first screen ---- */
 
 .hero-home {
   padding: 0;
@@ -53,7 +53,7 @@
   position: relative;
   z-index: 1;
   padding-top: clamp(40px, 9vh, 112px);
-  /* The copy stays in the upper area; the silk owns the bottom. */
+  /* Room under the copy, where the dots twist on narrower screens. */
   padding-bottom: clamp(160px, 30vh, 320px);
 }
 
@@ -92,8 +92,8 @@
 }
 
 /*
- * Short facts under the buttons, one under another (dots from dot.css). A column stays narrow on
- * the left, where the silk is low; a row reached its rising edge on the right.
+ * Short facts under the buttons (Pages CMS, empty for now), one under another, after the brand
+ * dot (dot.css).
  */
 .hero-facts {
   display: grid;
@@ -104,81 +104,30 @@
 }
 
 @media (max-width: 759px) {
-  /* Phones: copy and buttons first, the silk as a strip below them. */
+  /* Phones: copy and buttons first, room for the twisting dots below them. */
   .hero-stage {
     min-height: 0;
   }
 
   .hero-content {
     padding-top: 24px;
-    padding-bottom: 200px;
+    padding-bottom: 160px;
   }
 }
 
-/* ---- silk layers: poster (first paint) → WebGL canvas ---- */
+/* ---- the grid of dots (js/components/dots/dot-twist.js) ---- */
 
-.silk-background {
+.dot-twist {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  /* The grid thins out toward the hero's foot instead of ending on a line. */
+  mask-image: linear-gradient(to bottom, #000 75%, transparent);
 }
 
-/* The poster is the shader's still frame (TUNING.stillTime), stretched to the hero like the canvas. */
-.silk-background::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('../../images/hero-silk-light-wide.webp') center bottom / 100% 100% no-repeat;
-  /* AVIF where the browser has it (a fraction of the size); older browsers keep the WebP above. */
-  background-image: image-set(
-    url('../../images/hero-silk-light-wide.avif') type('image/avif'),
-    url('../../images/hero-silk-light-wide.webp') type('image/webp')
-  );
-  transition: opacity 0.6s var(--ease-out);
-}
-
-:root[data-theme='dark'] .silk-background::before {
-  background-image: url('../../images/hero-silk-dark-wide.webp');
-  background-image: image-set(
-    url('../../images/hero-silk-dark-wide.avif') type('image/avif'),
-    url('../../images/hero-silk-dark-wide.webp') type('image/webp')
-  );
-}
-
-/* Phones and tablets draw a lower strip (TUNING.narrowHeight), so they have their own poster. */
-@media (max-width: 999px) {
-  .silk-background::before {
-    background-image: url('../../images/hero-silk-light-narrow.webp');
-    background-image: image-set(
-      url('../../images/hero-silk-light-narrow.avif') type('image/avif'),
-      url('../../images/hero-silk-light-narrow.webp') type('image/webp')
-    );
-  }
-
-  :root[data-theme='dark'] .silk-background::before {
-    background-image: url('../../images/hero-silk-dark-narrow.webp');
-    background-image: image-set(
-      url('../../images/hero-silk-dark-narrow.avif') type('image/avif'),
-      url('../../images/hero-silk-dark-narrow.webp') type('image/webp')
-    );
-  }
-}
-
-.silk-background[data-mode='webgl']::before {
-  opacity: 0;
-}
-
-.silk-canvas {
-  position: absolute;
-  inset: 0;
+.dot-twist-canvas {
   display: block;
   width: 100%;
   height: 100%;
-  opacity: 0;
-  transition: opacity 0.6s var(--ease-out);
-}
-
-.silk-background[data-mode='webgl'] .silk-canvas {
-  opacity: 1;
 }

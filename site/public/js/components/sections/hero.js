@@ -1,12 +1,12 @@
 import { h, richText } from '../../lib/dom.js'
 import { hasText, t } from '../../lib/i18n.js'
-import { renderSilkBackground } from '../silk/silk-background.js'
+import { renderDotTwist } from '../dots/dot-twist.js'
 import { inlineLogo, matchLogoLetters } from '../logo.js'
 import { buttonRow, lead } from './section.js'
 
 /**
- * Page title: the headline enters word by word. The home variant fills the first screen with the
- * moving red silk.
+ * Page title: the headline enters word by word. The home variant fills the first screen, over a
+ * grid of the logo's dot that twists now and then.
  */
 export function renderHero(config) {
   const text = h(
@@ -29,7 +29,7 @@ export function renderHero(config) {
     h(
       'div',
       { class: 'hero-stage' },
-      renderSilkBackground(),
+      renderDotTwist(text),
       h('div', { class: 'container container-wide hero-content' }, text),
     ),
   )

@@ -44,6 +44,8 @@
     <link rel="modulepreload" href="js/components/cursor/index.js" />
     <link rel="modulepreload" href="js/components/cursor/price-tip.js" />
     <link rel="modulepreload" href="js/components/cursor/text-light.js" />
+    <link rel="modulepreload" href="js/components/dots/dot-twist.js" />
+    <link rel="modulepreload" href="js/components/dots/twist-field.js" />
     <link rel="modulepreload" href="js/components/inquiry-form.js" />
     <link rel="modulepreload" href="js/components/layout/compact-header.js" />
     <link rel="modulepreload" href="js/components/layout/footer.js" />
@@ -79,8 +81,6 @@
     <link rel="modulepreload" href="js/components/sections/services.js" />
     <link rel="modulepreload" href="js/components/sections/split.js" />
     <link rel="modulepreload" href="js/components/sections/team.js" />
-    <link rel="modulepreload" href="js/components/silk/shaders.js" />
-    <link rel="modulepreload" href="js/components/silk/silk-background.js" />
     <link rel="modulepreload" href="js/components/statement.js" />
     <link rel="modulepreload" href="js/components/whatsapp-link.js" />
     <link rel="modulepreload" href="js/config.js" />
@@ -122,8 +122,8 @@
       // Classic script in <head>, run before the page paints (block-scoped: no globals).
       // 1. Theme: the saved choice, else light (the brand's red on white), set now so the page never flashes the other theme.
       // 2. Early fetches for the first screen, which the browser would otherwise find only once the
-      //    script has drawn the page: the fonts its text uses in the page's language and, on the home
-      //    page, the silk picture for this theme. Fonts that arrive after the text is drawn re-wrap it
+      //    script has drawn the page: the fonts its text uses in the page's language. Fonts that arrive
+      //    after the text is drawn re-wrap it
       //    and everything below jumps (a layout shift): main.js waits briefly for these to load.
       //    (The stylesheets have been read when this runs, so the fonts are known by name.)
       {
@@ -134,10 +134,6 @@
           } catch {
             return null // storage unavailable
           }
-        }
-        const preload = (href, as, extra) => {
-          const link = Object.assign(document.createElement('link'), { rel: 'preload', href, as }, extra)
-          document.head.append(link)
         }
 
         const savedTheme = readSaved('theme')
@@ -193,16 +189,6 @@
         for (const [family, sample, weight = 400] of FIRST_SCREEN_FONTS[language]) {
           // Loading through the font set (not a <link> preload) lets main.js wait on document.fonts.
           document.fonts.load(`${weight} 1em "${family}"`, sample).catch(() => {})
-        }
-
-        // The home page's first screen is the silk picture (a CSS background; phones and tablets have
-        // their own, as in hero.css). Browsers without AVIF skip it (`type`).
-        if (root.dataset.page === 'home') {
-          const shape = window.matchMedia('(max-width: 999px)').matches ? 'narrow' : 'wide'
-          preload(`images/hero-silk-${theme}-${shape}.avif`, 'image', {
-            type: 'image/avif',
-            fetchPriority: 'high',
-          })
         }
       }
     </script>
