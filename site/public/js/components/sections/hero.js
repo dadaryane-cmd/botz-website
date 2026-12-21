@@ -1,12 +1,12 @@
 import { h, richText } from '../../lib/dom.js'
 import { hasText, t } from '../../lib/i18n.js'
-import { renderFlameBackground } from '../flame/flame-background.js'
+import { renderSilkBackground } from '../silk/silk-background.js'
 import { inlineLogo, matchLogoLetters } from '../logo.js'
 import { buttonRow, lead } from './section.js'
 
 /**
  * Page title: the headline enters word by word. The home variant fills the first screen with the
- * animated fire.
+ * moving red silk.
  */
 export function renderHero(config) {
   const text = h(
@@ -29,7 +29,7 @@ export function renderHero(config) {
     h(
       'div',
       { class: 'hero-stage' },
-      renderFlameBackground(),
+      renderSilkBackground(),
       h('div', { class: 'container container-wide hero-content' }, text),
     ),
   )

@@ -1,4 +1,4 @@
-/* Hero section. The home variant fills the first screen with animated fire. */
+/* Hero section. The home variant fills the first screen with moving red silk. */
 
 .hero {
   position: relative;
@@ -35,15 +35,10 @@
   padding-top: clamp(16px, 3vw, 40px);
 }
 
-/* ---- home: fire stage ---- */
+/* ---- home: silk stage ---- */
 
 .hero-home {
   padding: 0;
-}
-
-/* The fire already fades out into empty space at its foot: the next section adds little more. */
-.hero-home + .section {
-  padding-top: clamp(16px, 3vw, 32px);
 }
 
 .hero-stage {
@@ -58,7 +53,7 @@
   position: relative;
   z-index: 1;
   padding-top: clamp(40px, 9vh, 112px);
-  /* The copy stays in the calm upper area; the flames own the bottom. */
+  /* The copy stays in the upper area; the silk owns the bottom. */
   padding-bottom: clamp(160px, 30vh, 320px);
 }
 
@@ -92,130 +87,98 @@
   display: block;
 }
 
-/*
- * Soft scrim in the page colour keeps the copy readable over the fire. Its top and left are fixed
- * offsets: as percentages of the text block they moved when the web fonts re-wrapped the text,
- * and the browser counted that screen-sized box as a large layout shift.
- */
-.hero-home .hero-text::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: -48px -18% -18% -84px;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--bg) 78%, transparent) 0%,
-    color-mix(in srgb, var(--bg) 45%, transparent) 55%,
-    transparent 100%
-  );
-  pointer-events: none;
-}
-
 .hero-home .btn {
   box-shadow: 0 10px 30px color-mix(in srgb, #000 28%, transparent);
 }
 
-.hero-home .btn-secondary {
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: blur(6px);
-}
-
-/* Short facts under the buttons, in a row that wraps (dots from dot.css). */
+/*
+ * Short facts under the buttons, one under another (dots from dot.css). A column stays narrow on
+ * the left, where the silk is low; a row reached its rising edge on the right.
+ */
 .hero-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
+  display: grid;
+  gap: 8px;
   margin-top: clamp(24px, 4vh, 40px);
   font-size: 0.95rem;
   font-weight: 500;
 }
 
-/* Phones: one under another, so none breaks in the middle. */
 @media (max-width: 759px) {
-  .hero-facts {
-    flex-direction: column;
-  }
-}
-
-@media (max-width: 759px) {
-  /* Phones: copy and buttons first, the fire as a strip below them. */
+  /* Phones: copy and buttons first, the silk as a strip below them. */
   .hero-stage {
     min-height: 0;
   }
 
   .hero-content {
     padding-top: 24px;
-    padding-bottom: 150px;
-  }
-
-  .hero-home .hero-text::before {
-    inset: -24px -10% -8% -36px;
+    padding-bottom: 200px;
   }
 }
 
-/* ---- fire layers: poster (first paint) → WebGL canvas, or looping video ---- */
+/* ---- silk layers: poster (first paint) → WebGL canvas ---- */
 
-/* The fire fades out at the bottom, so the hero melts into the page instead of ending on a line. */
-.flame-background {
+.silk-background {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  mask-image: linear-gradient(to top, transparent 0, #000 28%);
 }
 
-.flame-background::before {
+/* The poster is the shader's still frame (TUNING.stillTime), stretched to the hero like the canvas. */
+.silk-background::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: url('../../images/hero-flame-poster-light.webp') center bottom / 100% 100% no-repeat;
+  background: url('../../images/hero-silk-light-wide.webp') center bottom / 100% 100% no-repeat;
   /* AVIF where the browser has it (a fraction of the size); older browsers keep the WebP above. */
   background-image: image-set(
-    url('../../images/hero-flame-poster-light.avif') type('image/avif'),
-    url('../../images/hero-flame-poster-light.webp') type('image/webp')
+    url('../../images/hero-silk-light-wide.avif') type('image/avif'),
+    url('../../images/hero-silk-light-wide.webp') type('image/webp')
   );
   transition: opacity 0.6s var(--ease-out);
 }
 
-:root[data-theme='dark'] .flame-background::before {
-  background-image: url('../../images/hero-flame-poster-dark.webp');
+:root[data-theme='dark'] .silk-background::before {
+  background-image: url('../../images/hero-silk-dark-wide.webp');
   background-image: image-set(
-    url('../../images/hero-flame-poster-dark.avif') type('image/avif'),
-    url('../../images/hero-flame-poster-dark.webp') type('image/webp')
+    url('../../images/hero-silk-dark-wide.avif') type('image/avif'),
+    url('../../images/hero-silk-dark-wide.webp') type('image/webp')
   );
 }
 
-.flame-background[data-mode='webgl']::before,
-.flame-background[data-mode='video']::before {
+/* Phones and tablets draw a lower strip (TUNING.narrowHeight), so they have their own poster. */
+@media (max-width: 999px) {
+  .silk-background::before {
+    background-image: url('../../images/hero-silk-light-narrow.webp');
+    background-image: image-set(
+      url('../../images/hero-silk-light-narrow.avif') type('image/avif'),
+      url('../../images/hero-silk-light-narrow.webp') type('image/webp')
+    );
+  }
+
+  :root[data-theme='dark'] .silk-background::before {
+    background-image: url('../../images/hero-silk-dark-narrow.webp');
+    background-image: image-set(
+      url('../../images/hero-silk-dark-narrow.avif') type('image/avif'),
+      url('../../images/hero-silk-dark-narrow.webp') type('image/webp')
+    );
+  }
+}
+
+.silk-background[data-mode='webgl']::before {
   opacity: 0;
 }
 
-.flame-canvas,
-.flame-video {
+.silk-canvas {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.flame-canvas {
   opacity: 0;
   transition: opacity 0.6s var(--ease-out);
 }
 
-.flame-background[data-mode='webgl'] .flame-canvas {
+.silk-background[data-mode='webgl'] .silk-canvas {
   opacity: 1;
-}
-
-.flame-video {
-  display: none;
-  object-fit: cover;
-  object-position: center bottom;
-  /* The loop is rendered on black; screen blending removes the black. */
-  mix-blend-mode: screen;
-}
-
-.flame-background[data-mode='video'] .flame-video {
-  display: block;
 }

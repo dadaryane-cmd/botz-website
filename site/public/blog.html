@@ -51,8 +51,6 @@
     <link rel="modulepreload" href="js/components/cursor/index.js" />
     <link rel="modulepreload" href="js/components/cursor/price-tip.js" />
     <link rel="modulepreload" href="js/components/cursor/text-light.js" />
-    <link rel="modulepreload" href="js/components/flame/flame-background.js" />
-    <link rel="modulepreload" href="js/components/flame/shaders.js" />
     <link rel="modulepreload" href="js/components/inquiry-form.js" />
     <link rel="modulepreload" href="js/components/layout/compact-header.js" />
     <link rel="modulepreload" href="js/components/layout/footer.js" />
@@ -88,6 +86,8 @@
     <link rel="modulepreload" href="js/components/sections/services.js" />
     <link rel="modulepreload" href="js/components/sections/split.js" />
     <link rel="modulepreload" href="js/components/sections/team.js" />
+    <link rel="modulepreload" href="js/components/silk/shaders.js" />
+    <link rel="modulepreload" href="js/components/silk/silk-background.js" />
     <link rel="modulepreload" href="js/components/statement.js" />
     <link rel="modulepreload" href="js/components/whatsapp-link.js" />
     <link rel="modulepreload" href="js/config.js" />
@@ -130,7 +130,7 @@
       // 1. Theme: the saved choice, else light (the brand's red on white), set now so the page never flashes the other theme.
       // 2. Early fetches for the first screen, which the browser would otherwise find only once the
       //    script has drawn the page: the fonts its text uses in the page's language and, on the home
-      //    page, the fire picture for this theme. Fonts that arrive after the text is drawn re-wrap it
+      //    page, the silk picture for this theme. Fonts that arrive after the text is drawn re-wrap it
       //    and everything below jumps (a layout shift): main.js waits briefly for these to load.
       //    (The stylesheets have been read when this runs, so the fonts are known by name.)
       {
@@ -202,10 +202,11 @@
           document.fonts.load(`${weight} 1em "${family}"`, sample).catch(() => {})
         }
 
-        // The home page's first screen is the fire picture (a CSS background). Browsers without AVIF
-        // skip it (`type`).
+        // The home page's first screen is the silk picture (a CSS background; phones and tablets have
+        // their own, as in hero.css). Browsers without AVIF skip it (`type`).
         if (root.dataset.page === 'home') {
-          preload(`images/hero-flame-poster-${theme}.avif`, 'image', {
+          const shape = window.matchMedia('(max-width: 999px)').matches ? 'narrow' : 'wide'
+          preload(`images/hero-silk-${theme}-${shape}.avif`, 'image', {
             type: 'image/avif',
             fetchPriority: 'high',
           })

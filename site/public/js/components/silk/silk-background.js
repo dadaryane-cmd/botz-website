@@ -1,10 +1,10 @@
 /**
- * Animated fire behind the home hero.
+ * Moving red silk behind the home hero.
  *
- * Layers, from first paint to best available: a CSS poster image → a live WebGL canvas,
- * or (no WebGL, dark theme only) a looping video. The animation pauses while the hero is
- * off-screen or the tab is hidden, calms and fades as the visitor scrolls, leans slightly
- * toward the mouse, and shows a single still frame when reduced motion is preferred.
+ * Layers, from first paint to best available: a CSS poster image → a live WebGL canvas (without
+ * WebGL, or without a graphics card, the poster stays). The animation pauses while the hero is
+ * off-screen or the tab is hidden, calms as the visitor scrolls, drifts slightly toward the
+ * mouse, and shows a single still frame when reduced motion is preferred.
  */
 import { prefersReducedMotion } from '../../lib/animation.js'
 import { h } from '../../lib/dom.js'
@@ -12,62 +12,51 @@ import { getTheme, isThemeChanging } from '../../lib/theme.js'
 import { FRAGMENT_SHADER, VERTEX_SHADER } from './shaders.js'
 
 const TUNING = {
-  /** Animation speed (1 = calm and hypnotic). */
+  /** Animation speed (1 = slow, like cloth in a light breeze). */
   speed: 1,
-  /** Flame height as a fraction of the hero; heroes narrower than `narrowWidth` get a lower strip. */
-  height: 0.72,
-  narrowHeight: 0.56,
-  narrowWidth: 760,
-  /** How much the tongues curl (0.5 calm – 1.6 wild). */
-  turbulence: 1,
-  intensity: 1,
-  embers: 1,
-  /** Max sideways lean toward the cursor (fraction of the hero width) and how fast it follows. */
-  maxLean: 0.1,
-  leanEase: 0.04,
-  /** Flames are soft, so rendering below screen resolution is fine and much cheaper. */
+  /** How high the silk reaches on the right, as a share of the hero: beside the title, under the
+   * copy. Heroes narrower than `narrowWidth` (their copy spans the width) get a strip below it,
+   * with its own poster (hero.css, js/head.js). */
+  height: 0.85,
+  narrowHeight: 0.28,
+  narrowWidth: 1000,
+  /** How strongly the folds bend (0.5 straight – 1.6 crumpled). */
+  folds: 1,
+  /** Max sideways drift toward the cursor and how fast it follows. */
+  maxPull: 0.15,
+  pullEase: 0.03,
+  /** The silk is soft, so rendering below screen resolution is fine and much cheaper. */
   renderScale: 0.5,
   maxRenderWidth: 1280,
   /** Shader time used for the poster image and the reduced-motion still frame. */
   stillTime: 14,
-  /** Scrolling this share of the hero's height fades the fire out completely… */
-  fadeDistance: 0.85,
-  /** …and slows it down by up to this share, so it calms as it fades. */
+  /** Scrolling this share of the hero's height slows the silk down by `scrollCalm`. */
+  calmDistance: 0.85,
   scrollCalm: 0.6,
-  /** Longest step between frames (s), so a paused tab does not make the fire jump. */
+  /** Longest step between frames (s), so a paused tab does not make the silk jump. */
   maxFrameStep: 0.05,
 }
 
-export function renderFlameBackground() {
-  const canvas = h('canvas', { class: 'flame-canvas' })
-  const video = h('video', {
-    class: 'flame-video',
-    muted: true,
-    loop: true,
-    playsinline: true,
-    preload: 'none',
-  })
+export function renderSilkBackground() {
+  const canvas = h('canvas', { class: 'silk-canvas' })
   const layer = h(
     'div',
-    { class: 'flame-background', 'data-mode': 'poster', 'aria-hidden': 'true' },
+    { class: 'silk-background', 'data-mode': 'poster', 'aria-hidden': 'true' },
     canvas,
-    video,
   )
-  video.muted = true // the attribute alone does not allow autoplay in every browser
 
   const gl = webGlContext(canvas)
+  if (!gl) return layer
   // Without a graphics card the processor would draw every frame and slow the whole page down
   // (also in speed tests such as PageSpeed Insights): keep the still picture instead.
-  if (gl && drawsWithoutGraphicsCard(gl)) {
+  if (drawsWithoutGraphicsCard(gl)) {
     gl.getExtension('WEBGL_lose_context')?.loseContext()
     return layer
   }
-  const flame = gl ? createWebGlFlame(gl, canvas, layer) : null
-  if (flame) {
+  const silk = createWebGlSilk(gl, canvas, layer)
+  if (silk) {
     layer.dataset.mode = 'webgl'
-    flame.start()
-  } else {
-    playVideoFallback(layer, video)
+    silk.start()
   }
   return layer
 }
@@ -94,21 +83,8 @@ function drawsWithoutGraphicsCard(gl) {
   return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(renderer))
 }
 
-/** Pre-rendered loop on a black background, so it only suits the dark theme. */
-function playVideoFallback(layer, video) {
-  if (getTheme() !== 'dark' || prefersReducedMotion()) return
-  const showPoster = () => {
-    layer.dataset.mode = 'poster'
-  }
-  const webm = video.canPlayType('video/webm; codecs="vp9"')
-  video.src = webm ? 'media/hero-flame.webm' : 'media/hero-flame.mp4'
-  video.onerror = showPoster
-  layer.dataset.mode = 'video'
-  video.play().catch(showPoster)
-}
-
 /** Compile the shaders and return `{ start }`, or null when they do not compile. */
-function createWebGlFlame(gl, canvas, layer) {
+function createWebGlSilk(gl, canvas, layer) {
   try {
     const program = linkProgram(gl)
     gl.useProgram(program)
@@ -146,21 +122,21 @@ function linkProgram(gl) {
 
 function animate(gl, program, canvas, layer) {
   const uniform = Object.fromEntries(
-    ['uRes', 'uTime', 'uLean', 'uFade', 'uIntensity', 'uHeight', 'uTurb', 'uEmbers', 'uLight'].map(
-      (name) => [name, gl.getUniformLocation(program, name)],
-    ),
+    ['uRes', 'uTime', 'uPull', 'uHeight', 'uFolds', 'uLight'].map((name) => [
+      name,
+      gl.getUniformLocation(program, name),
+    ]),
   )
   const state = {
     time: TUNING.stillTime,
-    lean: 0,
-    leanTarget: 0,
-    fade: 1,
+    pull: 0,
+    pullTarget: 0,
     visible: true,
     mounted: false,
     destroyed: false,
     last: 0,
     frame: 0,
-    /** The theme of the last frame drawn (the fire is a little different in each). */
+    /** The theme of the last frame drawn (only the light theme casts a shadow under the hem). */
     drawnTheme: null,
   }
   const cleanups = []
@@ -192,20 +168,17 @@ function animate(gl, program, canvas, layer) {
 
   /** 0 at the top of the page, 1 once the hero has mostly scrolled away. */
   const scrollProgress = () =>
-    Math.min(1, Math.max(0, window.scrollY / ((layer.offsetHeight || 1) * TUNING.fadeDistance)))
+    Math.min(1, Math.max(0, window.scrollY / ((layer.offsetHeight || 1) * TUNING.calmDistance)))
 
-  const flameHeight = () =>
+  const silkHeight = () =>
     layer.offsetWidth < TUNING.narrowWidth ? TUNING.narrowHeight : TUNING.height
 
   function draw() {
     gl.uniform2f(uniform.uRes, canvas.width, canvas.height)
     gl.uniform1f(uniform.uTime, state.time)
-    gl.uniform1f(uniform.uLean, state.lean)
-    gl.uniform1f(uniform.uFade, state.fade)
-    gl.uniform1f(uniform.uIntensity, TUNING.intensity)
-    gl.uniform1f(uniform.uHeight, flameHeight())
-    gl.uniform1f(uniform.uTurb, TUNING.turbulence)
-    gl.uniform1f(uniform.uEmbers, TUNING.embers)
+    gl.uniform1f(uniform.uPull, state.pull)
+    gl.uniform1f(uniform.uHeight, silkHeight())
+    gl.uniform1f(uniform.uFolds, TUNING.folds)
     state.drawnTheme = getTheme()
     gl.uniform1f(uniform.uLight, state.drawnTheme === 'light' ? 1 : 0)
     gl.clearColor(0, 0, 0, 0)
@@ -225,16 +198,14 @@ function animate(gl, program, canvas, layer) {
     }
     const elapsed = Math.min(TUNING.maxFrameStep, (now - state.last) / 1000)
     state.last = now
-    // While the theme changes, one frame in the new theme is enough: the fire holds still so the
+    // While the theme changes, one frame in the new theme is enough: the silk holds still so the
     // light spreading from the bulb has the graphics card to itself.
     if (holdForThemeChange()) {
       state.frame = requestAnimationFrame(tick)
       return
     }
-    const scrolled = scrollProgress()
-    state.fade = 1 - scrolled
-    state.time += elapsed * TUNING.speed * (1 - TUNING.scrollCalm * scrolled)
-    state.lean += (state.leanTarget - state.lean) * TUNING.leanEase
+    state.time += elapsed * TUNING.speed * (1 - TUNING.scrollCalm * scrollProgress())
+    state.pull += (state.pullTarget - state.pull) * TUNING.pullEase
     draw()
     if (state.visible) state.frame = requestAnimationFrame(tick)
   }
@@ -243,7 +214,6 @@ function animate(gl, program, canvas, layer) {
 
   function stillFrame() {
     state.time = TUNING.stillTime
-    state.fade = 1 - scrollProgress()
     draw()
   }
 
@@ -292,11 +262,6 @@ function animate(gl, program, canvas, layer) {
   cleanups.push(() => intersectionObserver.disconnect())
 
   listen(document, 'visibilitychange', () => setVisible(!document.hidden))
-  // With reduced motion the still frame is redrawn as scrolling fades it.
-  const redrawStill = () => {
-    if (prefersReducedMotion()) stillFrame()
-  }
-  listen(window, 'scroll', redrawStill, { passive: true })
   if (window.matchMedia('(pointer: fine)').matches) {
     listen(
       window,
@@ -305,12 +270,12 @@ function animate(gl, program, canvas, layer) {
         if (event.pointerType !== 'mouse') return
         const { left, width } = layer.getBoundingClientRect()
         const offset = (event.clientX - left) / width - 0.5
-        state.leanTarget = Math.max(-1, Math.min(1, offset * 2)) * TUNING.maxLean
+        state.pullTarget = Math.max(-1, Math.min(1, offset * 2)) * TUNING.maxPull
       },
       { passive: true },
     )
     listen(document, 'pointerleave', () => {
-      state.leanTarget = 0
+      state.pullTarget = 0
     })
   }
 
