@@ -81,20 +81,20 @@ void main(){
   float height = surface(p, bend, t);
   float slopeX = surface(p + vec2(e, 0.0), bend, t) - height;
   float slopeY = surface(p + vec2(0.0, e), bend, t) - height;
-  vec3 normal = normalize(vec3(-slopeX / e * 0.12, -slopeY / e * 0.12, 1.0));
+  vec3 normal = normalize(vec3(-slopeX / e * 0.11, -slopeY / e * 0.11, 1.0));
   // Toward the bottom edge the cloth lies flat: the folds settle gradually over its lower half,
   // so they never stop along a line.
   float settle = 1.0 - smoothstep(0.0, uHeight * 0.6, uv.y);
   normal = normalize(mix(normal, vec3(0.0, 0.0, 1.0), settle));
   // The hem curls under a little: its last strip faces downward.
-  float curl = 1.0 - smoothstep(0.0, 0.03, inside);
+  float curl = 1.0 - smoothstep(0.0, 0.05, inside);
   normal = normalize(normal + vec3(0.0, -0.9, 0.0) * curl);
 
   vec3 toLight = normalize(vec3(-0.45, 0.6, 0.75));
   float diffuse = clamp(dot(normal, toLight), 0.0, 1.0);
   // Silk's sheen is broad and soft, not a sharp plastic spot.
   vec3 halfway = normalize(toLight + vec3(0.0, 0.0, 1.0));
-  float sheen = pow(clamp(dot(normal, halfway), 0.0, 1.0), 30.0);
+  float sheen = pow(clamp(dot(normal, halfway), 0.0, 1.0), 22.0);
 
   // Brand reds: #3D0D0A in the deepest folds → #931C16 → #C42D22 in the light, pale sheen on top.
   vec3 deep = vec3(0.239, 0.051, 0.039);
@@ -111,7 +111,7 @@ void main(){
   vec3 premultiplied = colour * alpha;
 
   // A soft shadow under the hem on the light theme, so the cloth lies on the page.
-  float shadow = (1.0 - cloth) * exp(-max(-inside, 0.0) / 0.022) * 0.16 * uLight;
+  float shadow = (1.0 - cloth) * exp(-max(-inside, 0.0) / 0.035) * 0.16 * uLight;
   premultiplied = premultiplied + vec3(0.239, 0.051, 0.039) * shadow * (1.0 - alpha);
   alpha = alpha + shadow * (1.0 - alpha);
 

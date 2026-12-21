@@ -25,11 +25,9 @@ const TUNING = {
   /** Max sideways drift toward the cursor and how fast it follows. */
   maxPull: 0.15,
   pullEase: 0.03,
-  /** Silk's sheen and hem need full sharpness (at half resolution they looked blurry). Pixel
-   * density counts up to `maxPixelRatio`: beyond it the difference is hard to see but costly. */
-  renderScale: 1,
-  maxPixelRatio: 1.5,
-  maxRenderWidth: 2560,
+  /** The silk is soft, so rendering below screen resolution is fine and much cheaper. */
+  renderScale: 0.5,
+  maxRenderWidth: 1280,
   /** Shader time used for the poster image and the reduced-motion still frame. */
   stillTime: 14,
   /** Scrolling this share of the hero's height slows the silk down by `scrollCalm`. */
@@ -156,7 +154,7 @@ function animate(gl, program, canvas, layer) {
   function resize() {
     const { width, height } = layer.getBoundingClientRect()
     const scale = Math.min(
-      TUNING.renderScale * Math.min(window.devicePixelRatio || 1, TUNING.maxPixelRatio),
+      TUNING.renderScale * Math.min(window.devicePixelRatio || 1, 2),
       TUNING.maxRenderWidth / Math.max(width, 1),
     )
     const pixelWidth = Math.max(1, Math.round(width * scale))
