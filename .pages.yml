@@ -1705,9 +1705,6 @@ content:
           - name: switchToDark
             label: Switch to dark
             component: line
-          - name: pullHint
-            label: Pull hint
-            component: line
       - name: services
         label: Services
         type: object
@@ -2292,8 +2289,8 @@ content:
             label: Signed
             component: line
   - name: lampTips
-    label: Lamp tips
-    description: Marketing tips shown one by one when a visitor keeps pulling the lamp cord (10 pulls and more).
+    label: Hidden tips
+    description: Marketing tips shown one by one when a visitor keeps clicking the light / dark switch (10 clicks and more).
     type: file
     path: site/public/content/lamp-tips.json
     format: json

@@ -31,7 +31,7 @@
   text-align: center;
 }
 
-/* The lamp's warm light: a glow behind the words that grows as they light up. */
+/* A warm light: a glow behind the words that grows as they light up. */
 .statement::before {
   content: '';
   position: absolute;

@@ -1,5 +1,5 @@
 /*
- * Theme change (js/lib/theme.js): a circle of the new theme spreading from the bulb
+ * Theme change (js/lib/theme.js): a circle of the new theme spreading from the theme switch
  * (View Transitions API), or a short crossfade where that is not supported.
  */
 
@@ -9,7 +9,7 @@
   mix-blend-mode: normal;
 }
 
-/* Turning off: the old (light) page shrinks into the bulb, so it must be on top. */
+/* Turning off: the old (light) page shrinks into the switch, so it must be on top. */
 html[data-vt='off']::view-transition-old(root) {
   z-index: 2;
 }
@@ -41,45 +41,35 @@ html[data-vt='off'][data-vt-soft]::view-transition-old(root) {
   --vt-r: 400vmax;
 }
 
-/* The bulb gets its own live layer, so it keeps swinging and glowing during the reveal. */
-html[data-vt] .bulb-toggle {
-  view-transition-name: theme-bulb;
+/* The switch gets its own live layer, so its dots and sparks keep moving during the reveal. */
+html[data-vt] .spark-toggle {
+  view-transition-name: theme-switch;
 }
 
-::view-transition-group(theme-bulb),
-::view-transition-new(theme-bulb) {
+::view-transition-group(theme-switch),
+::view-transition-new(theme-switch) {
   animation: none;
 }
 
-::view-transition-old(theme-bulb) {
+::view-transition-old(theme-switch) {
   display: none;
 }
 
-/*
- * The cord and wire are drawn over both themes at once while the circle spreads from the bulb:
- * in either theme's text colour they would vanish against the other and leave the bead floating
- * on its own. Halfway between navy and blush, they show on both.
- */
-html[data-vt] .bulb-toggle {
-  --bulb-wire: color-mix(in srgb, var(--bg) 50%, var(--inverse-bg));
-  --bulb-cord: color-mix(in srgb, var(--bg) 50%, var(--inverse-bg));
-}
-
-/* Snapshots must show final colours, not mid-transition ones (the live bulb keeps its own). */
+/* Snapshots must show final colours, not mid-transition ones (the live switch keeps its own). */
 html[data-vt],
-html[data-vt] *:not(.bulb-toggle, .bulb-toggle *) {
+html[data-vt] *:not(.spark-toggle, .spark-toggle *) {
   transition: none !important;
 }
 
 /*
  * Frame rate: the new page is drawn live under the spreading circle, and anything still moving
- * on it (the sign's bulbs, headings sliding in…) makes the browser redraw the whole screen on every
- * frame. Holding those animations for the moment of the reveal lets it reuse one picture; only
- * the bulb keeps moving.
+ * on it (headings sliding in…) makes the browser redraw the whole screen on every frame. Holding
+ * those animations for the moment of the reveal lets it reuse one picture; only the switch keeps
+ * moving.
  */
-html[data-vt] *:not(.bulb-toggle, .bulb-toggle *),
-html[data-vt] *:not(.bulb-toggle, .bulb-toggle *)::before,
-html[data-vt] *:not(.bulb-toggle, .bulb-toggle *)::after {
+html[data-vt] *:not(.spark-toggle, .spark-toggle *),
+html[data-vt] *:not(.spark-toggle, .spark-toggle *)::before,
+html[data-vt] *:not(.spark-toggle, .spark-toggle *)::after {
   animation-play-state: paused !important;
 }
 

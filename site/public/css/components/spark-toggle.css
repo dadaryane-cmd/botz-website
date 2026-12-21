@@ -1,0 +1,188 @@
+/*
+ * Theme switch: two dots like two flint stones (js/components/spark/spark-toggle.js). Grey stones
+ * in dark mode; struck together they throw sparks, the light comes on and they glow brand red.
+ */
+
+:root {
+  --spark-dot-size: 10px;
+  --spark-gap: 6px;
+  /* A pale head and a deep orange body: the body still shows once the page behind turns white. */
+  --spark-hot: #ffe7a3;
+  --spark-warm: #f26a0f;
+  --spark-glow: rgb(242 106 15 / 0.75);
+}
+
+/*
+ * The button and, beside it, its tooltip and lines. Those texts are decoration and stay outside
+ * the button, so its accessible name is just "Switch to light/dark mode".
+ */
+.spark-switch {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.spark-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.spark-dots {
+  position: relative;
+  display: flex;
+  gap: var(--spark-gap);
+  pointer-events: none;
+}
+
+/* Lit: the brand's dot, twice. */
+.spark-dot {
+  width: var(--spark-dot-size);
+  height: var(--spark-dot-size);
+  border-radius: 50%;
+  background: var(--accent);
+  transition:
+    background-color 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+
+/* Dark: two grey stones, lit a little from above. */
+[data-theme='dark'] .spark-dot {
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--muted) 80%, #ffffff),
+    color-mix(in srgb, var(--muted) 70%, var(--bg)) 70%
+  );
+}
+
+/* Hover: the stones lean towards each other, ready to strike. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .spark-toggle:hover .spark-dot:first-child {
+    transform: translateX(1px);
+  }
+
+  .spark-toggle:hover .spark-dot:nth-child(2) {
+    transform: translateX(-1px);
+  }
+}
+
+/* ---- the strike: a flash and sparks from where the dots meet (1px left of the centre) ---- */
+
+.spark-burst {
+  position: absolute;
+  top: 50%;
+  left: calc(50% - 1px);
+  width: 0;
+  height: 0;
+}
+
+.spark-flash {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--spark-hot) 0,
+    rgb(255 170 60 / 0.85) 40%,
+    rgb(255 90 20 / 0) 70%
+  );
+}
+
+/* A streak whose bright head (right end) leads: it is turned about the head towards its path. */
+.spark {
+  position: absolute;
+  top: -1.25px;
+  right: 0;
+  height: 2.5px;
+  border-radius: 1.25px;
+  background: linear-gradient(
+    to right,
+    rgb(242 106 15 / 0),
+    var(--spark-warm) 45%,
+    var(--spark-hot)
+  );
+  box-shadow: 0 0 4px var(--spark-glow);
+  transform-origin: 100% 50%;
+}
+
+/* ---- tooltip (hover / keyboard focus) ---- */
+
+.spark-tip {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  right: calc(100% + 8px);
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.16);
+  opacity: 0;
+  transform: translate(6px, -50%);
+  transition:
+    opacity 0.15s var(--ease-out),
+    transform 0.15s var(--ease-out);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .spark-toggle:hover ~ .spark-tip {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+.spark-toggle:focus-visible ~ .spark-tip {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.spark-tip.is-suppressed {
+  display: none;
+}
+
+/* ---- its lines when someone keeps switching: a bubble under the switch ---- */
+
+.spark-saying {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 12px);
+  right: 0;
+  /* Sized by its text, not by the narrow button; it may wrap instead of running off a phone. */
+  width: max-content;
+  max-width: min(240px, 60vw);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font: 600 0.75rem var(--font-mono);
+  text-align: center;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.18);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+  pointer-events: none;
+}
+
+.spark-saying.is-visible {
+  opacity: 1;
+  transform: none;
+}

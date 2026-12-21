@@ -4,9 +4,9 @@ import { h } from '../../lib/dom.js'
 import { getLanguage, rememberLanguage, t, ui } from '../../lib/i18n.js'
 import { phoneHref } from '../../lib/links.js'
 import { currentFile, currentPageIn } from '../../lib/page.js'
-import { renderBulbToggle } from '../bulb/bulb-toggle.js'
 import { logoImages } from '../logo.js'
 import { button } from '../sections/section.js'
+import { renderSparkToggle } from '../spark/spark-toggle.js'
 import { whatsappIcon, whatsappLinkAttributes } from '../whatsapp-link.js'
 
 /** From this width the full navigation shows and the phone menu is not used (header.css). */
@@ -16,7 +16,7 @@ const isWideScreen = () => window.matchMedia(`(min-width: ${WIDE_NAV_MIN_PX}px)`
 
 /**
  * Logo, navigation (with a "Services" submenu), WhatsApp, the offer button (a free audit), the
- * language menu, the bulb theme toggle and the phone menu button. On phones the menu fills the
+ * language menu, the theme switch (two dots) and the phone menu button. On phones the menu fills the
  * screen and also holds the languages and call / WhatsApp buttons.
  */
 export function renderHeader(header) {
@@ -64,10 +64,10 @@ export function renderHeader(header) {
       'div',
       { class: 'container container-wide header-bar' },
       // Both logos are rendered; CSS shows the one for the current theme, so a theme change
-      // never re-renders the header (and never interrupts the bulb's animation).
+      // never re-renders the header (and never interrupts the switch's animation).
       h('a', { class: 'logo', href: 'index.html' }, logoImages()),
       nav,
-      h('div', { class: 'header-tools' }, languageMenu(), renderBulbToggle(), menuToggle),
+      h('div', { class: 'header-tools' }, languageMenu(), renderSparkToggle(), menuToggle),
     ),
   )
 }

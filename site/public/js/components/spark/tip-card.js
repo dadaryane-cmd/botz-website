@@ -1,6 +1,6 @@
 /**
- * The lamp's reward: a card with a short marketing tip (content/lamp-tips.json). Every further
- * pull, or "Another tip", shows the next one, and the place in the list is remembered for the
+ * The spark switch's reward: a card with a short marketing tip (content/lamp-tips.json). Every
+ * further strike, or "Another tip", shows the next one, and the place in the list is remembered for the
  * next visit. The audit button prefills the contact form's message so the inquiry says where it
  * came from. Once closed (✕, Escape or the audit button) it stays closed on this page.
  */
@@ -10,7 +10,7 @@ import { t, ui, uiInEveryLanguage } from '../../lib/i18n.js'
 import { sectionHref } from '../../lib/page.js'
 import { load, save } from '../../lib/storage.js'
 import { updateSelection } from '../../pricing/selection.js'
-import { nextTipIndex } from './lamp-play.js'
+import { nextTipIndex } from './strike-play.js'
 
 const TIP_SWAP_MS = 400
 const CLOSE_MS = 300
@@ -20,7 +20,7 @@ let openCard = null
 let closedOnThisPage = false
 let tipsRequest = null
 
-/** Loaded on the first tip only: most visitors never pull the cord ten times. */
+/** Loaded on the first tip only: most visitors never strike the switch ten times. */
 function loadTips() {
   tipsRequest ??= loadJson('lamp-tips.json')
     .then((file) => file.tips ?? [])
@@ -42,9 +42,9 @@ export async function showNextTip() {
 }
 
 function renderCard() {
-  const number = h('p', { class: 'lamp-tip-number' })
-  const text = h('p', { class: 'lamp-tip-text' })
-  const body = h('div', { class: 'lamp-tip-body', 'aria-live': 'polite' }, number, text)
+  const number = h('p', { class: 'tip-card-number' })
+  const text = h('p', { class: 'tip-card-text' })
+  const body = h('div', { class: 'tip-card-body', 'aria-live': 'polite' }, number, text)
 
   const onKeydown = (event) => {
     if (event.key === 'Escape') close()
@@ -56,12 +56,12 @@ function renderCard() {
 
   const card = h(
     'aside',
-    { class: 'lamp-tip', 'aria-label': ui('lamp', 'tipTitle') },
-    h('p', { class: 'lamp-tip-title' }, ui('lamp', 'tipTitle')),
+    { class: 'tip-card', 'aria-label': ui('lamp', 'tipTitle') },
+    h('p', { class: 'tip-card-title' }, ui('lamp', 'tipTitle')),
     body,
     h(
       'div',
-      { class: 'lamp-tip-actions' },
+      { class: 'tip-card-actions' },
       h(
         'a',
         {
@@ -81,7 +81,7 @@ function renderCard() {
       'button',
       {
         type: 'button',
-        class: 'lamp-tip-close',
+        class: 'tip-card-close',
         'aria-label': ui('lamp', 'close'),
         onclick: close,
       },

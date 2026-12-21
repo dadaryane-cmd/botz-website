@@ -674,9 +674,9 @@ const interfaceEntry = {
 
 const lampTipsEntry = {
   name: 'lampTips',
-  label: 'Lamp tips',
+  label: 'Hidden tips',
   description:
-    'Marketing tips shown one by one when a visitor keeps pulling the lamp cord (10 pulls and more).',
+    'Marketing tips shown one by one when a visitor keeps clicking the light / dark switch (10 clicks and more).',
   type: 'file',
   path: `${CONTENT}/lamp-tips.json`,
   format: 'json',

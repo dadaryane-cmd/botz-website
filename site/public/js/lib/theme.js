@@ -1,6 +1,7 @@
 /**
  * Light/dark theme on <html data-theme>. head.js sets it before first paint (the saved
- * choice, else light, the brand's red on white); a choice made with the lamp is saved and wins from then on.
+ * choice, else light, the brand's red on white); a choice made with the switch is saved and wins
+ * from then on.
  */
 import { save } from './storage.js'
 
@@ -32,7 +33,7 @@ export function syncThemeColor() {
   if (meta && background) meta.content = background
 }
 
-/** True while the new theme is spreading from the bulb (a view transition is running). */
+/** True while the new theme is spreading from the switch (a view transition is running). */
 export const isThemeChanging = () => 'vt' in root.dataset
 
 /**
