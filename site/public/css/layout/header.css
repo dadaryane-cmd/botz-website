@@ -47,7 +47,7 @@
 }
 
 .header-bar {
-  /* The theme switch is placed in its middle (spark-toggle.css). */
+  /* The theme switch is placed just after the logo (spark-toggle.css). */
   position: relative;
   display: flex;
   align-items: center;
@@ -114,26 +114,13 @@
 }
 
 /*
- * Wide screens: the pages in two halves either side of the middle, where the theme switch sits.
- * The logo and the tools beside the menu are the same width (128px), so the menu's middle is the
- * header's middle.
+ * Wide screens: the pages and the offer button in the middle. The logo and the tools beside the
+ * menu are the same width (128px), so the menu's middle is the header's middle.
  */
 .nav {
   flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 60px 1fr;
-  align-items: center;
-}
-
-.nav-links-start {
-  grid-column: 1;
-  justify-self: end;
-}
-
-.nav-end {
-  grid-column: 3;
-  justify-self: start;
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 16px;
 }
@@ -157,7 +144,7 @@
 /* Menu items and the button stay on one line; the breakpoint below leaves them room. */
 .nav-links > li > a,
 .nav-group-toggle,
-.nav-end > .btn {
+.nav > .btn {
   white-space: nowrap;
 }
 
@@ -529,14 +516,8 @@
     gap: 0;
   }
 
-  /* The two halves of the pages make one list here. */
-  .nav-links-end {
+  .nav-links {
     margin-bottom: 24px;
-    border-top: 1px solid var(--border);
-  }
-
-  .nav-end {
-    display: contents;
   }
 
   .nav-links > li + li {
@@ -640,7 +621,7 @@
   }
 
   /* Full size here, as the call and WhatsApp buttons under it (the header's is small). */
-  .nav-end > .btn {
+  .nav > .btn {
     order: 2;
     min-height: 48px;
     margin-top: 16px;

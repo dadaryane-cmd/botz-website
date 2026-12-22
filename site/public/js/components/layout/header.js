@@ -17,9 +17,9 @@ const isWideScreen = () => window.matchMedia(`(min-width: ${WIDE_NAV_MIN_PX}px)`
 
 /**
  * Logo, navigation (with a "Services" submenu) and the offer button (a free audit), WhatsApp,
- * the language menu and the phone menu button, with the theme switch (a dot the logo's dot
- * strikes) in the middle. On phones the menu fills the screen and also holds a labelled theme
- * row, the languages and call / WhatsApp buttons.
+ * the language menu and the phone menu button, with the theme switch (a stone that strikes the
+ * logo's dot) just after the logo. On phones the menu fills the screen and also holds a labelled
+ * theme row, the languages and call / WhatsApp buttons.
  */
 export function renderHeader(header) {
   // The logo's dot is the second stone: the theme switch's stone flies to strike it.
@@ -28,21 +28,12 @@ export function renderHeader(header) {
   const themeRow = renderThemeRow(() => themeSwitch.toggle())
   const themeSwitch = renderSparkToggle({ onSwitch: themeRow.update, logoDot: logo.dot })
 
-  // Wide screens: the pages in two halves, either side of the theme switch in the middle.
-  const pages = navigation.header.map(navItem)
-  const firstHalf = Math.ceil(pages.length / 2)
-
   const nav = h(
     'nav',
     { class: 'nav', id: 'site-nav', 'aria-label': ui('common', 'menu') },
-    h('ul', { class: 'nav-links nav-links-start' }, pages.slice(0, firstHalf)),
-    h(
-      'div',
-      { class: 'nav-end' },
-      h('ul', { class: 'nav-links nav-links-end' }, pages.slice(firstHalf)),
-      // The offer (a free audit): its note prefills the contact form's message.
-      button(navigation.cta, { size: 'small' }),
-    ),
+    h('ul', { class: 'nav-links' }, navigation.header.map(navItem)),
+    // The offer (a free audit): its note prefills the contact form's message.
+    button(navigation.cta, { size: 'small' }),
     // Phone menu only (header.css): the theme row, languages and direct contact at the bottom.
     h(
       'div',
@@ -84,7 +75,7 @@ export function renderHeader(header) {
       // never re-renders the header (and never interrupts the switch's animation).
       h('a', { class: 'logo', href: 'index.html' }, logo.element),
       nav,
-      // The switch is placed in the middle of the header by CSS (spark-toggle.css).
+      // The switch is placed just after the logo by CSS (spark-toggle.css).
       h(
         'div',
         { class: 'header-tools' },

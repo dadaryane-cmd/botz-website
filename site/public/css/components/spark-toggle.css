@@ -18,16 +18,35 @@
 
 /*
  * The button and, under it, its tooltip and lines. Those texts are decoration and stay outside
- * the button, so its accessible name is just "Switch to light/dark mode". It sits in the middle
- * of the header (between the halves of the menu on computers, header.css; between the logo and ☰
- * on phones), standing on the header's bottom line: the stone lies on it, like on the ground.
+ * the button, so its accessible name is just "Switch to light/dark mode". It sits just after the
+ * logo, standing on the header's bottom line: the stone lies on it, like on the ground, 14px past
+ * the logo's last letter. `--logo-drawn` is the logo's width as drawn (header.css), which shrinks
+ * in the compact header; the switch follows it with a transform, as the logo is scaled.
  */
 .spark-switch {
+  --logo-drawn: 128px;
   position: absolute;
   bottom: 0;
-  left: calc(50% - 22px);
+  /* The logo starts after the page margin (--gutter, layout.css). */
+  left: calc(var(--gutter) + 128px + 14px - 22px);
   width: 44px;
   height: 44px;
+  transform: translateX(calc(var(--logo-drawn) - 128px));
+  transition: transform 0.25s var(--ease-out);
+}
+
+.is-compact .spark-switch {
+  --logo-drawn: 104px;
+}
+
+@media (max-width: 420px) {
+  .spark-switch {
+    --logo-drawn: 100px;
+  }
+
+  .is-compact .spark-switch {
+    --logo-drawn: 84px;
+  }
 }
 
 .spark-toggle {
