@@ -42,14 +42,15 @@ html[data-vt='off'][data-vt-soft]::view-transition-old(root) {
 }
 
 /*
- * The switch and the logo's dot flying to strike it get live layers of their own, so they and the
- * sparks keep moving during the reveal. The dot's layer covers the page and never moves itself.
+ * The switch and the layer of what flies outside it (its stone on the way to the logo, the
+ * sparks) get live layers of their own, so they keep moving during the reveal. The flying
+ * layer covers the page and never moves itself.
  */
 html[data-vt] .spark-toggle {
   view-transition-name: theme-switch;
 }
 
-html[data-vt] .stone-flight {
+html[data-vt] .stone-layer {
   view-transition-name: theme-stone;
 }
 
@@ -67,19 +68,19 @@ html[data-vt] .stone-flight {
 
 /* Snapshots must show final colours, not mid-transition ones (the live switch keeps its own). */
 html[data-vt],
-html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-flight *) {
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-layer *) {
   transition: none !important;
 }
 
 /*
  * Frame rate: the new page is drawn live under the spreading circle, and anything still moving
  * on it (headings sliding in…) makes the browser redraw the whole screen on every frame. Holding
- * those animations for the moment of the reveal lets it reuse one picture; only the switch and
- * the logo's dot keep moving.
+ * those animations for the moment of the reveal lets it reuse one picture; only the switch, its
+ * flying stone and the sparks keep moving.
  */
-html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-flight *),
-html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-flight *)::before,
-html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-flight *)::after {
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-layer *),
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-layer *)::before,
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-layer *)::after {
   animation-play-state: paused !important;
 }
 

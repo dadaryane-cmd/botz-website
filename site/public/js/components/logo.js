@@ -28,7 +28,7 @@ export const logoPicture = (theme, attributes = {}) =>
 /**
  * The header logo: the letters (one picture per theme, images/botz-logo-*-no-dot.svg) with the
  * logo's dot drawn on top as an element of its own, in exactly its place (header.css), so the
- * dot can leave the logo: it flies off to strike the theme switch (spark/spark-toggle.js).
+ * dot can move on its own: the theme switch's stone strikes it (spark/spark-toggle.js).
  */
 export function headerLogo() {
   const letters = ['light', 'dark'].map((theme) =>

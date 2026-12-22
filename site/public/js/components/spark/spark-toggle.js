@@ -1,9 +1,9 @@
 /**
- * The theme switch: one dot, a flint stone. The logo's dot is the other stone. Switching to
- * light mode, the logo's dot flies over and strikes it (spark/logo-stone.js): sparks fly and the
- * light spreads from where they touch, and the dot flies home. Switching to dark mode the fire
- * goes out: the stone glows like an ember, cools to grey and gives off a wisp of smoke while the
- * dark closes in on it.
+ * The theme switch: one dot in the middle of the header, a flint stone. The logo's dot is the
+ * other stone. Switching to light mode, the switch's stone flies to the logo and strikes its dot
+ * (spark/stone-flight.js): sparks fly and the light spreads from where they touch, and the stone
+ * flies back. Switching to dark mode the fire goes out: the stone glows like an ember, cools to
+ * grey and gives off a wisp of smoke while the dark closes in on it.
  *
  * Everything moves with the Web Animations API (transform and opacity only: the ember is a
  * glowing layer over the stone that fades); the colours are CSS (css/components/spark-toggle.css).
@@ -14,8 +14,8 @@ import { fromMarkup, h } from '../../lib/dom.js'
 import { ui } from '../../lib/i18n.js'
 import { load, save } from '../../lib/storage.js'
 import { getTheme, setTheme } from '../../lib/theme.js'
-import { strikeWithLogoDot } from './logo-stone.js'
-import { sparkTrails } from './spark-burst.js'
+import { throwSparks } from './sparks.js'
+import { flyToStrike } from './stone-flight.js'
 import { FIRST_TIP_STRIKE, strikeReaction } from './strike-play.js'
 import { showNextTip } from './tip-card.js'
 
@@ -26,9 +26,9 @@ import { showNextTip } from './tip-card.js'
 const TIMING = {
   /** The sparks glow in the dark for a moment before the light catches. */
   catchMs: 140,
-  /** A new click is taken once the light has spread a little (the dot may still fly home). */
+  /** Without a flight, a new click is taken once the light has spread a little. */
   afterLightMs: 300,
-  /** The stone, knocked by the strike, and how far (px). */
+  /** The struck stone gives a little, and how far (px). */
   knockMs: 320,
   knockPx: 4,
   /** The ember's glow, and when the dark starts closing in (at its brightest). */
@@ -40,7 +40,6 @@ const TIMING = {
   smokeMs: 1900,
   smokeAfterMs: 560,
   smokeStaggerMs: 180,
-  flashMs: 380,
   sayingMs: 2600,
 }
 
@@ -48,9 +47,9 @@ const TIMING = {
 const SPARK_COUNT = { usual: 14, celebration: 26, tap: 6 }
 
 /**
- * The stones introduce themselves once per visitor: a moment after the page opens the logo's dot
- * flies over and taps the switch twice (tak-tak, a few sparks, nothing switches), and a bubble
- * says what they do.
+ * The stones introduce themselves once per visitor: a moment after the page opens the switch's
+ * stone flies to the logo and taps its dot twice (tak-tak, a few sparks, nothing switches), and a
+ * bubble says what they do.
  */
 const INTRO = { storageKey: 'stonesIntro', delayMs: 2200, touches: 2, visibleMs: 5000 }
 
@@ -91,7 +90,7 @@ const SMOKE_SVG = `
 /**
  * The switch for the header: `element` to place, `toggle` to switch from elsewhere.
  * `onSwitch(theme)` is called with the theme being switched to; `logoDot` is the logo's dot, the
- * stone that strikes (without it the switch's stone sparks on its own).
+ * stone that is struck (without it the switch's stone sparks where it is).
  */
 export function renderSparkToggle({ onSwitch, logoDot } = {}) {
   // The stone (or the lit brand dot) with an ember layer over it, hidden until it glows.
@@ -99,11 +98,10 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
   const stone = h('span', { class: 'spark-dot' }, ember)
   const halo = h('span', { class: 'spark-halo' })
   const smoke = fromMarkup(SMOKE_SVG)
-  const burst = h('span', { class: 'spark-burst' })
   const button = h(
     'button',
     { type: 'button', class: 'spark-toggle' },
-    h('span', { class: 'spark-dots', 'aria-hidden': 'true' }, stone, halo, smoke, burst),
+    h('span', { class: 'spark-dots', 'aria-hidden': 'true' }, stone, halo, smoke),
   )
   const tip = h('span', { class: 'spark-tip', 'aria-hidden': 'true' }, ui('trust', 'themeTooltip'))
   // Its lines when someone keeps switching ("One more time?").
@@ -112,7 +110,7 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
   let strikes = 0
   /** A switch is under way: clicks wait. */
   let busy = false
-  /** The logo's dot is away from the logo: a strike meanwhile is made without it. */
+  /** The stone is away from the switch: a strike meanwhile is made where it is. */
   let flying = false
   let sayingTimer = null
 
@@ -129,88 +127,55 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
     return { x: box.left + box.width / 2, y: box.top + box.height / 2 }
   }
 
-  /** The stone gives a little the way it was hit, and comes back. */
-  function knock(direction) {
+  /** `element` (the struck stone) gives a little the way it was hit, and comes back. */
+  function knock(element, direction) {
     const shift = `translate(${direction.x * TIMING.knockPx}px, ${direction.y * TIMING.knockPx}px)`
-    stone.animate([{ offset: 0.3, transform: shift }], {
+    element.animate([{ offset: 0.3, transform: shift }], {
       duration: TIMING.knockMs,
       easing: 'ease-out',
     })
   }
 
-  /** A short flash and a spray of sparks from `at` (px from the stone's centre); each removes itself. */
-  function throwSparks(count, at) {
-    burst.style.transform = `translate(${at.x}px, ${at.y}px)`
-    const flash = h('span', { class: 'spark-flash' })
-    burst.append(flash)
-    flash.animate(
-      [
-        { transform: 'scale(0.2)', opacity: 1 },
-        { transform: 'scale(1.6)', opacity: 0 },
-      ],
-      { duration: TIMING.flashMs, easing: 'ease-out' },
-    ).onfinish = () => flash.remove()
-
-    for (const trail of sparkTrails(count)) {
-      const spark = h('span', { class: 'spark', style: `width: ${trail.length}px` })
-      burst.append(spark)
-      const turn = `rotate(${trail.angle}deg)`
-      spark.animate(
-        [
-          { transform: `translate(0, 0) ${turn} scaleX(0.3)`, opacity: 1 },
-          {
-            offset: 0.4,
-            transform: `translate(${trail.x * 0.6}px, ${trail.y * 0.45}px) ${turn}`,
-            opacity: 1,
-          },
-          { transform: `translate(${trail.x}px, ${trail.y}px) ${turn} scaleX(0.4)`, opacity: 0 },
-        ],
-        {
-          duration: trail.duration,
-          delay: trail.delay,
-          easing: 'cubic-bezier(0.2, 0.7, 0.4, 1)',
-          fill: 'backwards',
-        },
-      ).onfinish = () => spark.remove()
-    }
-  }
-
-  /** The stones touch: a knock, the sparks, and the light catches from the spark. */
-  function impact(hit, sparkCount) {
-    knock(hit.direction)
-    throwSparks(sparkCount, hit.contact)
+  /** The stones touch at `point`: the sparks, and a moment later the light catches from there. */
+  function ignite(point, sparkCount) {
+    throwSparks(sparkCount, point)
     setTimeout(() => {
-      setTheme('light', { origin: hit.origin })
+      setTheme('light', { origin: point })
       afterSwitch('light')
-      setTimeout(() => {
-        busy = false
-      }, TIMING.afterLightMs)
     }, TIMING.catchMs)
   }
 
   /**
-   * Dark → light: the logo's dot flies over and strikes the stone. If it cannot (still on its way
-   * home from the last strike, or not shown), the stone is struck where it is.
+   * Dark → light: the stone flies to the logo and strikes its dot. If it cannot (on its way back
+   * from the intro, or the logo is not shown), it sparks where it is.
    */
   function strike() {
     busy = true
     const sparkCount =
       strikes + 1 === FIRST_TIP_STRIKE ? SPARK_COUNT.celebration : SPARK_COUNT.usual
-    // `onTouch` is called once the dot arrives, long after `flight` is set.
+    // `onTouch` is called once the stone arrives, long after `flight` is set.
     const flight =
       logoDot && !flying
-        ? strikeWithLogoDot(logoDot, stone, { onTouch: () => impact(flight, sparkCount) })
+        ? flyToStrike(stone, logoDot, {
+            onTouch: (_index, point) => {
+              knock(logoDot, flight.direction)
+              ignite(point, sparkCount)
+            },
+          })
         : null
     if (!flight) {
-      impact(
-        { origin: stoneCentre(), contact: { x: 0, y: 0 }, direction: { x: 0, y: 1 } },
-        sparkCount,
-      )
+      knock(stone, { x: 0, y: 1 })
+      ignite(stoneCentre(), sparkCount)
+      setTimeout(() => {
+        busy = false
+      }, TIMING.catchMs + TIMING.afterLightMs)
       return
     }
     flying = true
+    // A new click is taken once the stone is back in the switch.
     flight.finished.then(() => {
       flying = false
+      busy = false
     })
   }
 
@@ -291,15 +256,15 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
     save(INTRO.storageKey, true)
   }
 
-  /** The logo's dot taps the stone twice, a few sparks each time; the theme stays. */
+  /** The stone taps the logo's dot twice, a few sparks each time; the theme stays. */
   function tapTwice() {
     if (!logoDot || busy || flying) return
-    // `onTouch` is called once the dot arrives, long after `flight` is set.
-    const flight = strikeWithLogoDot(logoDot, stone, {
+    // `onTouch` is called once the stone arrives, long after `flight` is set.
+    const flight = flyToStrike(stone, logoDot, {
       touches: INTRO.touches,
-      onTouch: () => {
-        knock(flight.direction)
-        throwSparks(SPARK_COUNT.tap, flight.contact)
+      onTouch: (_index, point) => {
+        knock(logoDot, flight.direction)
+        throwSparks(SPARK_COUNT.tap, point)
       },
     })
     if (!flight) return

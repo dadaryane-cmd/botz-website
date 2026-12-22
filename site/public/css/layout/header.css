@@ -91,18 +91,8 @@
 /*
  * The logo's dot, where the drawing has it (measured from the picture drawn at 128px: the dot
  * is 10.96px across, centred 41.75px from the left and 5.94px from the top). Red by day, white
- * at night, like the letters.
- * While it is away striking the theme switch, its place stays empty (its flying copy has the same
- * colour: css/components/spark-toggle.css).
+ * at night, like the letters. The theme switch's stone strikes it (spark-toggle.css).
  */
-:root {
-  --logo-dot: #931c16;
-}
-
-[data-theme='dark'] {
-  --logo-dot: #ffffff;
-}
-
 .logo-dot {
   position: absolute;
   top: 1.07%;
@@ -110,11 +100,11 @@
   width: 8.56%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--logo-dot);
+  background: #931c16;
 }
 
-.logo-dot.is-away {
-  visibility: hidden;
+[data-theme='dark'] .logo-dot {
+  background: #ffffff;
 }
 
 /* One logo per theme; switching themes is pure CSS. */

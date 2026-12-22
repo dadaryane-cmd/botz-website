@@ -22,7 +22,7 @@ const isWideScreen = () => window.matchMedia(`(min-width: ${WIDE_NAV_MIN_PX}px)`
  * row, the languages and call / WhatsApp buttons.
  */
 export function renderHeader(header) {
-  // The logo's dot is the second stone: it flies to strike the theme switch's.
+  // The logo's dot is the second stone: the theme switch's stone flies to strike it.
   const logo = headerLogo()
   // The theme switch and its labelled row in the phone menu, kept in step.
   const themeRow = renderThemeRow(() => themeSwitch.toggle())

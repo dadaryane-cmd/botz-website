@@ -1,8 +1,8 @@
 /*
  * Theme switch: one dot, a flint stone (js/components/spark/spark-toggle.js); the logo's dot is
- * the other. Grey in dark mode; the logo's dot flies over and strikes it, sparks fly, the light
- * comes on and it glows brand red. Switched off, it flares like an ember, cools to a stone and
- * gives off a wisp of smoke.
+ * the other. Grey in dark mode; it flies to the logo and strikes the logo's dot, sparks fly, the
+ * light comes on and it glows brand red. Switched off, it flares like an ember, cools to a stone
+ * and gives off a wisp of smoke.
  */
 
 :root {
@@ -129,12 +129,31 @@
   transform-origin: 50% 100%;
 }
 
-/* ---- the strike: a flash and sparks from where the stones touch (moved there from JS) ---- */
+/*
+ * ---- what flies outside the switch: the stone on its way to the logo and the sparks, in one
+ * layer over the whole page (spark/stone-layer.js; the theme's reveal keeps it live:
+ * css/base/theme-transition.css) ----
+ */
 
+.stone-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* The flying copy of the stone, placed and sized from JS; its place in the switch stays empty. */
+.stone-layer > .spark-dot {
+  position: absolute;
+}
+
+.spark-dot.is-away {
+  visibility: hidden;
+}
+
+/* The strike: a flash and sparks from where the stones touch (placed from JS). */
 .spark-burst {
   position: absolute;
-  top: 50%;
-  left: 50%;
   width: 0;
   height: 0;
 }
@@ -169,24 +188,6 @@
   );
   box-shadow: 0 0 4px var(--spark-glow);
   transform-origin: 100% 50%;
-}
-
-/*
- * ---- the logo's dot in flight: a copy of it in a layer over the whole page (the theme's reveal
- * keeps that layer live: css/base/theme-transition.css) ----
- */
-
-.stone-flight {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-}
-
-.logo-stone {
-  position: absolute;
-  border-radius: 50%;
-  background: var(--logo-dot);
 }
 
 /* ---- tooltip (hover / keyboard focus) ---- */

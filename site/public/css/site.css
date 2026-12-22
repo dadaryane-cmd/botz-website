@@ -1033,18 +1033,8 @@ h2.heading::before {
 /*
  * The logo's dot, where the drawing has it (measured from the picture drawn at 128px: the dot
  * is 10.96px across, centred 41.75px from the left and 5.94px from the top). Red by day, white
- * at night, like the letters.
- * While it is away striking the theme switch, its place stays empty (its flying copy has the same
- * colour: css/components/spark-toggle.css).
+ * at night, like the letters. The theme switch's stone strikes it (spark-toggle.css).
  */
-:root {
-  --logo-dot: #931c16;
-}
-
-[data-theme='dark'] {
-  --logo-dot: #ffffff;
-}
-
 .logo-dot {
   position: absolute;
   top: 1.07%;
@@ -1052,11 +1042,11 @@ h2.heading::before {
   width: 8.56%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--logo-dot);
+  background: #931c16;
 }
 
-.logo-dot.is-away {
-  visibility: hidden;
+[data-theme='dark'] .logo-dot {
+  background: #ffffff;
 }
 
 /* One logo per theme; switching themes is pure CSS. */
@@ -1641,9 +1631,9 @@ h2.heading::before {
 
 /*
  * Theme switch: one dot, a flint stone (js/components/spark/spark-toggle.js); the logo's dot is
- * the other. Grey in dark mode; the logo's dot flies over and strikes it, sparks fly, the light
- * comes on and it glows brand red. Switched off, it flares like an ember, cools to a stone and
- * gives off a wisp of smoke.
+ * the other. Grey in dark mode; it flies to the logo and strikes the logo's dot, sparks fly, the
+ * light comes on and it glows brand red. Switched off, it flares like an ember, cools to a stone
+ * and gives off a wisp of smoke.
  */
 
 :root {
@@ -1770,12 +1760,31 @@ h2.heading::before {
   transform-origin: 50% 100%;
 }
 
-/* ---- the strike: a flash and sparks from where the stones touch (moved there from JS) ---- */
+/*
+ * ---- what flies outside the switch: the stone on its way to the logo and the sparks, in one
+ * layer over the whole page (spark/stone-layer.js; the theme's reveal keeps it live:
+ * css/base/theme-transition.css) ----
+ */
 
+.stone-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* The flying copy of the stone, placed and sized from JS; its place in the switch stays empty. */
+.stone-layer > .spark-dot {
+  position: absolute;
+}
+
+.spark-dot.is-away {
+  visibility: hidden;
+}
+
+/* The strike: a flash and sparks from where the stones touch (placed from JS). */
 .spark-burst {
   position: absolute;
-  top: 50%;
-  left: 50%;
   width: 0;
   height: 0;
 }
@@ -1810,24 +1819,6 @@ h2.heading::before {
   );
   box-shadow: 0 0 4px var(--spark-glow);
   transform-origin: 100% 50%;
-}
-
-/*
- * ---- the logo's dot in flight: a copy of it in a layer over the whole page (the theme's reveal
- * keeps that layer live: css/base/theme-transition.css) ----
- */
-
-.stone-flight {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-}
-
-.logo-stone {
-  position: absolute;
-  border-radius: 50%;
-  background: var(--logo-dot);
 }
 
 /* ---- tooltip (hover / keyboard focus) ---- */
@@ -4849,14 +4840,15 @@ html[data-vt='off'][data-vt-soft]::view-transition-old(root) {
 }
 
 /*
- * The switch and the logo's dot flying to strike it get live layers of their own, so they and the
- * sparks keep moving during the reveal. The dot's layer covers the page and never moves itself.
+ * The switch and the layer of what flies outside it (its stone on the way to the logo, the
+ * sparks) get live layers of their own, so they keep moving during the reveal. The flying
+ * layer covers the page and never moves itself.
  */
 html[data-vt] .spark-toggle {
   view-transition-name: theme-switch;
 }
 
-html[data-vt] .stone-flight {
+html[data-vt] .stone-layer {
   view-transition-name: theme-stone;
 }
 
@@ -4874,19 +4866,19 @@ html[data-vt] .stone-flight {
 
 /* Snapshots must show final colours, not mid-transition ones (the live switch keeps its own). */
 html[data-vt],
-html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-flight *) {
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-layer *) {
   transition: none !important;
 }
 
 /*
  * Frame rate: the new page is drawn live under the spreading circle, and anything still moving
  * on it (headings sliding in…) makes the browser redraw the whole screen on every frame. Holding
- * those animations for the moment of the reveal lets it reuse one picture; only the switch and
- * the logo's dot keep moving.
+ * those animations for the moment of the reveal lets it reuse one picture; only the switch, its
+ * flying stone and the sparks keep moving.
  */
-html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-flight *),
-html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-flight *)::before,
-html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-flight *)::after {
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-layer *),
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-layer *)::before,
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-layer *)::after {
   animation-play-state: paused !important;
 }
 
