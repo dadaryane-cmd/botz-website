@@ -63,23 +63,6 @@
 }
 
 /*
- * The logo's dot at the end of the first word, as it sits after the logo's "B": in the logo the
- * dot is 30% as tall as the capital and rises 9% above it. Capitals are 0.711em tall, so the dot
- * is 0.21em across and its foot is 0.711 + 0.064 - 0.21 ≈ 0.565em above the baseline. Part of
- * the word, it enters with it and never wraps to the next line.
- */
-.hero-home h1.heading > .word:first-child::after {
-  content: '';
-  display: inline-block;
-  width: 0.21em;
-  height: 0.21em;
-  margin-left: 0.05em;
-  border-radius: 50%;
-  background: var(--accent);
-  vertical-align: 0.565em;
-}
-
-/*
  * The logo inside a title (`{logo}`), sized so its "B" is exactly as tall as a capital letter of
  * the title font. Measured: the B fills 90% of the logo's height and ends 1% above its bottom
  * edge (the z's wave dips below); Mardoto's capitals are 0.711em tall. So 0.711 / 0.9 = 0.79em,

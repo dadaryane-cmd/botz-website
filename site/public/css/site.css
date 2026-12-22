@@ -715,8 +715,8 @@ h1.heading {
 
 /*
  * The logo's dot (the round mark over its "B") as the brand's one small graphic: list bullets,
- * the dot before "Recommended", and a mark above section headings. Always a circle in the accent
- * colour, so on a red band (layout.css) it turns white by itself.
+ * the dot before "Recommended", and a mark after the first word of headings. Always a circle in
+ * the accent colour, so on a red band (layout.css) it turns white by itself.
  */
 
 :root {
@@ -760,20 +760,26 @@ h1.heading {
   vertical-align: 0.05em;
 }
 
-/* Section headings: the dot sits above the first letter, as it sits over the logo's "B". */
-h2.heading::before {
-  content: '';
-  display: block;
-  width: 0.28em;
-  height: 0.28em;
-  margin: 0 0 0.22em 0.08em;
-  border-radius: 50%;
-  background: var(--accent);
+/*
+ * Section headings and the home title: the dot at the end of the first word, as it sits after
+ * the logo's "B" (the word is marked by js/lib/first-word.js). In the logo the dot is 30% as
+ * tall as the capital and rises 9% above it. Capitals are 0.711em tall, so the dot is 0.21em
+ * across and its foot is 0.711 + 0.064 - 0.21 ≈ 0.565em above the baseline. The word and its
+ * dot never part between lines.
+ */
+:is(h2.heading, .hero-home h1.heading) .first-word {
+  white-space: nowrap;
 }
 
-/* Centred headings (the call-to-action band) keep their dot centred above them. */
-.cta h2.heading::before {
-  margin-inline: auto;
+:is(h2.heading, .hero-home h1.heading) .first-word::after {
+  content: '';
+  display: inline-block;
+  width: 0.21em;
+  height: 0.21em;
+  margin-left: 0.05em;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 0.565em;
 }
 
 /* ---- components/form.css ---- */
@@ -2619,23 +2625,6 @@ a.social-link:focus-visible {
 /* Armenian: "մարքեթինգային" and "գործակալություն" are the longest words; this keeps them inside. */
 :lang(hy) .hero-home h1.heading {
   font-size: clamp(min(2.9rem, 9.6vw), 8vw, 7.4rem);
-}
-
-/*
- * The logo's dot at the end of the first word, as it sits after the logo's "B": in the logo the
- * dot is 30% as tall as the capital and rises 9% above it. Capitals are 0.711em tall, so the dot
- * is 0.21em across and its foot is 0.711 + 0.064 - 0.21 ≈ 0.565em above the baseline. Part of
- * the word, it enters with it and never wraps to the next line.
- */
-.hero-home h1.heading > .word:first-child::after {
-  content: '';
-  display: inline-block;
-  width: 0.21em;
-  height: 0.21em;
-  margin-left: 0.05em;
-  border-radius: 50%;
-  background: var(--accent);
-  vertical-align: 0.565em;
 }
 
 /*
