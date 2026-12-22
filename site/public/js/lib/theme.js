@@ -9,12 +9,15 @@ import { save } from './storage.js'
 const root = document.documentElement
 
 const REVEAL = {
-  onMs: 800,
-  offMs: 700,
-  easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+  /** The new theme opens from the line to the top and bottom of the screen. */
+  openMs: 620,
+  easing: 'cubic-bezier(0.5, 0, 0.2, 1)',
   /** Crossfade used where View Transitions are not supported, and on weak devices. */
   fadeMs: 300,
 }
+
+/** How long the new theme takes to cover the screen once it starts (ms). */
+export const THEME_OPEN_MS = REVEAL.openMs
 
 /** The most recent reveal; only it may clean up after itself. */
 let latestTransition = null
@@ -35,16 +38,17 @@ export function syncThemeColor() {
 export const isThemeChanging = () => 'vt' in root.dataset
 
 /**
- * Switch to `theme`. With `origin` ({ x, y } in viewport px) the new theme spreads from that point
- * as a circle (View Transitions API), or on a weak device (lib/low-power.js) fades in over the old
- * one; otherwise, or where unsupported, colours crossfade.
+ * Switch to `theme`. With `lineY` (viewport px: the header's bottom line, lit by the theme
+ * switch) the new theme opens from that line up and down over the page (View Transitions API),
+ * or on a weak device (lib/low-power.js) fades in over the old one; otherwise, or where
+ * unsupported, colours crossfade.
  *
  * The browser takes a picture of the page first, which can hold the screen still for a moment.
  * So that this never stops something moving, take it before the motion starts: the returned
- * promise says the picture is taken, and the new theme spreads once `startWhen()` (called then)
+ * promise says the picture is taken, and the new theme opens once `startWhen()` (called then)
  * resolves. Meanwhile the old page shows; what moves belongs in the live layer (lib/live-layer.js).
  */
-export function setTheme(theme, { origin, animate = true, startWhen = () => {} } = {}) {
+export function setTheme(theme, { lineY, animate = true, startWhen = () => {} } = {}) {
   const commit = () => {
     root.dataset.theme = theme
     save('theme', theme)
@@ -54,8 +58,8 @@ export function setTheme(theme, { origin, animate = true, startWhen = () => {} }
     commit()
     return Promise.resolve()
   }
-  if (document.startViewTransition && origin) {
-    return revealFrom(origin, theme === 'light', commit, startWhen)
+  if (document.startViewTransition && lineY !== undefined) {
+    return openFrom(lineY, theme === 'light', commit, startWhen)
   }
   whenToStart(startWhen).then(() => crossfade(commit))
   return Promise.resolve()
@@ -76,19 +80,17 @@ function crossfade(commit) {
 }
 
 /**
- * Light grows out of the origin when turning on; darkness closes into it when turning off: a
- * crisp circle, flat like the brand. A weak device gets a plain fade instead: changing the opacity
- * of one picture costs it almost nothing, where the moving clip can make it stutter.
+ * The new page's picture lies over the old one, cut to nothing at `lineY`, and opens up and down
+ * from it with a crisp edge. A weak device gets a plain fade instead: changing the opacity of one
+ * picture costs it almost nothing, where the moving clip can make it stutter.
  */
-function revealFrom(origin, turningOn, commit, startWhen) {
+function openFrom(lineY, turningOn, commit, startWhen) {
   root.dataset.vt = turningOn ? 'on' : 'off'
   const transition = document.startViewTransition(commit)
   latestTransition = transition
   const ready = transition.ready
     .then(() => {
-      const animation = isLowPowerDevice(navigator)
-        ? fadeAnimation(turningOn)
-        : circleAnimation(origin, turningOn)
+      const animation = isLowPowerDevice(navigator) ? fadeAnimation() : lineAnimation(lineY)
       // Held at its first frame (the old page) until it is time; the transition waits for it.
       animation.pause()
       whenToStart(startWhen).then(() => animation.play())
@@ -103,33 +105,20 @@ function revealFrom(origin, turningOn, commit, startWhen) {
   return ready
 }
 
-/** The new page's picture (or the old one's, closing) clipped to a circle round the origin. */
-function circleAnimation({ x, y }, turningOn) {
-  const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
-  const [small, large] = [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`]
+const NEW_PAGE = '::view-transition-new(root)'
+
+function lineAnimation(lineY) {
+  const line = Math.round(lineY)
+  const shut = `inset(${line}px 0 ${Math.max(0, innerHeight - line)}px 0)`
   return root.animate(
-    { clipPath: turningOn ? [small, large] : [large, small] },
-    {
-      duration: turningOn ? REVEAL.onMs : REVEAL.offMs,
-      easing: REVEAL.easing,
-      fill: 'both',
-      pseudoElement: turningOn ? '::view-transition-new(root)' : '::view-transition-old(root)',
-    },
+    { clipPath: [shut, 'inset(0 0 0 0)'] },
+    { duration: REVEAL.openMs, easing: REVEAL.easing, fill: 'both', pseudoElement: NEW_PAGE },
   )
 }
 
-/**
- * The new page fades in over the old; turning off, the old page (on top, theme-transition.css)
- * fades out instead.
- */
-function fadeAnimation(turningOn) {
+function fadeAnimation() {
   return root.animate(
-    { opacity: turningOn ? [0, 1] : [1, 0] },
-    {
-      duration: REVEAL.fadeMs,
-      easing: REVEAL.easing,
-      fill: 'both',
-      pseudoElement: turningOn ? '::view-transition-new(root)' : '::view-transition-old(root)',
-    },
+    { opacity: [0, 1] },
+    { duration: REVEAL.fadeMs, easing: REVEAL.easing, fill: 'both', pseudoElement: NEW_PAGE },
   )
 }

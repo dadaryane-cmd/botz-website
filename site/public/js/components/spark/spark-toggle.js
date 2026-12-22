@@ -1,12 +1,14 @@
 /**
  * The theme switch: one dot just after the logo, a flint stone. The logo's dot is the other
  * stone. Switching to light mode, the switch's stone flies to the logo and strikes its dot
- * (spark/stone-flight.js): sparks fly and the light spreads from where they touch, and the stone
- * flies back. Switching to dark mode the dark closes in on the stone, and as it arrives the stone
- * goes out: it turns grey with a small shrink. Flat and sharp like the logo, never soft glows.
+ * (spark/stone-flight.js) and flies back. Sparks fall onto the header's bottom line, which burns
+ * along like a fuse from where the first lands (spark/fuse.js), and the light opens from the line
+ * up and down over the page. Switching to dark mode, the stone hops and the dark runs along the
+ * line from it, then opens the same way; the stone goes out (turns grey with a small shrink).
+ * Flat and sharp like the logo, never soft glows.
  *
  * The page's picture for the theme change is taken on the click, before anything moves, so the
- * moment it takes never stops the motion; the new theme spreads when the stones touch.
+ * moment it takes never stops the motion; the new theme opens once the line is lit.
  *
  * Everything moves with the Web Animations API (transform and opacity only); the colours are CSS
  * (css/components/spark-toggle.css).
@@ -17,8 +19,9 @@ import { prefersReducedMotion } from '../../lib/animation.js'
 import { h } from '../../lib/dom.js'
 import { ui } from '../../lib/i18n.js'
 import { load, save } from '../../lib/storage.js'
-import { getTheme, setTheme } from '../../lib/theme.js'
+import { getTheme, setTheme, THEME_OPEN_MS } from '../../lib/theme.js'
 import { showAim } from './aim-arc.js'
+import { lightFuse } from './fuse.js'
 import { holdLook } from './held-look.js'
 import { addSlingshot } from './slingshot.js'
 import { throwSparks } from './sparks.js'
@@ -31,21 +34,29 @@ import { showNextTip } from './tip-card.js'
  * going out) lasts long enough for the eye to catch it.
  */
 const TIMING = {
-  /** The sparks glow in the dark for a moment before the light catches. */
-  catchMs: 140,
-  /** Without a flight, a new click is taken once the light has spread a little. */
-  afterLightMs: 300,
+  /** Where no spark reaches the line, it catches this long after the strike. */
+  catchMs: 260,
   /** Without a flight, the stone gives a little where it is, and how far (px). */
   knockMs: 320,
   knockPx: 4,
-  /** The dark reaches the stone as it finishes closing in (offMs in lib/theme.js). */
-  darkArrivesMs: 700,
-  /** Then the stone goes out. */
+  /** Switching off, the stone hops this high (px) before the dark runs from it. */
+  hopMs: 300,
+  hopPx: 6,
+  /** Then it goes out. */
   goOutMs: 380,
   sayingMs: 2600,
 }
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+/** A promise, and the function that resolves it, for a moment that comes later. */
+function later() {
+  let resolve = () => {}
+  const promise = new Promise((done) => {
+    resolve = done
+  })
+  return { promise, resolve }
+}
 
 /**
  * The stone lies on the header's bottom line and the logo's dot is near its top, so the stone is
@@ -55,7 +66,21 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const THROW_PEAK_PX = 7
 
 /** More sparks on the strike that brings the first tip; a few on each tap of the intro. */
-const SPARK_COUNT = { usual: 9, celebration: 16, tap: 4 }
+const SPARK_COUNT = { usual: 6, celebration: 12, tap: 4 }
+
+/**
+ * The strike's sparks are thrown up to the right, away from the logo, and fall heavily enough to
+ * land on the header's line (sparkTrails' ranges).
+ */
+const FUSE_SPARKS = { angle: [-75, -15], speed: [45, 85], gravity: [120, 170] }
+
+/** Switching off, the stone hops: up, and a small squash as it lands. */
+const HOP_FRAMES = [
+  { transform: 'none' },
+  { transform: `translateY(-${TIMING.hopPx}px) scale(0.9, 1.1)`, offset: 0.5, easing: 'ease-in' },
+  { transform: 'scale(1.2, 0.8)', offset: 0.85 },
+  { transform: 'none' },
+]
 
 /**
  * The stones introduce themselves once per visitor: a moment after the page opens the switch's
@@ -121,17 +146,52 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
     return box ? box.top + THROW_PEAK_PX : undefined
   }
 
-  /** Sparks bounce off the header's bottom edge. */
+  /** The header's bottom line (viewport px), where sparks bounce and the fuse burns. */
+  const lineY = () => header()?.getBoundingClientRect().bottom
+
+  /** Sparks bounce off the header's bottom line; returns where the first lands (or null). */
   const sparksAt = (count, point, options = {}) =>
-    throwSparks(count, point, {
-      ...options,
-      floorY: header()?.getBoundingClientRect().bottom,
-    })
+    throwSparks(count, point, { ...options, floorY: lineY() })
 
   /**
-   * Dark → light: the stone flies to the logo and strikes its dot; the light spreads from where
-   * they touch. If it cannot (on its way back from the intro, or the logo is not shown), it
-   * sparks where it is.
+   * The line is lit where `catching` (a promise of { x, ms }) says, once it is time. `lit`: it
+   * has burnt to both edges; `fadeLater()` lets it go once the new theme has opened.
+   */
+  function burnLine(catching, kind) {
+    let fuse = null
+    const lit = catching
+      .then((spot) => wait(spot.ms).then(() => spot.x))
+      .then((x) => {
+        fuse = lightFuse({ x, y: lineY(), kind })
+        return fuse.lit
+      })
+    const fadeLater = () => wait(THEME_OPEN_MS).then(() => fuse?.fadeAway())
+    return { lit, fadeLater }
+  }
+
+  /** Where the sparks thrown at `point` first land, or a little to the right of it. */
+  const landingOf = (landing, point) => landing ?? { x: point.x + 24, ms: TIMING.catchMs }
+
+  /** Switch to `theme` once `fuse` has burnt; `onOpen` runs as the new theme starts to open. */
+  function openWhenLit(theme, fuse, onOpen) {
+    const ready = setTheme(theme, {
+      lineY: lineY(),
+      startWhen: () =>
+        fuse.lit.then(() => {
+          onOpen()
+          afterSwitch(theme)
+          fuse.fadeLater()
+        }),
+    })
+    // A new click is taken once the new theme has opened.
+    const opened = fuse.lit.then(() => wait(THEME_OPEN_MS))
+    return { ready, opened }
+  }
+
+  /**
+   * Dark → light: the stone flies to the logo and strikes its dot; the sparks light the line. If
+   * it cannot fly (on its way back from the intro, or the logo is not shown), it sparks where it
+   * is.
    */
   function strike() {
     busy = true
@@ -143,40 +203,41 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
       return
     }
     flying = true
-    // Shown live during the change, the logo's dot keeps its night colour until the light comes.
+    // Shown live during the change, both stones keep their night colours until the light comes.
     const releaseDot = holdLook(logoDot)
-    const ready = setTheme('light', {
-      origin: plan.origin,
-      startWhen: () =>
-        plan.touched
-          .then(() => wait(TIMING.catchMs))
-          .then(() => {
-            releaseDot()
-            afterSwitch('light')
-          }),
+    const releaseStone = holdLook(stone)
+    const touch = later()
+    const fuse = burnLine(touch.promise, 'on')
+    const { ready, opened } = openWhenLit('light', fuse, () => {
+      releaseDot()
+      releaseStone()
     })
-    plan
-      .fly({ launchWhen: ready, onTouch: (_index, point) => sparksAt(sparkCount, point) })
-      // A new click is taken once the stone is back in the switch.
-      .then(() => {
-        flying = false
-        busy = false
-      })
+    const thrown = plan.fly({
+      launchWhen: ready,
+      onTouch: (_index, point) => {
+        const landing = sparksAt(sparkCount, point, { ranges: FUSE_SPARKS })
+        touch.resolve(landingOf(landing, point))
+      },
+    })
+    Promise.all([thrown, opened]).then(() => {
+      flying = false
+      busy = false
+    })
   }
 
   function strikeInPlace(sparkCount) {
     const point = stoneCentre()
-    const ready = setTheme('light', {
-      origin: point,
-      startWhen: () => wait(TIMING.catchMs).then(() => afterSwitch('light')),
-    })
+    const touch = later()
+    const fuse = burnLine(touch.promise, 'on')
+    const { ready, opened } = openWhenLit('light', fuse, () => {})
     ready.then(() => {
       knock(stone)
-      sparksAt(sparkCount, point)
+      const landing = sparksAt(sparkCount, point, { ranges: FUSE_SPARKS })
+      touch.resolve(landingOf(landing, point))
     })
-    setTimeout(() => {
+    opened.then(() => {
       busy = false
-    }, TIMING.catchMs + TIMING.afterLightMs)
+    })
   }
 
   /** Struck where it is, the stone gives a little downwards and comes back. */
@@ -188,24 +249,30 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
   }
 
   /**
-   * Light → dark: the dark closes in on the stone; as it arrives, the stone goes out (turns grey
-   * with a small shrink).
+   * Light → dark: the stone hops, the dark runs along the line from it and opens over the page;
+   * as it does, the stone goes out (turns grey with a small shrink).
    */
   function goOut() {
     busy = true
-    const origin = stoneCentre() // measured before anything moves
-    // Shown live during the change, the stone stays lit until the dark reaches it.
+    const { x } = stoneCentre() // measured before anything moves
+    // Shown live during the change, the stone stays lit until the dark comes.
     const releaseStone = holdLook(stone)
-    const ready = setTheme('dark', { origin, startWhen: () => afterSwitch('dark') })
+    const hop = later()
+    const fuse = burnLine(
+      hop.promise.then(() => ({ x, ms: 0 })),
+      'off',
+    )
+    const { ready, opened } = openWhenLit('dark', fuse, () => {
+      releaseStone()
+      stone.animate(GO_OUT_FRAMES, { duration: TIMING.goOutMs })
+    })
     ready
-      .then(() => wait(TIMING.darkArrivesMs))
-      .then(() => {
-        releaseStone()
-        stone.animate(GO_OUT_FRAMES, { duration: TIMING.goOutMs })
-        setTimeout(() => {
-          busy = false
-        }, TIMING.goOutMs)
-      })
+      .then(() => stone.animate(HOP_FRAMES, { duration: TIMING.hopMs }).finished)
+      .catch(() => {})
+      .then(hop.resolve)
+    opened.then(() => {
+      busy = false
+    })
   }
 
   function toggle() {

@@ -1,21 +1,13 @@
 /*
- * Theme change (js/lib/theme.js): a crisp circle of the new theme spreading from the theme switch
- * (View Transitions API, animated from JS), or a short crossfade where that is not supported.
+ * Theme change (js/lib/theme.js): the new theme opening up and down from the header's line, lit
+ * by the theme switch (View Transitions API, animated from JS; the new page's picture lies over
+ * the old one), or a short crossfade where that is not supported.
  */
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
-}
-
-/* Turning off: the old (light) page shrinks into the switch, so it must be on top. */
-html[data-vt='off']::view-transition-old(root) {
-  z-index: 2;
-}
-
-html[data-vt='off']::view-transition-new(root) {
-  z-index: 1;
 }
 
 /*

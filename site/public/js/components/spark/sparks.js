@@ -7,7 +7,7 @@
  */
 import { h } from '../../lib/dom.js'
 import { liveLayer } from '../../lib/live-layer.js'
-import { sparkTrails } from './spark-burst.js'
+import { firstLanding, sparkTrails } from './spark-burst.js'
 
 const RING_MS = 320
 
@@ -22,9 +22,10 @@ const MIN_STREAK = 0.35
 
 /**
  * `floorY`: where sparks bounce (viewport px), e.g. the header's bottom edge. `flash`: false for
- * a spark or two with no ring (the stone's idle glint).
+ * a spark or two with no ring (the stone's idle glint). `ranges`: see sparkTrails. Returns where
+ * and when the first spark lands on the floor ({ x } viewport px, `ms` from now), or null.
  */
-export function throwSparks(count, point, { floorY, flash = true } = {}) {
+export function throwSparks(count, point, { floorY, flash = true, ranges } = {}) {
   const burst = h('span', { class: 'spark-burst', style: `left: ${point.x}px; top: ${point.y}px` })
   liveLayer().append(burst)
 
@@ -44,7 +45,8 @@ export function throwSparks(count, point, { floorY, flash = true } = {}) {
   }
 
   const floor = floorY == null ? null : floorY - point.y
-  for (const trail of sparkTrails(count, Math.random, { floor })) {
+  const trails = sparkTrails(count, Math.random, { floor, ranges })
+  for (const trail of trails) {
     const spark = h('span', { class: 'spark', style: `width: ${trail.length}px` })
     burst.append(spark)
     animations.push(
@@ -60,6 +62,9 @@ export function throwSparks(count, point, { floorY, flash = true } = {}) {
 
   // Gone once every spark has burnt out (or was cancelled).
   Promise.allSettled(animations.map((animation) => animation.finished)).then(() => burst.remove())
+
+  const landing = firstLanding(trails)
+  return landing && { x: point.x + landing.x, ms: landing.ms }
 }
 
 /** One keyframe per point of its path: where it is, which way it heads, its colour and glow. */

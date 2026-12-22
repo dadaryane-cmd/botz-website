@@ -1,9 +1,9 @@
 /*
  * Theme switch: one dot, a flint stone (js/components/spark/spark-toggle.js); the logo's dot is
  * the other. It lies on the header's bottom line, flat and crisp like the logo's dot: grey in
- * dark mode, brand red in light mode. It flies to the logo and strikes the logo's dot, a few
- * sparks fly and the light comes on. Switched off, it goes out (shrinks a little) as the dark
- * closes in.
+ * dark mode, brand red in light mode. It flies to the logo and strikes the logo's dot; sparks
+ * fall on the header's line, which burns along like a fuse, and the light opens from it.
+ * Switched off, the stone hops, the dark runs along the line and opens from it.
  */
 
 :root {
@@ -117,6 +117,24 @@
   stroke: var(--muted);
   stroke-width: 2.5;
   stroke-linecap: round;
+}
+
+/*
+ * The header's line as a fuse (spark/fuse.js), over the header's 1px bottom border: bright red
+ * fire in the dark; switching off, the charcoal of the night running over the light page.
+ */
+.theme-fuse {
+  position: absolute;
+  height: 2px;
+  margin-top: -1.5px;
+}
+
+.theme-fuse.is-on {
+  background: #ef4b3c;
+}
+
+.theme-fuse.is-off {
+  background: #1e2225;
 }
 
 /* The strike: a ring and sparks from where the stones touch (placed from JS). */
