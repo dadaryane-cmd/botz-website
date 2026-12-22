@@ -54,17 +54,19 @@ export function richText(value, { words = false, tokens = {} } = {}) {
     const name = part.match(/^\{(\w+)\}$/)?.[1]
     return name && tokens[name] ? tokens[name]() : part
   }
+  // Only known placeholders are cut out; others (`{dot}`, lib/dot-word.js) stay in their word.
+  const names = Object.keys(tokens)
+  const placeholder = names.length > 0 ? `\\{(?:${names.join('|')})\\}` : '(?!)'
+  const byWord = new RegExp(`(\\s+|${placeholder})`)
+  const byPlaceholder = new RegExp(`(${placeholder})`)
   /** Text as a list of nodes: the text itself, or (with `words`) word spans and the spaces between. */
   const nodes = (text) =>
     words
       ? text
-          .split(/(\s+|\{\w+\})/)
+          .split(byWord)
           .filter(Boolean)
           .map((part) => (/^\s+$/.test(part) ? part : wordSpan(resolve(part))))
-      : text
-          .split(/(\{\w+\})/)
-          .filter(Boolean)
-          .map(resolve)
+      : text.split(byPlaceholder).filter(Boolean).map(resolve)
   for (const part of t(value).split(/(\*[^*]+\*)/)) {
     if (/^\*[^*]+\*$/.test(part)) fragment.append(h('em', null, nodes(part.slice(1, -1))))
     else if (part) fragment.append(...nodes(part))

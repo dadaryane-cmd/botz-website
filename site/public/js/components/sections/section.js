@@ -1,6 +1,6 @@
 /** Building blocks shared by the section components. */
 import { h, richText } from '../../lib/dom.js'
-import { markFirstWord } from '../../lib/first-word.js'
+import { markDotWord } from '../../lib/dot-word.js'
 import { hasText, t } from '../../lib/i18n.js'
 import { updateSelection } from '../../pricing/selection.js'
 
@@ -15,14 +15,14 @@ export const section = ({ id, background, width }, ...children) =>
 /**
  * Headings and intros are not revealed on scroll: text is there to be read at once. The text is
  * wrapped in an inline span, which the mouse's light paints (text-light.css). The brand dot
- * follows the first word (dot.css).
+ * follows the word marked `{dot}`, or the first word (lib/dot-word.js, dot.css).
  */
 export const heading = (text, level = 'h2') =>
   hasText(text)
     ? h(
         level,
         { class: 'heading' },
-        markFirstWord(h('span', { class: 'heading-text' }, richText(text))),
+        markDotWord(h('span', { class: 'heading-text' }, richText(text))),
       )
     : null
 

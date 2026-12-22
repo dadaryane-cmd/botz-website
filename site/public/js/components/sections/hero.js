@@ -1,5 +1,5 @@
 import { h, richText } from '../../lib/dom.js'
-import { markFirstWord } from '../../lib/first-word.js'
+import { markDotWord } from '../../lib/dot-word.js'
 import { hasText, t } from '../../lib/i18n.js'
 import { inlineLogo, matchLogoLetters } from '../logo.js'
 import { buttonRow, lead } from './section.js'
@@ -43,7 +43,7 @@ function facts(items = []) {
 
 /**
  * The page title, word by word; `{logo}` shows the logo, and the words after it match it. On the
- * home page the brand dot follows the first word (dot.css).
+ * home page the brand dot follows the word marked `{dot}`, or the first word (dot.css).
  */
 function title(heading) {
   const element = h(
@@ -52,5 +52,5 @@ function title(heading) {
     richText(heading, { words: true, tokens: { logo: inlineLogo } }),
   )
   matchLogoLetters(element)
-  return markFirstWord(element)
+  return markDotWord(element)
 }
