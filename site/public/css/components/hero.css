@@ -1,4 +1,4 @@
-/* Hero section. The home variant is the first screen, a poster: large type alone. */
+/* Hero section. The home variant is the first screen: large type alone. */
 
 .hero {
   position: relative;
@@ -38,8 +38,8 @@
 /* ---- home: the first screen, a poster ---- */
 
 /*
- * The title spans the width, the description and buttons under it on the left, and a strip of
- * the next section (the red band) shows below, so the page plainly goes on.
+ * The title, the description and buttons under it on the left, and a strip of the next section
+ * (the red band) shows below, so the page plainly goes on.
  */
 .hero-home {
   display: flex;
@@ -48,32 +48,23 @@
   padding: clamp(40px, 7vh, 88px) 0;
 }
 
-/* The title is sized from this box's width (cqi). */
 .hero-home .container {
   width: 100%;
-  container-type: inline-size;
 }
 
 /*
- * The title's longest line spans the width: "Digital Marketing" is 7.58 times the font size wide,
- * "գործակալություն" 8.30 and "маркетинговое" 7.08 (measured in Mardoto Black; the measures below
- * leave 2% to spare). On a short screen it stays small enough that the buttons are still on the
- * first screen: its three lines take three line heights, the rest about 380px. (`.hero` twice:
- * this wins over the other titles' sizes, Armenian ones included.)
+ * The home title is the whole first screen, so it is larger than other page titles (the size the
+ * owner chose on the live site).
  */
 .hero.hero-home h1.heading {
-  --title-measure: 7.75;
   max-width: none;
   margin-bottom: clamp(24px, 5vh, 56px);
-  font-size: min(100cqi / var(--title-measure), (100svh - 380px) / (3 * var(--title-leading)));
+  font-size: clamp(min(2.9rem, 11.5vw), 9vw, 8rem);
 }
 
-:lang(hy) .hero-home h1.heading {
-  --title-measure: 8.5;
-}
-
-:lang(ru) .hero-home h1.heading {
-  --title-measure: 7.25;
+/* Armenian: "մարքեթինգային" and "գործակալություն" are the longest words; this keeps them inside. */
+:lang(hy) .hero.hero-home h1.heading {
+  font-size: clamp(min(2.9rem, 9.6vw), 8vw, 7.4rem);
 }
 
 /*
@@ -134,10 +125,6 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-  }
-
-  .hero.hero-home h1.heading {
-    font-size: calc(100cqi / var(--title-measure));
   }
 
   .hero-home .lead {
