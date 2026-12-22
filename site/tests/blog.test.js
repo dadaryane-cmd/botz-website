@@ -10,7 +10,7 @@ import {
   withNoindex,
 } from '../scripts/build-site.js'
 import { LANGUAGES } from '../public/js/config.js'
-import { people } from '../public/js/content/index.js'
+import { people, site } from '../public/js/content/index.js'
 import { formatDate } from '../public/js/lib/format.js'
 import { isSafeHref, parseInline, parseMarkdown } from '../public/js/blog/markdown.js'
 import {
@@ -153,6 +153,15 @@ describe('blog articles', () => {
         for (const language of LANGUAGES) {
           assert.ok(post[field]?.[language]?.trim(), `${field} → ${language}`)
         }
+      }
+    })
+
+    it(`"${post.slug}" fits in search results`, () => {
+      // Google shows about 60 characters of a title (" | BOTZ" included) and 160 of a description.
+      for (const language of LANGUAGES) {
+        const title = post.title[language] + site.titleSuffix[language]
+        assert.ok(title.length <= 60, `${language}: "${title}" is ${title.length} characters`)
+        assert.ok(post.description[language].length <= 160, `${language}: description`)
       }
     })
 
