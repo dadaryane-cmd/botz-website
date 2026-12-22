@@ -1,7 +1,8 @@
 # Publishes the website to GitHub Pages on every push to main: site/public/ plus the blog's
 # article pages and list, built by `npm run build` into site/dist/ (no dependencies to install;
 # the build draws every page once with the runner's preinstalled Chrome, scripts/prerender.js).
-# It also runs daily, so an article dated in the future appears on its day.
+# It also runs daily, so an article dated in the future appears on its day. After each deploy,
+# the pages that changed are sent to IndexNow (Bing, Yandex …; site/scripts/indexnow.js).
 #
 # While a `preview` branch exists, it is published too, at /preview/ (hidden from search engines),
 # to try changes before they go live; preview.yml starts this workflow when that branch changes.
@@ -27,6 +28,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.changed.outputs.urls }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,6 +40,11 @@ jobs:
       - name: Build the site
         working-directory: site
         run: npm run build
+      # Before the deploy, while the live site is still the earlier one.
+      - name: Find the pages this publish changes
+        id: changed
+        working-directory: site
+        run: node scripts/indexnow.js changed
 
       - name: Look for a preview branch
         id: preview
@@ -80,3 +88,21 @@ jobs:
       - id: retry
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
+
+  # Tells Bing, Yandex and the other IndexNow engines which pages changed, once they are live.
+  indexnow:
+    needs: [build, deploy]
+    if: needs.build.outputs.changed != '' && needs.build.outputs.changed != '[]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Send the changed pages to IndexNow
+        working-directory: site
+        env:
+          CHANGED_URLS: ${{ needs.build.outputs.changed }}
+        run: node scripts/indexnow.js submit
