@@ -19,29 +19,33 @@ import { sparkTrails } from './spark-burst.js'
 import { FIRST_TIP_STRIKE, strikeReaction } from './strike-play.js'
 import { showNextTip } from './tip-card.js'
 
+/*
+ * Slow enough to be seen at the size of a dot: each moment (the sparks in the dark, the ember at
+ * its brightest) lasts long enough for the eye to catch it.
+ */
 const TIMING = {
   /** The sparks glow in the dark for a moment before the light catches. */
-  catchMs: 70,
+  catchMs: 140,
   /** A new click is taken once the light has spread a little (the dot may still fly home). */
-  afterLightMs: 220,
+  afterLightMs: 300,
   /** The stone, knocked by the strike, and how far (px). */
-  knockMs: 260,
-  knockPx: 3,
+  knockMs: 320,
+  knockPx: 4,
   /** The ember's glow, and when the dark starts closing in (at its brightest). */
-  emberMs: 950,
-  darkAfterMs: 260,
+  emberMs: 1600,
+  darkAfterMs: 420,
   /** A new click is taken once the dark has mostly closed in; the ember fades on regardless. */
-  emberLockMs: 500,
+  emberLockMs: 800,
   /** The smoke rises once the ember starts to cool; the second wisp a little later. */
-  smokeMs: 1300,
-  smokeAfterMs: 320,
-  smokeStaggerMs: 140,
-  flashMs: 260,
+  smokeMs: 1900,
+  smokeAfterMs: 560,
+  smokeStaggerMs: 180,
+  flashMs: 380,
   sayingMs: 2600,
 }
 
 /** More sparks on the strike that brings the first tip; a few on each tap of the intro. */
-const SPARK_COUNT = { usual: 9, celebration: 18, tap: 5 }
+const SPARK_COUNT = { usual: 14, celebration: 26, tap: 6 }
 
 /**
  * The stones introduce themselves once per visitor: a moment after the page opens the logo's dot
@@ -53,26 +57,28 @@ const INTRO = { storageKey: 'stonesIntro', delayMs: 2200, touches: 2, visibleMs:
 /** Once per page load too: a new header after a language change does not play it again. */
 let introOnThisPage = false
 
-/** The stone flares up like a coal, then cools (its ember layer fades). */
+/** The stone flares up like a coal, swelling a little, then cools (its ember layer fades). */
 const EMBER_FRAMES = [
-  { opacity: 0 },
-  { opacity: 1, offset: 0.16 },
-  { opacity: 1, offset: 0.35 },
-  { opacity: 0 },
+  { opacity: 0, transform: 'scale(1)' },
+  { opacity: 1, transform: 'scale(1.4)', offset: 0.14, easing: 'ease-in-out' },
+  { opacity: 1, transform: 'scale(1.25)', offset: 0.3 },
+  { opacity: 0.85, transform: 'scale(1.1)', offset: 0.5 },
+  { opacity: 0, transform: 'scale(1)' },
 ]
 
-/** The warm halo behind the stone while it glows. */
+/** The warm halo behind the stone while it glows; it breathes once as the coal cools. */
 const HALO_FRAMES = [
-  { opacity: 0, transform: 'scale(0.6)' },
-  { opacity: 1, transform: 'scale(1)', offset: 0.25 },
-  { opacity: 0, transform: 'scale(1.15)' },
+  { opacity: 0, transform: 'scale(0.5)' },
+  { opacity: 1, transform: 'scale(1)', offset: 0.18 },
+  { opacity: 0.7, transform: 'scale(0.9)', offset: 0.4 },
+  { opacity: 0, transform: 'scale(1.2)' },
 ]
 
 /** A wisp of smoke: it rises from the stone, stretching a little, and thins away. */
 const SMOKE_FRAMES = [
   { opacity: 0, transform: 'translateY(4px) scaleY(0.7)' },
-  { opacity: 0.8, offset: 0.35 },
-  { opacity: 0, transform: 'translateY(-10px) scaleY(1.1)' },
+  { opacity: 0.85, offset: 0.3 },
+  { opacity: 0, transform: 'translateY(-16px) scaleY(1.2)' },
 ]
 
 /** Two thin curls (static, trusted markup). */

@@ -16,12 +16,15 @@
 }
 
 /*
- * The button and, beside it, its tooltip and lines. Those texts are decoration and stay outside
- * the button, so its accessible name is just "Switch to light/dark mode".
+ * The button and, under it, its tooltip and lines. Those texts are decoration and stay outside
+ * the button, so its accessible name is just "Switch to light/dark mode". It sits in the very
+ * middle of the header: between the halves of the menu on computers (header.css), between the
+ * logo and ☰ on phones.
  */
 .spark-switch {
-  position: relative;
-  flex: none;
+  position: absolute;
+  top: calc(50% - 22px);
+  left: calc(50% - 22px);
   width: 44px;
   height: 44px;
 }
@@ -92,9 +95,9 @@
   z-index: -1;
   top: 50%;
   left: 50%;
-  width: 30px;
-  height: 24px;
-  margin: -12px 0 0 -15px;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
@@ -138,10 +141,10 @@
 
 .spark-flash {
   position: absolute;
-  top: -8px;
-  left: -8px;
-  width: 16px;
-  height: 16px;
+  top: -14px;
+  left: -14px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: radial-gradient(
     circle,
@@ -191,8 +194,8 @@
 .spark-tip {
   position: absolute;
   z-index: 4;
-  top: 50%;
-  right: calc(100% + 8px);
+  top: calc(100% + 8px);
+  left: 50%;
   padding: 5px 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -203,7 +206,7 @@
   white-space: nowrap;
   box-shadow: 0 6px 16px rgb(0 0 0 / 0.16);
   opacity: 0;
-  transform: translate(6px, -50%);
+  transform: translate(-50%, -4px);
   transition:
     opacity 0.15s var(--ease-out),
     transform 0.15s var(--ease-out);
@@ -213,13 +216,13 @@
 @media (hover: hover) {
   .spark-toggle:hover ~ .spark-tip {
     opacity: 1;
-    transform: translate(0, -50%);
+    transform: translateX(-50%);
   }
 }
 
 .spark-toggle:focus-visible ~ .spark-tip {
   opacity: 1;
-  transform: translate(0, -50%);
+  transform: translateX(-50%);
 }
 
 .spark-tip.is-suppressed {
@@ -232,7 +235,7 @@
   position: absolute;
   z-index: 3;
   top: calc(100% + 12px);
-  right: 0;
+  left: 50%;
   /* Sized by its text, not by the narrow button; it may wrap instead of running off a phone. */
   width: max-content;
   max-width: min(240px, 60vw);
@@ -247,7 +250,7 @@
   text-wrap: balance;
   box-shadow: 0 8px 20px rgb(0 0 0 / 0.18);
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translate(-50%, -6px);
   transition:
     opacity 0.35s var(--ease-out),
     transform 0.35s var(--ease-out);
@@ -256,42 +259,7 @@
 
 .spark-saying.is-visible {
   opacity: 1;
-  transform: none;
-}
-
-/*
- * Phones and tablets: the switch sits in the middle of the header, between the logo and ☰, with
- * its tooltip and bubble centred under it (beside it, the tooltip would cover the logo).
- * Computers keep it at the right end, beside the language.
- */
-@media (max-width: 1119px) {
-  .spark-switch {
-    position: absolute;
-    top: calc(50% - 22px);
-    left: calc(50% - 22px);
-  }
-
-  .spark-tip {
-    top: calc(100% + 8px);
-    right: auto;
-    left: 50%;
-    transform: translate(-50%, -4px);
-  }
-
-  .spark-toggle:hover ~ .spark-tip,
-  .spark-toggle:focus-visible ~ .spark-tip {
-    transform: translateX(-50%);
-  }
-
-  .spark-saying {
-    right: auto;
-    left: 50%;
-    transform: translate(-50%, -6px);
-  }
-
-  .spark-saying.is-visible {
-    transform: translateX(-50%);
-  }
+  transform: translateX(-50%);
 }
 
 /* ---- the phone menu's row: the stones, and what striking them does ---- */

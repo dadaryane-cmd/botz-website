@@ -8,12 +8,12 @@ const RANGES = {
   /** Direction in degrees: 0 = right, 90 = down (screen y grows downwards). */
   angle: [-25, 205],
   /** Straight-line flight in px, then the extra drop of a spark slowing down. */
-  distance: [18, 52],
-  fall: [4, 16],
+  distance: [24, 70],
+  fall: [6, 22],
   /** Length of the glowing streak, px. */
-  length: [6, 14],
-  duration: [320, 560],
-  delay: [0, 40],
+  length: [8, 18],
+  duration: [450, 800],
+  delay: [0, 60],
 }
 
 const between = ([low, high], random) => low + (high - low) * random()

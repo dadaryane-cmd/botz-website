@@ -8,12 +8,12 @@ import { save } from './storage.js'
 const root = document.documentElement
 
 const REVEAL = {
-  onMs: 460,
-  offMs: 400,
+  onMs: 800,
+  offMs: 700,
   easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
   /** Soft edge of the reveal circle, as a share of its radius, capped in px. */
-  feather: 0.22,
-  featherMax: 240,
+  feather: 0.32,
+  featherMax: 360,
   /** Crossfade used where View Transitions are not supported. */
   fadeMs: 300,
 }

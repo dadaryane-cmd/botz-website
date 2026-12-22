@@ -23,18 +23,18 @@ describe('spark burst', () => {
 
   it('keeps the lowest values at the start of every range', () => {
     const [spark] = sparkTrails(1, () => 0)
-    assert.deepEqual(spark, { angle: -25, x: 16, y: -4, length: 6, duration: 320, delay: 0 })
+    assert.deepEqual(spark, { angle: -25, x: 22, y: -4, length: 8, duration: 450, delay: 0 })
   })
 
-  it('keeps every spark near the switch, short and quick', () => {
+  it('keeps every spark near the switch, within its ranges', () => {
     for (const spark of sparkTrails(200, seeded(42))) {
       assert.ok(spark.angle >= -25 && spark.angle <= 205)
-      assert.ok(Math.abs(spark.x) <= 52)
+      assert.ok(Math.abs(spark.x) <= 70)
       // At most 25° upwards; downwards the flight plus the drop.
-      assert.ok(spark.y >= -22 && spark.y <= 68)
-      assert.ok(spark.length >= 6 && spark.length <= 14)
-      assert.ok(spark.duration >= 320 && spark.duration <= 560)
-      assert.ok(spark.delay >= 0 && spark.delay <= 40)
+      assert.ok(spark.y >= -24 && spark.y <= 92)
+      assert.ok(spark.length >= 8 && spark.length <= 18)
+      assert.ok(spark.duration >= 450 && spark.duration <= 800)
+      assert.ok(spark.delay >= 0 && spark.delay <= 60)
     }
   })
 
