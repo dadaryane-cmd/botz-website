@@ -2333,7 +2333,7 @@ a.social-link:focus-visible {
 
 /* ---- components/hero.css ---- */
 
-/* Hero section. The home variant is the first screen: large type alone. */
+/* Hero section. The home variant fills the first screen with large type alone. */
 
 .hero {
   position: relative;
@@ -2370,35 +2370,30 @@ a.social-link:focus-visible {
   padding-top: clamp(16px, 3vw, 40px);
 }
 
-/* ---- home: the first screen, a poster ---- */
+/* ---- home: the first screen, type alone ---- */
 
 /*
- * The title, the description and buttons under it on the left, and a strip of the next section
- * (the red band) shows below, so the page plainly goes on.
+ * The copy, centred in the first screen minus the header. A strip of the next section (the red
+ * band) shows below, so the page plainly goes on.
  */
 .hero-home {
   display: flex;
   align-items: center;
   min-height: clamp(520px, calc(100svh - 72px - 56px), 900px);
-  padding: clamp(40px, 7vh, 88px) 0;
+  padding: clamp(48px, 8vh, 96px) 0;
 }
 
 .hero-home .container {
   width: 100%;
 }
 
-/*
- * The home title is the whole first screen, so it is larger than other page titles (the size the
- * owner chose on the live site).
- */
-.hero.hero-home h1.heading {
-  max-width: none;
-  margin-bottom: clamp(24px, 5vh, 56px);
+/* The home title is the whole first screen, so it is larger than other page titles. */
+.hero-home h1.heading {
   font-size: clamp(min(2.9rem, 11.5vw), 9vw, 8rem);
 }
 
 /* Armenian: "մարքեթինգային" and "գործակալություն" are the longest words; this keeps them inside. */
-:lang(hy) .hero.hero-home h1.heading {
+:lang(hy) .hero-home h1.heading {
   font-size: clamp(min(2.9rem, 9.6vw), 8vw, 7.4rem);
 }
 
@@ -2440,34 +2435,11 @@ a.social-link:focus-visible {
   font-weight: 500;
 }
 
-/*
- * Phones: the first screen is the poster. The title at the top, as wide as the screen; the
- * description and buttons at the bottom, where the thumb is, above the call / WhatsApp bar
- * (mobile-bar.css, 12px from the edge and about 56px tall).
- */
+/* Phones: the copy from the top, at its own height, the red band right after it. */
 @media (max-width: 759px) {
   .hero-home {
-    align-items: stretch;
-    min-height: calc(100svh - 73px);
-    padding: 28px 0 96px;
-  }
-
-  .hero-home .container {
-    display: flex;
-  }
-
-  .hero-home .hero-text {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .hero-home .lead {
-    margin-top: auto;
-  }
-
-  .hero-home .btn-row {
-    margin-bottom: 0;
+    min-height: 0;
+    padding: 32px 0 56px;
   }
 }
 
