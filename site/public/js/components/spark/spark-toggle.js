@@ -1,6 +1,6 @@
 /**
- * The theme switch: one dot in the middle of the header, a flint stone. The logo's dot is the
- * other stone. Switching to light mode, the switch's stone flies to the logo and strikes its dot
+ * The theme switch: one dot just after the logo, a flint stone. The logo's dot is the other
+ * stone. Switching to light mode, the switch's stone flies to the logo and strikes its dot
  * (spark/stone-flight.js): sparks fly and the light spreads from where they touch, and the stone
  * flies back. Switching to dark mode the fire goes out: the stone glows like an ember, cools to
  * grey and gives off a wisp of smoke while the dark closes in on it.
@@ -10,7 +10,8 @@
  *
  * Everything moves with the Web Animations API (transform and opacity only: the ember is a
  * glowing layer over the stone that fades); the colours are CSS (css/components/spark-toggle.css).
- * Visitors who ask for less motion get an instant switch.
+ * Visitors who ask for less motion get an instant switch. A mouse over the switch shows the
+ * stone's path (aim-arc.js); a finger holds the switch to aim and lets go to throw (slingshot.js).
  */
 import { prefersReducedMotion } from '../../lib/animation.js'
 import { fromMarkup, h } from '../../lib/dom.js'
@@ -19,6 +20,7 @@ import { load, save } from '../../lib/storage.js'
 import { getTheme, setTheme } from '../../lib/theme.js'
 import { showAim } from './aim-arc.js'
 import { holdLook } from './held-look.js'
+import { addSlingshot } from './slingshot.js'
 import { throwSparks } from './sparks.js'
 import { prepareStrike } from './stone-flight.js'
 import { FIRST_TIP_STRIKE, strikeReaction } from './strike-play.js'
@@ -118,18 +120,15 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
   const stone = h('span', { class: 'spark-dot' }, ember)
   const halo = h('span', { class: 'spark-halo' })
   const smoke = fromMarkup(SMOKE_SVG)
-  const button = h(
-    'button',
-    { type: 'button', class: 'spark-toggle' },
-    h(
-      'span',
-      { class: 'spark-dots', 'aria-hidden': 'true' },
-      stone,
-      h('span', { class: 'spark-shadow' }),
-      halo,
-      smoke,
-    ),
+  const dots = h(
+    'span',
+    { class: 'spark-dots', 'aria-hidden': 'true' },
+    stone,
+    h('span', { class: 'spark-shadow' }),
+    halo,
+    smoke,
   )
+  const button = h('button', { type: 'button', class: 'spark-toggle' }, dots)
   const tip = h('span', { class: 'spark-tip', 'aria-hidden': 'true' }, ui('trust', 'themeTooltip'))
   // Its lines when someone keeps switching ("One more time?").
   const saying = h('span', { class: 'spark-saying', 'aria-hidden': 'true' })
@@ -341,7 +340,7 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
     introTimer = setTimeout(playIntro, INTRO.delayMs)
   }
 
-  /* ---------- aiming (mouse over the switch) and the idle glint ---------- */
+  /* ---------- aiming (a mouse over the switch, or a finger) and the idle glint ---------- */
 
   let hideAim = () => {}
   /*
@@ -400,6 +399,11 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
   button.addEventListener('click', onClick)
   button.addEventListener('pointerenter', startAiming)
   button.addEventListener('pointerleave', stopAiming)
+  addSlingshot(button, dots, {
+    canAim: () => Boolean(logoDot) && !busy && !flying,
+    aim: () => showAim(stone, logoDot, { peakY: throwPeak() }),
+    release: onClick,
+  })
   updateLabel()
   return {
     // The texts sit beside the button, not in it, so they are not read as part of its name.

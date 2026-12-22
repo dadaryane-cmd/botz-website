@@ -1679,6 +1679,9 @@ h1.heading {
   color: inherit;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  /* Held to aim (spark/slingshot.js): no text selection or phone callout. */
+  -webkit-touch-callout: none;
+  user-select: none;
 }
 
 .spark-dots {
