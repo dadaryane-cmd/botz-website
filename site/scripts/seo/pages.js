@@ -32,8 +32,9 @@ export function publishedPages({ pages, posts }) {
   ]
 }
 
-/** A page's name as the menu shows it ("Pricing"), else null. */
+/** A page's name as the menu shows it ("Pricing"; the home page has its own), else null. */
 function menuName(navigation, key, language) {
+  if (key === HOME_PAGE) return inLanguage(navigation.home, language)
   const links = navigation.header.flatMap((item) => [item, ...(item.children ?? [])])
   const link = links.find((candidate) => candidate.href === pageFile(key))
   return link ? inLanguage(link.label, language) : null

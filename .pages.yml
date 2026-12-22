@@ -1630,6 +1630,10 @@ content:
     path: site/public/content/navigation.json
     format: json
     fields:
+      - name: home
+        label: Name of the home page
+        component: line
+        description: "In the breadcrumbs search engines show (\"Home › Pricing\"); the logo leads home."
       - name: header
         label: Menu
         type: object

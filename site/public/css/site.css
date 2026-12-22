@@ -1048,11 +1048,31 @@ h1.heading {
   display: none;
 }
 
+/*
+ * Wide screens: the pages in the middle, the things to act on at the right. The logo and the
+ * tools take equal columns, so the pages sit in the header's middle; where the tools need more
+ * room than their half, the pages give way a little to the left.
+ */
+@media (min-width: 1120px) {
+  .header-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .logo {
+    justify-self: start;
+  }
+
+  .header-tools {
+    justify-self: end;
+  }
+}
+
 .nav {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 16px;
-  margin-left: auto;
 }
 
 .nav ul {
@@ -1074,7 +1094,7 @@ h1.heading {
 /* Menu items and the button stay on one line; the breakpoint below leaves them room. */
 .nav-links > li > a,
 .nav-group-toggle,
-.nav > .btn {
+.header-tools > .btn {
   white-space: nowrap;
 }
 
@@ -1173,7 +1193,7 @@ h1.heading {
   }
 }
 
-/* Languages and call / WhatsApp inside the menu are for phones only. */
+/* Languages, the offer and call / WhatsApp inside the menu are for phones only. */
 .nav-extras {
   display: none;
 }
@@ -1182,6 +1202,11 @@ h1.heading {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+/* The offer last before the lamp: the one red button, at the end. */
+.header-tools > .btn {
+  margin-left: 8px;
 }
 
 /*
@@ -1375,7 +1400,7 @@ h1.heading {
 
 /*
  * Below 1120px (header.js WIDE_NAV_MIN_PX) a full-screen menu behind ☰. The full header (logo,
- * menu, WhatsApp, the offer, language, lamp) needs about 1110px in the longest language
+ * menu, WhatsApp, language, the offer, lamp) needs about 1080px in the longest language
  * (Armenian) to stay on one line with the logo at full size.
  */
 @media (max-width: 1119px) {
@@ -1387,8 +1412,12 @@ h1.heading {
     margin-left: auto;
   }
 
-  /* The header keeps logo, lamp and ☰; the languages move into the menu, WhatsApp to the bar. */
+  /*
+   * The header keeps logo, lamp and ☰; the languages and the offer move into the menu, WhatsApp
+   * to the bar.
+   */
   .header-tools > .language-menu,
+  .header-tools > .btn,
   .header-whatsapp {
     display: none;
   }
@@ -1402,6 +1431,8 @@ h1.heading {
     bottom: 0;
     display: none;
     flex-direction: column;
+    /* From the top: centred (as on wide screens), a long menu would spill above it, out of reach. */
+    justify-content: flex-start;
     align-items: stretch;
     padding: 8px var(--gutter) calc(24px + env(safe-area-inset-bottom));
     overflow-y: auto;
@@ -1525,8 +1556,7 @@ h1.heading {
 
   /*
    * Everything to act on sits together at the bottom, within the thumb's reach: the languages,
-   * the offer, then call and WhatsApp. (The offer comes before the languages in the page, for
-   * wide screens; `order` places it here.)
+   * the offer, then call and WhatsApp.
    */
   .nav-extras {
     display: contents;
@@ -1541,7 +1571,7 @@ h1.heading {
   }
 
   /* Full size here, as the call and WhatsApp buttons under it (the header's is small). */
-  .nav > .btn {
+  .nav-extras > .btn {
     order: 2;
     min-height: 48px;
     margin-top: 16px;
