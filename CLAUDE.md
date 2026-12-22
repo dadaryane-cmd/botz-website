@@ -71,7 +71,7 @@ title, description and Markdown body in all three languages. The Markdown is par
 ## Deployment
 
 Pushing to `main` publishes the site to GitHub Pages
-(https://dadaryane-cmd.github.io/botz-website/) via `.github/workflows/pages.yml`, which runs
+(https://botz.am/, a domain registered at name.am) via `.github/workflows/pages.yml`, which runs
 `npm run build` in `site/`: it copies `public/` to `dist/` (git-ignored) and writes every page and
 published article (from `post.html`) at its address in each language (`ru/o-nas/index.html`), with
 the `<base href>` and the search-engine tags (title, description, canonical, hreflang, Open Graph,
@@ -88,5 +88,5 @@ after the page is idle.
 
 **Preview before going live:** when the owner wants to try a change first, make it on the
 `preview` branch (branched from `main`), not on `main`. Pushing it publishes the site from that
-branch at https://dadaryane-cmd.github.io/botz-website/preview/ (pages marked noindex), and the live
+branch at https://botz.am/preview/ (pages marked noindex), and the live
 site stays as it is. When the owner approves, merge `preview` into `main` and delete the branch.

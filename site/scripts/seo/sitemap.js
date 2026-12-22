@@ -39,8 +39,8 @@ export function sitemapXml(siteUrl, routes, pages) {
 
 /**
  * Everything may be crawled except the preview copy; the sitemap's address. Search engines read
- * robots.txt only at the root of a domain, so this one counts once the site has its own domain
- * (on dadaryane-cmd.github.io/botz-website/ the sitemap is given to Search Console instead).
+ * robots.txt only at the root of a domain, so it counts only while the site's address is a
+ * domain's root (as botz.am is).
  */
 export function robotsTxt(siteUrl) {
   const root = new URL(siteUrl).pathname
