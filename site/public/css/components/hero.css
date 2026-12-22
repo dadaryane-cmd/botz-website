@@ -13,7 +13,7 @@
   /* On the narrowest phones a little smaller, so the longest words fit on the screen. */
   font-size: clamp(min(2.9rem, 11.5vw), 8vw, 6.5rem);
   font-weight: 800;
-  line-height: 0.95;
+  line-height: var(--title-leading);
 }
 
 /* Armenian titles' longest words ("ծառայություններ") are 8.45 times the font size wide. */
@@ -58,15 +58,14 @@
  * The title's longest line spans the width: "Digital Marketing" is 7.58 times the font size wide,
  * "գործակալություն" 8.30 and "маркетинговое" 7.08 (measured in Mardoto Black; the measures below
  * leave 2% to spare). On a short screen it stays small enough that the buttons are still on the
- * first screen: its three lines take 2.85 times the font size, the rest about 380px. (`.hero`
- * twice: this wins over the other titles' sizes, Armenian ones included.)
+ * first screen: its three lines take three line heights, the rest about 380px. (`.hero` twice:
+ * this wins over the other titles' sizes, Armenian ones included.)
  */
 .hero.hero-home h1.heading {
   --title-measure: 7.75;
   max-width: none;
   margin-bottom: clamp(24px, 5vh, 56px);
-  font-size: min(100cqi / var(--title-measure), (100svh - 380px) / 2.85);
-  line-height: 0.92;
+  font-size: min(100cqi / var(--title-measure), (100svh - 380px) / (3 * var(--title-leading)));
 }
 
 :lang(hy) .hero-home h1.heading {
