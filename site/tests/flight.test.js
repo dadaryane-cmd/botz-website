@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { arcPoints, strikeFlight } from '../public/js/components/spark/flight.js'
+import { arcPoints, flightFrames, strikeFlight } from '../public/js/components/spark/flight.js'
 
 const radii = { flyer: 5, stone: 5 }
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-9, `${actual}`)
@@ -62,5 +62,35 @@ describe('arc points', () => {
   it('curves above the straight line between start and stop', () => {
     const points = arcPoints({ x: 100, y: 0 }, { x: 50, y: -12 }, 4)
     for (const point of points.slice(1, -1)) assert.ok(point.y < 0)
+  })
+})
+
+describe('flight frames', () => {
+  const straight = arcPoints({ x: 100, y: 0 }, { x: 50, y: 0 }, 4)
+
+  it('points the stone the way it flies', () => {
+    for (const frame of flightFrames(straight)) assert.equal(frame.angle, 0)
+    const back = flightFrames([...straight].reverse())
+    for (const frame of back) assert.equal(Math.abs(frame.angle), 180)
+  })
+
+  it('stretches most where it is fastest: into the strike, or halfway home', () => {
+    const throwFrames = flightFrames(straight, { maxStretch: 1.3 })
+    assert.equal(throwFrames[0].stretch, 1)
+    near(throwFrames.at(-1).stretch, 1.3)
+    assert.ok(throwFrames[2].stretch < throwFrames[3].stretch)
+
+    const homeFrames = flightFrames(straight, { maxStretch: 1.2, speed: 'middle' })
+    near(homeFrames[0].stretch, 1)
+    near(homeFrames[2].stretch, 1.2)
+    near(homeFrames[4].stretch, 1)
+  })
+
+  it('keeps the points it was given', () => {
+    const frames = flightFrames(straight)
+    assert.deepEqual(
+      frames.map(({ x, y }) => ({ x, y })),
+      straight,
+    )
   })
 })

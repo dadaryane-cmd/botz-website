@@ -1761,20 +1761,12 @@ h2.heading::before {
 }
 
 /*
- * ---- what flies outside the switch: the stone on its way to the logo and the sparks, in one
- * layer over the whole page (spark/stone-layer.js; the theme's reveal keeps it live:
- * css/base/theme-transition.css) ----
+ * ---- what flies outside the switch: the stone on its way to the logo and the sparks, in the
+ * live layer over the whole page (lib/live-layer.js, css/base/theme-transition.css) ----
  */
 
-.stone-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-}
-
 /* The flying copy of the stone, placed and sized from JS; its place in the switch stays empty. */
-.stone-layer > .spark-dot {
+.live-layer > .spark-dot {
   position: absolute;
 }
 
@@ -1804,20 +1796,19 @@ h2.heading::before {
   );
 }
 
-/* A streak whose bright head (right end) leads: it is turned about the head towards its path. */
+/*
+ * A streak whose bright head (right end) leads: it is turned about the head towards its path.
+ * Drawn in its colour (currentColor), which JS cools from white-hot to red as it flies.
+ */
 .spark {
   position: absolute;
   top: -1.25px;
   right: 0;
   height: 2.5px;
   border-radius: 1.25px;
-  background: linear-gradient(
-    to right,
-    rgb(242 106 15 / 0),
-    var(--spark-warm) 45%,
-    var(--spark-hot)
-  );
-  box-shadow: 0 0 4px var(--spark-glow);
+  color: var(--spark-hot);
+  background: linear-gradient(to right, transparent, currentColor 70%);
+  box-shadow: 0 0 4px currentColor;
   transform-origin: 100% 50%;
 }
 
@@ -4798,7 +4789,8 @@ a.social-link:focus-visible {
 
 /*
  * Theme change (js/lib/theme.js): a circle of the new theme spreading from the theme switch
- * (View Transitions API), or a short crossfade where that is not supported.
+ * (View Transitions API), or a short crossfade where that is not supported. The circle is a crisp
+ * clip, animated from JS; a glowing ring scaled along its edge (.theme-edge) makes it look soft.
  */
 
 ::view-transition-old(root),
@@ -4816,57 +4808,85 @@ html[data-vt='off']::view-transition-new(root) {
   z-index: 1;
 }
 
-/* Soft-edged reveal: a feathered radial mask whose radius (--vt-r) is animated from JavaScript. */
-@property --vt-r {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
+/*
+ * The edge of the spreading light: a ring, brightest at 88% of its radius (on the circle's
+ * edge), fading to nothing either side. Turning on, light glows ahead of the circle into the dark;
+ * turning off, a dusk shadow runs along the shrinking light.
+ */
+.theme-edge {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+  opacity: 0;
 }
 
-html[data-vt='on'][data-vt-soft]::view-transition-new(root),
-html[data-vt='off'][data-vt-soft]::view-transition-old(root) {
-  --vt-mask: radial-gradient(
-    circle at var(--vt-x) var(--vt-y),
-    #000 calc(var(--vt-r) - var(--vt-feather)),
-    rgb(0 0 0 / 0.55) calc(var(--vt-r) - var(--vt-feather) * 0.45),
-    transparent var(--vt-r)
+.theme-edge.is-on {
+  background: radial-gradient(
+    closest-side,
+    rgb(255 255 255 / 0) 70%,
+    rgb(255 250 240 / 0.85) 88%,
+    rgb(255 255 255 / 0) 100%
   );
-  mask-image: var(--vt-mask);
 }
 
-/* The page being covered stays fully visible until the animation takes over. */
-html[data-vt='off'][data-vt-soft]::view-transition-old(root) {
-  --vt-r: 400vmax;
+.theme-edge.is-off {
+  background: radial-gradient(
+    closest-side,
+    rgb(20 22 24 / 0) 72%,
+    rgb(30 34 37 / 0.85) 88%,
+    rgb(20 22 24 / 0) 100%
+  );
 }
 
 /*
- * The switch and the layer of what flies outside it (its stone on the way to the logo, the
- * sparks) get live layers of their own, so they keep moving during the reveal. The flying
- * layer covers the page and never moves itself.
+ * What moves while the theme changes, over the whole page (js/lib/live-layer.js). Cut to the
+ * screen: shown live during the reveal, anything spilling past it (the glowing edge grows far
+ * beyond) would make the browser fit its picture differently and the edge run ahead.
+ */
+.live-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/*
+ * The switch, the logo's dot (struck by the switch's stone when the light comes on) and the live
+ * layer (the flying stone, the sparks, the glowing edge) are shown live during the reveal, so
+ * they keep moving while the page is a snapshot. The live layer covers the page and never moves
+ * itself.
  */
 html[data-vt] .spark-toggle {
   view-transition-name: theme-switch;
 }
 
-html[data-vt] .stone-layer {
-  view-transition-name: theme-stone;
+html[data-vt='on'] .logo-dot {
+  view-transition-name: theme-logo-dot;
+}
+
+html[data-vt] .live-layer {
+  view-transition-name: theme-live;
 }
 
 ::view-transition-group(theme-switch),
 ::view-transition-new(theme-switch),
-::view-transition-group(theme-stone),
-::view-transition-new(theme-stone) {
+::view-transition-group(theme-logo-dot),
+::view-transition-new(theme-logo-dot),
+::view-transition-group(theme-live),
+::view-transition-new(theme-live) {
   animation: none;
 }
 
 ::view-transition-old(theme-switch),
-::view-transition-old(theme-stone) {
+::view-transition-old(theme-logo-dot),
+::view-transition-old(theme-live) {
   display: none;
 }
 
 /* Snapshots must show final colours, not mid-transition ones (the live switch keeps its own). */
 html[data-vt],
-html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-layer *) {
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .live-layer *) {
   transition: none !important;
 }
 
@@ -4876,9 +4896,9 @@ html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-layer *) {
  * those animations for the moment of the reveal lets it reuse one picture; only the switch, its
  * flying stone and the sparks keep moving.
  */
-html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-layer *),
-html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-layer *)::before,
-html[data-vt] *:not(.spark-toggle, .spark-toggle *, .stone-layer *)::after {
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .live-layer *),
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .live-layer *)::before,
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .live-layer *)::after {
   animation-play-state: paused !important;
 }
 

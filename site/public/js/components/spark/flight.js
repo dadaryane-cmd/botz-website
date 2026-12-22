@@ -56,3 +56,21 @@ export function arcPoints(stop, apex, count = 10) {
     return { x: pull * control.x + t * t * stop.x, y: pull * control.y + t * t * stop.y }
   })
 }
+
+/**
+ * How the stone looks at each point of its flight, like a drawn cartoon: it points the way it is
+ * heading (`angle`, degrees, 0 = right) and stretches along it with speed (`stretch`, 1 = round;
+ * it thins across as much, so it keeps its size). `speed` says where it is fastest: 'end' for a
+ * throw that speeds up into the strike, 'middle' for a flight that eases out and in.
+ */
+export function flightFrames(points, { maxStretch = 1.3, speed = 'end' } = {}) {
+  const last = points.length - 1
+  return points.map((point, i) => {
+    const before = points[Math.max(0, i - 1)]
+    const after = points[Math.min(last, i + 1)]
+    const angle = (Math.atan2(after.y - before.y, after.x - before.x) * 180) / Math.PI
+    const t = last === 0 ? 0 : i / last
+    const pace = speed === 'end' ? t * t : Math.sin(Math.PI * t)
+    return { ...point, angle, stretch: 1 + (maxStretch - 1) * pace }
+  })
+}

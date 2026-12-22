@@ -5,6 +5,9 @@
  * flies back. Switching to dark mode the fire goes out: the stone glows like an ember, cools to
  * grey and gives off a wisp of smoke while the dark closes in on it.
  *
+ * The page's picture for the theme change is taken on the click, before anything moves, so the
+ * moment it takes never stops the motion; the new theme spreads when the stones touch.
+ *
  * Everything moves with the Web Animations API (transform and opacity only: the ember is a
  * glowing layer over the stone that fades); the colours are CSS (css/components/spark-toggle.css).
  * Visitors who ask for less motion get an instant switch.
@@ -14,8 +17,9 @@ import { fromMarkup, h } from '../../lib/dom.js'
 import { ui } from '../../lib/i18n.js'
 import { load, save } from '../../lib/storage.js'
 import { getTheme, setTheme } from '../../lib/theme.js'
+import { holdLook } from './held-look.js'
 import { throwSparks } from './sparks.js'
-import { flyToStrike } from './stone-flight.js'
+import { prepareStrike } from './stone-flight.js'
 import { FIRST_TIP_STRIKE, strikeReaction } from './strike-play.js'
 import { showNextTip } from './tip-card.js'
 
@@ -28,7 +32,7 @@ const TIMING = {
   catchMs: 140,
   /** Without a flight, a new click is taken once the light has spread a little. */
   afterLightMs: 300,
-  /** The struck stone gives a little, and how far (px). */
+  /** Without a flight, the stone gives a little where it is, and how far (px). */
   knockMs: 320,
   knockPx: 4,
   /** The ember's glow, and when the dark starts closing in (at its brightest). */
@@ -42,6 +46,8 @@ const TIMING = {
   smokeStaggerMs: 180,
   sayingMs: 2600,
 }
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 /** More sparks on the strike that brings the first tip; a few on each tap of the intro. */
 const SPARK_COUNT = { usual: 14, celebration: 26, tap: 6 }
@@ -127,55 +133,68 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
     return { x: box.left + box.width / 2, y: box.top + box.height / 2 }
   }
 
-  /** `element` (the struck stone) gives a little the way it was hit, and comes back. */
-  function knock(element, direction) {
-    const shift = `translate(${direction.x * TIMING.knockPx}px, ${direction.y * TIMING.knockPx}px)`
-    element.animate([{ offset: 0.3, transform: shift }], {
-      duration: TIMING.knockMs,
-      easing: 'ease-out',
+  /** Sparks bounce off the header's bottom edge. */
+  const sparksAt = (count, point) =>
+    throwSparks(count, point, {
+      floorY: button.closest('.site-header')?.getBoundingClientRect().bottom,
     })
-  }
-
-  /** The stones touch at `point`: the sparks, and a moment later the light catches from there. */
-  function ignite(point, sparkCount) {
-    throwSparks(sparkCount, point)
-    setTimeout(() => {
-      setTheme('light', { origin: point })
-      afterSwitch('light')
-    }, TIMING.catchMs)
-  }
 
   /**
-   * Dark → light: the stone flies to the logo and strikes its dot. If it cannot (on its way back
-   * from the intro, or the logo is not shown), it sparks where it is.
+   * Dark → light: the stone flies to the logo and strikes its dot; the light spreads from where
+   * they touch. If it cannot (on its way back from the intro, or the logo is not shown), it
+   * sparks where it is.
    */
   function strike() {
     busy = true
     const sparkCount =
       strikes + 1 === FIRST_TIP_STRIKE ? SPARK_COUNT.celebration : SPARK_COUNT.usual
-    // `onTouch` is called once the stone arrives, long after `flight` is set.
-    const flight =
-      logoDot && !flying
-        ? flyToStrike(stone, logoDot, {
-            onTouch: (_index, point) => {
-              knock(logoDot, flight.direction)
-              ignite(point, sparkCount)
-            },
-          })
-        : null
-    if (!flight) {
-      knock(stone, { x: 0, y: 1 })
-      ignite(stoneCentre(), sparkCount)
-      setTimeout(() => {
-        busy = false
-      }, TIMING.catchMs + TIMING.afterLightMs)
+    const plan = logoDot && !flying ? prepareStrike(stone, logoDot) : null
+    if (!plan) {
+      strikeInPlace(sparkCount)
       return
     }
     flying = true
-    // A new click is taken once the stone is back in the switch.
-    flight.finished.then(() => {
-      flying = false
+    // Shown live during the change, the logo's dot keeps its night colour until the light comes.
+    const releaseDot = holdLook(logoDot)
+    const ready = setTheme('light', {
+      origin: plan.origin,
+      startWhen: () =>
+        plan.touched
+          .then(() => wait(TIMING.catchMs))
+          .then(() => {
+            releaseDot()
+            afterSwitch('light')
+          }),
+    })
+    plan
+      .fly({ launchWhen: ready, onTouch: (_index, point) => sparksAt(sparkCount, point) })
+      // A new click is taken once the stone is back in the switch.
+      .then(() => {
+        flying = false
+        busy = false
+      })
+  }
+
+  function strikeInPlace(sparkCount) {
+    const point = stoneCentre()
+    const ready = setTheme('light', {
+      origin: point,
+      startWhen: () => wait(TIMING.catchMs).then(() => afterSwitch('light')),
+    })
+    ready.then(() => {
+      knock(stone)
+      sparksAt(sparkCount, point)
+    })
+    setTimeout(() => {
       busy = false
+    }, TIMING.catchMs + TIMING.afterLightMs)
+  }
+
+  /** Struck where it is, the stone gives a little downwards and comes back. */
+  function knock(element) {
+    element.animate([{ offset: 0.3, transform: `translateY(${TIMING.knockPx}px)` }], {
+      duration: TIMING.knockMs,
+      easing: 'ease-out',
     })
   }
 
@@ -186,23 +205,31 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
   function emberOut() {
     busy = true
     const origin = stoneCentre() // measured before anything moves
-    ember.animate(EMBER_FRAMES, { duration: TIMING.emberMs, easing: 'linear' })
-    setTimeout(() => {
-      busy = false
-    }, TIMING.emberLockMs)
-    halo.animate(HALO_FRAMES, { duration: TIMING.emberMs * 0.9, easing: 'ease-out' })
-    smoke.querySelectorAll('path').forEach((wisp, i) => {
-      wisp.animate(SMOKE_FRAMES, {
-        duration: TIMING.smokeMs,
-        delay: TIMING.smokeAfterMs + i * TIMING.smokeStaggerMs,
-        easing: 'ease-out',
-        fill: 'backwards',
-      })
+    // Shown live during the change, the stone stays lit until the dark comes (under the ember).
+    const releaseStone = holdLook(stone)
+    const ready = setTheme('dark', {
+      origin,
+      startWhen: () =>
+        wait(TIMING.darkAfterMs).then(() => {
+          releaseStone()
+          afterSwitch('dark')
+        }),
     })
-    setTimeout(() => {
-      setTheme('dark', { origin })
-      afterSwitch('dark')
-    }, TIMING.darkAfterMs)
+    ready.then(() => {
+      ember.animate(EMBER_FRAMES, { duration: TIMING.emberMs, easing: 'linear' })
+      halo.animate(HALO_FRAMES, { duration: TIMING.emberMs * 0.9, easing: 'ease-out' })
+      smoke.querySelectorAll('path').forEach((wisp, i) => {
+        wisp.animate(SMOKE_FRAMES, {
+          duration: TIMING.smokeMs,
+          delay: TIMING.smokeAfterMs + i * TIMING.smokeStaggerMs,
+          easing: 'ease-out',
+          fill: 'backwards',
+        })
+      })
+      setTimeout(() => {
+        busy = false
+      }, TIMING.emberLockMs)
+    })
   }
 
   function toggle() {
@@ -259,19 +286,17 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
   /** The stone taps the logo's dot twice, a few sparks each time; the theme stays. */
   function tapTwice() {
     if (!logoDot || busy || flying) return
-    // `onTouch` is called once the stone arrives, long after `flight` is set.
-    const flight = flyToStrike(stone, logoDot, {
-      touches: INTRO.touches,
-      onTouch: (_index, point) => {
-        knock(logoDot, flight.direction)
-        throwSparks(SPARK_COUNT.tap, point)
-      },
-    })
-    if (!flight) return
+    const plan = prepareStrike(stone, logoDot)
+    if (!plan) return
     flying = true
-    flight.finished.then(() => {
-      flying = false
-    })
+    plan
+      .fly({
+        touches: INTRO.touches,
+        onTouch: (_index, point) => sparksAt(SPARK_COUNT.tap, point),
+      })
+      .then(() => {
+        flying = false
+      })
   }
 
   function playIntro() {

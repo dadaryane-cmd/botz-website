@@ -130,20 +130,12 @@
 }
 
 /*
- * ---- what flies outside the switch: the stone on its way to the logo and the sparks, in one
- * layer over the whole page (spark/stone-layer.js; the theme's reveal keeps it live:
- * css/base/theme-transition.css) ----
+ * ---- what flies outside the switch: the stone on its way to the logo and the sparks, in the
+ * live layer over the whole page (lib/live-layer.js, css/base/theme-transition.css) ----
  */
 
-.stone-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-}
-
 /* The flying copy of the stone, placed and sized from JS; its place in the switch stays empty. */
-.stone-layer > .spark-dot {
+.live-layer > .spark-dot {
   position: absolute;
 }
 
@@ -173,20 +165,19 @@
   );
 }
 
-/* A streak whose bright head (right end) leads: it is turned about the head towards its path. */
+/*
+ * A streak whose bright head (right end) leads: it is turned about the head towards its path.
+ * Drawn in its colour (currentColor), which JS cools from white-hot to red as it flies.
+ */
 .spark {
   position: absolute;
   top: -1.25px;
   right: 0;
   height: 2.5px;
   border-radius: 1.25px;
-  background: linear-gradient(
-    to right,
-    rgb(242 106 15 / 0),
-    var(--spark-warm) 45%,
-    var(--spark-hot)
-  );
-  box-shadow: 0 0 4px var(--spark-glow);
+  color: var(--spark-hot);
+  background: linear-gradient(to right, transparent, currentColor 70%);
+  box-shadow: 0 0 4px currentColor;
   transform-origin: 100% 50%;
 }
 

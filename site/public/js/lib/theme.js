@@ -3,6 +3,8 @@
  * choice, else light, the brand's red on white); a choice made with the switch is saved and wins
  * from then on.
  */
+import { h } from './dom.js'
+import { liveLayer } from './live-layer.js'
 import { save } from './storage.js'
 
 const root = document.documentElement
@@ -11,9 +13,13 @@ const REVEAL = {
   onMs: 800,
   offMs: 700,
   easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
-  /** Soft edge of the reveal circle, as a share of its radius, capped in px. */
-  feather: 0.32,
-  featherMax: 360,
+  /*
+   * The glowing edge: a ring drawn once at EDGE_SIZE px and scaled with the circle (a scaled
+   * picture costs the graphics card nothing, where a soft mask would be redrawn every frame).
+   * Its brightest line sits at this share of its radius, on the circle's edge.
+   */
+  edgeSize: 200,
+  edgePeak: 0.88,
   /** Crossfade used where View Transitions are not supported. */
   fadeMs: 300,
 }
@@ -39,8 +45,13 @@ export const isThemeChanging = () => 'vt' in root.dataset
 /**
  * Switch to `theme`. With `origin` ({ x, y } in viewport px) the new theme spreads from that point
  * as a circle (View Transitions API); otherwise, or where unsupported, colours crossfade.
+ *
+ * The browser takes a picture of the page first, which can hold the screen still for a moment.
+ * So that this never stops something moving, take it before the motion starts: the returned
+ * promise says the picture is taken, and the new theme spreads once `startWhen()` (called then)
+ * resolves. Meanwhile the old page shows; what moves belongs in the live layer (lib/live-layer.js).
  */
-export function setTheme(theme, { origin, animate = true } = {}) {
+export function setTheme(theme, { origin, animate = true, startWhen = () => {} } = {}) {
   const commit = () => {
     root.dataset.theme = theme
     save('theme', theme)
@@ -48,11 +59,21 @@ export function setTheme(theme, { origin, animate = true } = {}) {
   }
   if (!animate) {
     commit()
-  } else if (document.startViewTransition && origin) {
-    revealFrom(origin, theme === 'light', commit)
-  } else {
-    crossfade(commit)
+    return Promise.resolve()
   }
+  if (document.startViewTransition && origin) {
+    return revealFrom(origin, theme === 'light', commit, startWhen)
+  }
+  whenToStart(startWhen).then(() => crossfade(commit))
+  return Promise.resolve()
+}
+
+/** `startWhen()`, but never later than START_LIMIT_MS: the page must not stay half switched. */
+const START_LIMIT_MS = 3000
+
+function whenToStart(startWhen) {
+  const limit = new Promise((resolve) => setTimeout(resolve, START_LIMIT_MS))
+  return Promise.race([Promise.resolve(startWhen()), limit]).catch(() => {})
 }
 
 function crossfade(commit) {
@@ -61,46 +82,61 @@ function crossfade(commit) {
   setTimeout(() => root.classList.remove('theme-fade'), REVEAL.fadeMs + 50)
 }
 
-/** Light grows out of the origin when turning on; darkness closes into it when turning off. */
-function revealFrom({ x, y }, turningOn, commit) {
+/**
+ * Light grows out of the origin when turning on; darkness closes into it when turning off. The
+ * circle is a crisp clip; the glowing ring along its edge gives it a soft look.
+ */
+function revealFrom({ x, y }, turningOn, commit, startWhen) {
   const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
-  const feather = Math.round(Math.min(REVEAL.featherMax, radius * REVEAL.feather))
-  // A soft edge needs an animatable custom property (@property); otherwise use a crisp clip-path.
-  const soft = 'registerProperty' in CSS
+  // Big enough that the edge's glow has left the screen at the end.
+  const reach = radius / REVEAL.edgePeak + REVEAL.edgeSize
+  const edge = h('span', {
+    class: `theme-edge ${turningOn ? 'is-on' : 'is-off'}`,
+    style: `left: ${x}px; top: ${y}px; width: ${REVEAL.edgeSize}px; height: ${REVEAL.edgeSize}px`,
+  })
+  liveLayer().append(edge)
 
   root.dataset.vt = turningOn ? 'on' : 'off'
-  if (soft) {
-    root.dataset.vtSoft = ''
-    root.style.setProperty('--vt-x', `${x}px`)
-    root.style.setProperty('--vt-y', `${y}px`)
-    root.style.setProperty('--vt-feather', `${feather}px`)
-  }
-
   const transition = document.startViewTransition(commit)
   latestTransition = transition
-  transition.ready
+  const ready = transition.ready
     .then(() => {
       const options = {
         duration: turningOn ? REVEAL.onMs : REVEAL.offMs,
         easing: REVEAL.easing,
         fill: 'both',
-        pseudoElement: turningOn ? '::view-transition-new(root)' : '::view-transition-old(root)',
       }
-      const [small, large] = soft
-        ? ['0px', `${radius + feather}px`]
-        : [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]
-      const frames = turningOn ? [small, large] : [large, small]
-      root.animate(soft ? { '--vt-r': frames } : { clipPath: frames }, options)
+      const [small, large] = [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`]
+      const circle = root.animate(
+        { clipPath: turningOn ? [small, large] : [large, small] },
+        {
+          ...options,
+          pseudoElement: turningOn ? '::view-transition-new(root)' : '::view-transition-old(root)',
+        },
+      )
+      // The ring grows (or shrinks) with the circle and fades once it has done its work.
+      const scale = reach / ((REVEAL.edgeSize / 2) * REVEAL.edgePeak)
+      const [none, full] = ['scale(0)', `scale(${scale})`]
+      edge.animate(
+        [
+          { transform: turningOn ? none : full, opacity: 1 },
+          { opacity: 1, offset: turningOn ? 0.6 : 0.75 },
+          { transform: turningOn ? full : none, opacity: 0 },
+        ],
+        options,
+      )
+      // Held at its first frame (the old page) until it is time; the transition waits for it.
+      const animations = [circle, ...edge.getAnimations()]
+      animations.forEach((animation) => animation.pause())
+      whenToStart(startWhen).then(() => animations.forEach((animation) => animation.play()))
     })
     // The browser may skip the transition (e.g. the tab is hidden); the theme still changes.
     .catch(() => {})
   transition.finished.finally(() => {
-    // A quick second pull starts a new transition and cuts this one short: leave its state be.
+    edge.remove()
+    // A quick second switch starts a new transition and cuts this one short: leave its state be.
     if (transition !== latestTransition) return
     delete root.dataset.vt
-    delete root.dataset.vtSoft
-    for (const property of ['--vt-x', '--vt-y', '--vt-feather']) {
-      root.style.removeProperty(property)
-    }
   })
+  return ready
 }

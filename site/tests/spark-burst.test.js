@@ -21,26 +21,45 @@ describe('spark burst', () => {
     assert.deepEqual(sparkTrails(5, seeded(7)), sparkTrails(5, seeded(7)))
   })
 
-  it('keeps the lowest values at the start of every range', () => {
+  it('starts every spark at the strike, heading the way it was thrown, at full speed', () => {
     const [spark] = sparkTrails(1, () => 0)
-    assert.deepEqual(spark, { angle: -25, x: 22, y: -4, length: 8, duration: 450, delay: 0 })
+    assert.deepEqual(spark.points[0], { x: 0, y: 0, angle: -160, pace: 1 })
+    assert.equal(spark.points.length, 13)
+    assert.deepEqual(
+      { length: spark.length, duration: spark.duration, delay: spark.delay },
+      { length: 8, duration: 450, delay: 0 },
+    )
   })
 
-  it('keeps every spark near the switch, within its ranges', () => {
+  it('pulls every spark down: it ends lower than the highest point of its flight', () => {
+    for (const spark of sparkTrails(100, seeded(42))) {
+      const highest = Math.min(...spark.points.map((point) => point.y))
+      assert.ok(spark.points.at(-1).y > highest)
+    }
+  })
+
+  it('keeps sparks near the strike', () => {
     for (const spark of sparkTrails(200, seeded(42))) {
-      assert.ok(spark.angle >= -25 && spark.angle <= 205)
-      assert.ok(Math.abs(spark.x) <= 70)
-      // At most 25° upwards; downwards the flight plus the drop.
-      assert.ok(spark.y >= -24 && spark.y <= 92)
-      assert.ok(spark.length >= 8 && spark.length <= 18)
+      for (const point of spark.points) {
+        assert.ok(Math.abs(point.x) <= 95)
+        assert.ok(point.y >= -60 && point.y <= 140)
+      }
+      assert.ok(spark.length >= 8 && spark.length <= 16)
       assert.ok(spark.duration >= 450 && spark.duration <= 800)
       assert.ok(spark.delay >= 0 && spark.delay <= 60)
     }
   })
 
-  it('throws most sparks downwards, the way the striking dot moves', () => {
-    const sparks = sparkTrails(200, seeded(3))
-    const falling = sparks.filter((spark) => spark.y > 0).length
-    assert.ok(falling > sparks.length * 0.7)
+  it('bounces sparks off the floor and never lets them through it', () => {
+    const sparks = sparkTrails(100, seeded(3), { floor: 30 })
+    assert.ok(sparks.some((spark) => spark.bounced))
+    for (const spark of sparks) {
+      for (const point of spark.points) assert.ok(point.y <= 30)
+    }
+  })
+
+  it('lets sparks fall freely without a floor', () => {
+    const sparks = sparkTrails(100, seeded(3))
+    assert.ok(sparks.every((spark) => !spark.bounced))
   })
 })
