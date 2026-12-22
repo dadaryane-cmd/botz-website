@@ -1,7 +1,6 @@
 /*
- * Theme change (js/lib/theme.js): a circle of the new theme spreading from the theme switch
- * (View Transitions API), or a short crossfade where that is not supported. The circle is a crisp
- * clip, animated from JS; a glowing ring scaled along its edge (.theme-edge) makes it look soft.
+ * Theme change (js/lib/theme.js): a crisp circle of the new theme spreading from the theme switch
+ * (View Transitions API, animated from JS), or a short crossfade where that is not supported.
  */
 
 ::view-transition-old(root),
@@ -20,39 +19,9 @@ html[data-vt='off']::view-transition-new(root) {
 }
 
 /*
- * The edge of the spreading light: a ring, brightest at 88% of its radius (on the circle's
- * edge), fading to nothing either side. Turning on, light glows ahead of the circle into the dark;
- * turning off, a dusk shadow runs along the shrinking light.
- */
-.theme-edge {
-  position: absolute;
-  translate: -50% -50%;
-  border-radius: 50%;
-  opacity: 0;
-}
-
-.theme-edge.is-on {
-  background: radial-gradient(
-    closest-side,
-    rgb(255 255 255 / 0) 70%,
-    rgb(255 250 240 / 0.85) 88%,
-    rgb(255 255 255 / 0) 100%
-  );
-}
-
-.theme-edge.is-off {
-  background: radial-gradient(
-    closest-side,
-    rgb(20 22 24 / 0) 72%,
-    rgb(30 34 37 / 0.85) 88%,
-    rgb(20 22 24 / 0) 100%
-  );
-}
-
-/*
  * What moves while the theme changes, over the whole page (js/lib/live-layer.js). Cut to the
- * screen: shown live during the reveal, anything spilling past it (the glowing edge grows far
- * beyond) would make the browser fit its picture differently and the edge run ahead.
+ * screen: shown live during the reveal, anything spilling past it would make the browser fit its
+ * picture differently.
  */
 .live-layer {
   position: fixed;
@@ -64,7 +33,7 @@ html[data-vt='off']::view-transition-new(root) {
 
 /*
  * The switch, the logo's dot (struck by the switch's stone when the light comes on) and the live
- * layer (the flying stone, the sparks, the glowing edge) are shown live during the reveal, so
+ * layer (the flying stone, the sparks) are shown live during the reveal, so
  * they keep moving while the page is a snapshot. The live layer covers the page and never moves
  * itself.
  */

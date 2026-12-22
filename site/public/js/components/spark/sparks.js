@@ -1,17 +1,18 @@
 /**
- * A strike's flash and spray of sparks at a point on the screen (viewport px), drawn in the live
- * layer (lib/live-layer.js). The sparks fly in falling curves (spark-burst.js), bounce off the
- * header's bottom edge, and cool as they go: white-hot, yellow, orange, a dull red. Each burst
- * removes itself when done. Callers check for reduced motion first.
+ * A strike's ring and spray of sparks at a point on the screen (viewport px), drawn in the live
+ * layer (lib/live-layer.js). Flat and sharp like the logo, never soft glows: a thin ring opens
+ * from the point, and short streaks fly in falling curves (spark-burst.js), bounce off the
+ * header's bottom edge and cool as they go: white-hot, yellow, orange, red. Each burst removes
+ * itself when done. Callers check for reduced motion first.
  */
 import { h } from '../../lib/dom.js'
 import { liveLayer } from '../../lib/live-layer.js'
 import { sparkTrails } from './spark-burst.js'
 
-const FLASH_MS = 380
+const RING_MS = 320
 
 /** The colours a spark cools through, evenly over its life (the streak is drawn in its colour). */
-const COOLING = ['#fffbe8', '#ffe27a', '#ffad33', '#f26a0f', '#b3240d']
+const COOLING = ['#fff3c4', '#ffd23f', '#ff9a1f', '#e8461f', '#c42d22']
 
 /** It burns at full strength until this share of its life, then dims away. */
 const FADE_FROM = 0.65
@@ -21,7 +22,7 @@ const MIN_STREAK = 0.35
 
 /**
  * `floorY`: where sparks bounce (viewport px), e.g. the header's bottom edge. `flash`: false for
- * a spark or two with no flash (the stone's idle glint).
+ * a spark or two with no ring (the stone's idle glint).
  */
 export function throwSparks(count, point, { floorY, flash = true } = {}) {
   const burst = h('span', { class: 'spark-burst', style: `left: ${point.x}px; top: ${point.y}px` })
@@ -29,15 +30,15 @@ export function throwSparks(count, point, { floorY, flash = true } = {}) {
 
   const animations = []
   if (flash) {
-    const light = h('span', { class: 'spark-flash' })
-    burst.append(light)
+    const ring = h('span', { class: 'spark-ring' })
+    burst.append(ring)
     animations.push(
-      light.animate(
+      ring.animate(
         [
-          { transform: 'scale(0.2)', opacity: 1 },
-          { transform: 'scale(1.6)', opacity: 0 },
+          { transform: 'scale(0.3)', opacity: 1 },
+          { transform: 'scale(1.5)', opacity: 0 },
         ],
-        { duration: FLASH_MS, easing: 'ease-out' },
+        { duration: RING_MS, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'forwards' },
       ),
     )
   }

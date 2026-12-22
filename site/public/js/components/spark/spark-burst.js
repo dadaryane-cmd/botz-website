@@ -9,13 +9,13 @@ const RANGES = {
   /** Direction thrown, degrees: 0 = right, -90 = up (screen y grows downwards). */
   angle: [-160, 20],
   /** How far it would fly in its lifetime without air or gravity, px. */
-  speed: [40, 95],
+  speed: [35, 75],
   /** How far gravity pulls it down over its lifetime, px. */
-  gravity: [70, 130],
-  /** Length of the glowing streak at full speed, px. */
-  length: [8, 16],
-  duration: [450, 800],
-  delay: [0, 60],
+  gravity: [50, 100],
+  /** Length of the streak at full speed, px. */
+  length: [6, 11],
+  duration: [350, 600],
+  delay: [0, 40],
 }
 
 const PHYSICS = {

@@ -27,7 +27,7 @@ describe('spark burst', () => {
     assert.equal(spark.points.length, 13)
     assert.deepEqual(
       { length: spark.length, duration: spark.duration, delay: spark.delay },
-      { length: 8, duration: 450, delay: 0 },
+      { length: 6, duration: 350, delay: 0 },
     )
   })
 
@@ -41,12 +41,12 @@ describe('spark burst', () => {
   it('keeps sparks near the strike', () => {
     for (const spark of sparkTrails(200, seeded(42))) {
       for (const point of spark.points) {
-        assert.ok(Math.abs(point.x) <= 95)
+        assert.ok(Math.abs(point.x) <= 75)
         assert.ok(point.y >= -60 && point.y <= 140)
       }
-      assert.ok(spark.length >= 8 && spark.length <= 16)
-      assert.ok(spark.duration >= 450 && spark.duration <= 800)
-      assert.ok(spark.delay >= 0 && spark.delay <= 60)
+      assert.ok(spark.length >= 6 && spark.length <= 11)
+      assert.ok(spark.duration >= 350 && spark.duration <= 600)
+      assert.ok(spark.delay >= 0 && spark.delay <= 40)
     }
   })
 

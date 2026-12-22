@@ -38,8 +38,8 @@
 /* ---- home: the first screen, a poster ---- */
 
 /*
- * The title spans the width; on computers the description and buttons sit under it on the
- * right, and a strip of the next section (the red band) shows below, so the page plainly goes on.
+ * The title spans the width, the description and buttons under it on the left, and a strip of
+ * the next section (the red band) shows below, so the page plainly goes on.
  */
 .hero-home {
   display: flex;
@@ -75,30 +75,6 @@
 
 :lang(ru) .hero-home h1.heading {
   --title-measure: 7.25;
-}
-
-@media (min-width: 960px) {
-  .hero-home .hero-text {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
-    column-gap: 48px;
-  }
-
-  .hero-home .hero-text > * {
-    grid-column: 2;
-  }
-
-  .hero-home h1.heading {
-    grid-column: 1 / -1;
-  }
-
-  .hero-home .lead {
-    margin-top: 0;
-  }
-
-  .hero-home .btn-row {
-    margin-bottom: 0;
-  }
 }
 
 /*

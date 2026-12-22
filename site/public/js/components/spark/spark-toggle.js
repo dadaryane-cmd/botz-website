@@ -2,19 +2,19 @@
  * The theme switch: one dot just after the logo, a flint stone. The logo's dot is the other
  * stone. Switching to light mode, the switch's stone flies to the logo and strikes its dot
  * (spark/stone-flight.js): sparks fly and the light spreads from where they touch, and the stone
- * flies back. Switching to dark mode the fire goes out: the stone glows like an ember, cools to
- * grey and gives off a wisp of smoke while the dark closes in on it.
+ * flies back. Switching to dark mode the dark closes in on the stone, and as it arrives the stone
+ * goes out: it turns grey with a small shrink. Flat and sharp like the logo, never soft glows.
  *
  * The page's picture for the theme change is taken on the click, before anything moves, so the
  * moment it takes never stops the motion; the new theme spreads when the stones touch.
  *
- * Everything moves with the Web Animations API (transform and opacity only: the ember is a
- * glowing layer over the stone that fades); the colours are CSS (css/components/spark-toggle.css).
+ * Everything moves with the Web Animations API (transform and opacity only); the colours are CSS
+ * (css/components/spark-toggle.css).
  * Visitors who ask for less motion get an instant switch. A mouse over the switch shows the
  * stone's path (aim-arc.js); a finger holds the switch to aim and lets go to throw (slingshot.js).
  */
 import { prefersReducedMotion } from '../../lib/animation.js'
-import { fromMarkup, h } from '../../lib/dom.js'
+import { h } from '../../lib/dom.js'
 import { ui } from '../../lib/i18n.js'
 import { load, save } from '../../lib/storage.js'
 import { getTheme, setTheme } from '../../lib/theme.js'
@@ -27,8 +27,8 @@ import { FIRST_TIP_STRIKE, strikeReaction } from './strike-play.js'
 import { showNextTip } from './tip-card.js'
 
 /*
- * Slow enough to be seen at the size of a dot: each moment (the sparks in the dark, the ember at
- * its brightest) lasts long enough for the eye to catch it.
+ * Slow enough to be seen at the size of a dot: each moment (the sparks in the dark, the stone
+ * going out) lasts long enough for the eye to catch it.
  */
 const TIMING = {
   /** The sparks glow in the dark for a moment before the light catches. */
@@ -38,15 +38,10 @@ const TIMING = {
   /** Without a flight, the stone gives a little where it is, and how far (px). */
   knockMs: 320,
   knockPx: 4,
-  /** The ember's glow, and when the dark starts closing in (at its brightest). */
-  emberMs: 1600,
-  darkAfterMs: 420,
-  /** A new click is taken once the dark has mostly closed in; the ember fades on regardless. */
-  emberLockMs: 800,
-  /** The smoke rises once the ember starts to cool; the second wisp a little later. */
-  smokeMs: 1900,
-  smokeAfterMs: 560,
-  smokeStaggerMs: 180,
+  /** The dark reaches the stone as it finishes closing in (offMs in lib/theme.js). */
+  darkArrivesMs: 700,
+  /** Then the stone goes out. */
+  goOutMs: 380,
   sayingMs: 2600,
 }
 
@@ -60,7 +55,7 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const THROW_PEAK_PX = 7
 
 /** More sparks on the strike that brings the first tip; a few on each tap of the intro. */
-const SPARK_COUNT = { usual: 14, celebration: 26, tap: 6 }
+const SPARK_COUNT = { usual: 9, celebration: 16, tap: 4 }
 
 /**
  * The stones introduce themselves once per visitor: a moment after the page opens the switch's
@@ -78,36 +73,12 @@ let introOnThisPage = false
  */
 const IDLE = { storageKey: 'stoneUsed', everyMs: [8000, 12000], sparks: 2, glintMs: 500 }
 
-/** The stone flares up like a coal, swelling a little, then cools (its ember layer fades). */
-const EMBER_FRAMES = [
-  { opacity: 0, transform: 'scale(1)' },
-  { opacity: 1, transform: 'scale(1.4)', offset: 0.14, easing: 'ease-in-out' },
-  { opacity: 1, transform: 'scale(1.25)', offset: 0.3 },
-  { opacity: 0.85, transform: 'scale(1.1)', offset: 0.5 },
-  { opacity: 0, transform: 'scale(1)' },
+/** Going out: the stone shrinks a little and settles back, as the dark closes in on it. */
+const GO_OUT_FRAMES = [
+  { transform: 'scale(1)' },
+  { transform: 'scale(0.6)', offset: 0.35, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
+  { transform: 'scale(1)' },
 ]
-
-/** The warm halo behind the stone while it glows; it breathes once as the coal cools. */
-const HALO_FRAMES = [
-  { opacity: 0, transform: 'scale(0.5)' },
-  { opacity: 1, transform: 'scale(1)', offset: 0.18 },
-  { opacity: 0.7, transform: 'scale(0.9)', offset: 0.4 },
-  { opacity: 0, transform: 'scale(1.2)' },
-]
-
-/** A wisp of smoke: it rises from the stone, stretching a little, and thins away. */
-const SMOKE_FRAMES = [
-  { opacity: 0, transform: 'translateY(4px) scaleY(0.7)' },
-  { opacity: 0.85, offset: 0.3 },
-  { opacity: 0, transform: 'translateY(-16px) scaleY(1.2)' },
-]
-
-/** Two thin curls (static, trusted markup). */
-const SMOKE_SVG = `
-<svg class="spark-smoke" viewBox="0 0 22 24" focusable="false">
-  <path d="M9 23c-3-3 2.5-5 0-9s2-6 0-10" />
-  <path d="M13.5 23c2-3-2-4.5.5-8s-1.5-5 .5-8" />
-</svg>`
 
 /**
  * The switch for the header: `element` to place, `toggle` to switch from elsewhere.
@@ -115,19 +86,8 @@ const SMOKE_SVG = `
  * stone that is struck (without it the switch's stone sparks where it is).
  */
 export function renderSparkToggle({ onSwitch, logoDot } = {}) {
-  // The stone (or the lit brand dot) with an ember layer over it, hidden until it glows.
-  const ember = h('span', { class: 'spark-ember' })
-  const stone = h('span', { class: 'spark-dot' }, ember)
-  const halo = h('span', { class: 'spark-halo' })
-  const smoke = fromMarkup(SMOKE_SVG)
-  const dots = h(
-    'span',
-    { class: 'spark-dots', 'aria-hidden': 'true' },
-    stone,
-    h('span', { class: 'spark-shadow' }),
-    halo,
-    smoke,
-  )
+  const stone = h('span', { class: 'spark-dot' })
+  const dots = h('span', { class: 'spark-dots', 'aria-hidden': 'true' }, stone)
   const button = h('button', { type: 'button', class: 'spark-toggle' }, dots)
   const tip = h('span', { class: 'spark-tip', 'aria-hidden': 'true' }, ui('trust', 'themeTooltip'))
   // Its lines when someone keeps switching ("One more time?").
@@ -228,37 +188,24 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
   }
 
   /**
-   * Light → dark: the fire goes out. The ember flares and cools; the dark closes in at its
-   * brightest, so the stone turns grey under the fading glow; then the smoke rises.
+   * Light → dark: the dark closes in on the stone; as it arrives, the stone goes out (turns grey
+   * with a small shrink).
    */
-  function emberOut() {
+  function goOut() {
     busy = true
     const origin = stoneCentre() // measured before anything moves
-    // Shown live during the change, the stone stays lit until the dark comes (under the ember).
+    // Shown live during the change, the stone stays lit until the dark reaches it.
     const releaseStone = holdLook(stone)
-    const ready = setTheme('dark', {
-      origin,
-      startWhen: () =>
-        wait(TIMING.darkAfterMs).then(() => {
-          releaseStone()
-          afterSwitch('dark')
-        }),
-    })
-    ready.then(() => {
-      ember.animate(EMBER_FRAMES, { duration: TIMING.emberMs, easing: 'linear' })
-      halo.animate(HALO_FRAMES, { duration: TIMING.emberMs * 0.9, easing: 'ease-out' })
-      smoke.querySelectorAll('path').forEach((wisp, i) => {
-        wisp.animate(SMOKE_FRAMES, {
-          duration: TIMING.smokeMs,
-          delay: TIMING.smokeAfterMs + i * TIMING.smokeStaggerMs,
-          easing: 'ease-out',
-          fill: 'backwards',
-        })
+    const ready = setTheme('dark', { origin, startWhen: () => afterSwitch('dark') })
+    ready
+      .then(() => wait(TIMING.darkArrivesMs))
+      .then(() => {
+        releaseStone()
+        stone.animate(GO_OUT_FRAMES, { duration: TIMING.goOutMs })
+        setTimeout(() => {
+          busy = false
+        }, TIMING.goOutMs)
       })
-      setTimeout(() => {
-        busy = false
-      }, TIMING.emberLockMs)
-    })
   }
 
   function toggle() {
@@ -273,7 +220,7 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
     if (toLight) {
       strike()
     } else {
-      emberOut()
+      goOut()
     }
   }
 

@@ -1618,20 +1618,16 @@ h1.heading {
 
 /*
  * Theme switch: one dot, a flint stone (js/components/spark/spark-toggle.js); the logo's dot is
- * the other. It lies on the header's bottom line like a pebble on the ground. Grey in dark mode;
- * it flies to the logo and strikes the logo's dot, sparks fly, the light comes on and it glows
- * brand red. Switched off, it flares like an ember, cools to a stone and gives off a wisp of
- * smoke.
+ * the other. It lies on the header's bottom line, flat and crisp like the logo's dot: grey in
+ * dark mode, brand red in light mode. It flies to the logo and strikes the logo's dot, a few
+ * sparks fly and the light comes on. Switched off, it goes out (shrinks a little) as the dark
+ * closes in.
  */
 
 :root {
   --spark-dot-size: 10px;
   /* The phone menu's row shows two stones side by side. */
   --spark-gap: 6px;
-  /* A pale head and a deep orange body: the body still shows once the page behind turns white. */
-  --spark-hot: #ffe7a3;
-  --spark-warm: #f26a0f;
-  --spark-glow: rgb(242 106 15 / 0.75);
 }
 
 /*
@@ -1692,117 +1688,26 @@ h1.heading {
   pointer-events: none;
 }
 
-/*
- * Lit: the brand's red, a stone lit a little from above (a faint highlight, a darker underside),
- * so it reads as a round thing lying there rather than a flat mark.
- */
+/* Lit: the brand's red, flat like the logo's dot. */
 .spark-dot {
   position: relative;
   width: var(--spark-dot-size);
   height: var(--spark-dot-size);
   border-radius: 50%;
-  background: radial-gradient(
-    circle at 35% 30%,
-    color-mix(in srgb, var(--accent) 65%, #ffffff),
-    var(--accent) 45%,
-    color-mix(in srgb, var(--accent) 75%, #000000)
-  );
+  background: var(--accent);
   transition: transform 0.2s var(--ease-out);
 }
 
-/* Dark: a grey flint, lit a little from above. */
+/* Dark: a grey flint. */
 [data-theme='dark'] .spark-dot {
-  background: radial-gradient(
-    circle at 35% 30%,
-    color-mix(in srgb, var(--muted) 80%, #ffffff),
-    color-mix(in srgb, var(--muted) 70%, var(--bg)) 70%
-  );
+  background: var(--muted);
 }
 
-/* Where the stone touches the line, a small soft shadow; it goes when the stone does. */
-.spark-shadow {
-  position: absolute;
-  z-index: -1;
-  bottom: -2px;
-  left: 50%;
-  width: 14px;
-  height: 4px;
-  margin-left: -7px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(0 0 0 / 0.35), transparent);
-  transition:
-    opacity 0.2s var(--ease-out),
-    transform 0.2s var(--ease-out);
-}
-
-[data-theme='dark'] .spark-shadow {
-  background: radial-gradient(closest-side, rgb(0 0 0 / 0.7), transparent);
-}
-
-.spark-dot.is-away ~ .spark-shadow {
-  opacity: 0;
-}
-
-/* Hover: the stone is picked up, ready to throw (its shadow stays on the ground, smaller). */
+/* Hover: the stone is picked up, ready to throw. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .spark-toggle:hover .spark-dot {
-    transform: translateY(-5px) scale(1.1);
+    transform: translateY(-4px);
   }
-
-  .spark-toggle:hover .spark-shadow {
-    opacity: 0.55;
-    transform: scale(0.7);
-  }
-}
-
-/* ---- the fire going out: an ember over the stone, a warm halo behind it, then smoke ---- */
-
-/* A glowing coal over the stone, hidden until it flares; as it fades the stone shows again. */
-.spark-ember {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #ffc27a, #ff6a14 55%, #b3360d);
-  opacity: 0;
-}
-
-.spark-halo {
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  left: 50%;
-  width: 56px;
-  height: 56px;
-  margin: -28px 0 0 -28px;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    rgb(255 150 60 / 0.8),
-    rgb(255 90 20 / 0.3) 55%,
-    transparent
-  );
-  opacity: 0;
-}
-
-/* Two curls rising from the stone; each wisp stretches up from its foot. */
-.spark-smoke {
-  position: absolute;
-  bottom: 50%;
-  left: 50%;
-  width: 18px;
-  height: 20px;
-  margin-left: -9px;
-  overflow: visible;
-}
-
-.spark-smoke path {
-  fill: none;
-  stroke: #9aa0a6;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
 }
 
 /*
@@ -1832,41 +1737,36 @@ h1.heading {
   stroke-linecap: round;
 }
 
-/* The strike: a flash and sparks from where the stones touch (placed from JS). */
+/* The strike: a ring and sparks from where the stones touch (placed from JS). */
 .spark-burst {
   position: absolute;
   width: 0;
   height: 0;
 }
 
-.spark-flash {
+/* A thin ring that opens from the point of the strike and fades. */
+.spark-ring {
   position: absolute;
-  top: -14px;
-  left: -14px;
-  width: 28px;
-  height: 28px;
+  top: -10px;
+  left: -10px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ffb21f;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    var(--spark-hot) 0,
-    rgb(255 170 60 / 0.85) 40%,
-    rgb(255 90 20 / 0) 70%
-  );
 }
 
 /*
- * A streak whose bright head (right end) leads: it is turned about the head towards its path.
- * Drawn in its colour (currentColor), which JS cools from white-hot to red as it flies.
+ * A short, sharp streak, its head (right end) leading: it is turned about the head towards its
+ * path. Drawn in its colour (currentColor), which JS cools from white-hot to red as it flies.
  */
 .spark {
   position: absolute;
-  top: -1.25px;
+  top: -1px;
   right: 0;
-  height: 2.5px;
-  border-radius: 1.25px;
-  color: var(--spark-hot);
-  background: linear-gradient(to right, transparent, currentColor 70%);
-  box-shadow: 0 0 4px currentColor;
+  height: 2px;
+  border-radius: 1px;
+  color: #fff3c4;
+  background: currentColor;
   transform-origin: 100% 50%;
 }
 
@@ -2420,8 +2320,8 @@ a.social-link:focus-visible {
 /* ---- home: the first screen, a poster ---- */
 
 /*
- * The title spans the width; on computers the description and buttons sit under it on the
- * right, and a strip of the next section (the red band) shows below, so the page plainly goes on.
+ * The title spans the width, the description and buttons under it on the left, and a strip of
+ * the next section (the red band) shows below, so the page plainly goes on.
  */
 .hero-home {
   display: flex;
@@ -2457,30 +2357,6 @@ a.social-link:focus-visible {
 
 :lang(ru) .hero-home h1.heading {
   --title-measure: 7.25;
-}
-
-@media (min-width: 960px) {
-  .hero-home .hero-text {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
-    column-gap: 48px;
-  }
-
-  .hero-home .hero-text > * {
-    grid-column: 2;
-  }
-
-  .hero-home h1.heading {
-    grid-column: 1 / -1;
-  }
-
-  .hero-home .lead {
-    margin-top: 0;
-  }
-
-  .hero-home .btn-row {
-    margin-bottom: 0;
-  }
 }
 
 /*
@@ -4901,9 +4777,8 @@ a.social-link:focus-visible {
 /* ---- base/theme-transition.css ---- */
 
 /*
- * Theme change (js/lib/theme.js): a circle of the new theme spreading from the theme switch
- * (View Transitions API), or a short crossfade where that is not supported. The circle is a crisp
- * clip, animated from JS; a glowing ring scaled along its edge (.theme-edge) makes it look soft.
+ * Theme change (js/lib/theme.js): a crisp circle of the new theme spreading from the theme switch
+ * (View Transitions API, animated from JS), or a short crossfade where that is not supported.
  */
 
 ::view-transition-old(root),
@@ -4922,39 +4797,9 @@ html[data-vt='off']::view-transition-new(root) {
 }
 
 /*
- * The edge of the spreading light: a ring, brightest at 88% of its radius (on the circle's
- * edge), fading to nothing either side. Turning on, light glows ahead of the circle into the dark;
- * turning off, a dusk shadow runs along the shrinking light.
- */
-.theme-edge {
-  position: absolute;
-  translate: -50% -50%;
-  border-radius: 50%;
-  opacity: 0;
-}
-
-.theme-edge.is-on {
-  background: radial-gradient(
-    closest-side,
-    rgb(255 255 255 / 0) 70%,
-    rgb(255 250 240 / 0.85) 88%,
-    rgb(255 255 255 / 0) 100%
-  );
-}
-
-.theme-edge.is-off {
-  background: radial-gradient(
-    closest-side,
-    rgb(20 22 24 / 0) 72%,
-    rgb(30 34 37 / 0.85) 88%,
-    rgb(20 22 24 / 0) 100%
-  );
-}
-
-/*
  * What moves while the theme changes, over the whole page (js/lib/live-layer.js). Cut to the
- * screen: shown live during the reveal, anything spilling past it (the glowing edge grows far
- * beyond) would make the browser fit its picture differently and the edge run ahead.
+ * screen: shown live during the reveal, anything spilling past it would make the browser fit its
+ * picture differently.
  */
 .live-layer {
   position: fixed;
@@ -4966,7 +4811,7 @@ html[data-vt='off']::view-transition-new(root) {
 
 /*
  * The switch, the logo's dot (struck by the switch's stone when the light comes on) and the live
- * layer (the flying stone, the sparks, the glowing edge) are shown live during the reveal, so
+ * layer (the flying stone, the sparks) are shown live during the reveal, so
  * they keep moving while the page is a snapshot. The live layer covers the page and never moves
  * itself.
  */
