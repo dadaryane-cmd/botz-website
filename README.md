@@ -1,7 +1,7 @@
 # BOTZ Marketing Agency website
 
 The trilingual (Armenian, English, Russian) website of BOTZ Marketing Agency, in plain HTML,
-CSS and JavaScript: https://dadaryane-cmd.github.io/botz-website/
+CSS and JavaScript: https://botz.am/
 
 | What | Where |
 | --- | --- |
