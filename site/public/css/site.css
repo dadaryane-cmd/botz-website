@@ -1437,6 +1437,8 @@ h1.heading {
     bottom: 0;
     display: none;
     flex-direction: column;
+    /* From the top: centred (as on wide screens), a long menu would spill above it, out of reach. */
+    justify-content: flex-start;
     align-items: stretch;
     padding: 8px var(--gutter) calc(24px + env(safe-area-inset-bottom));
     overflow-y: auto;
