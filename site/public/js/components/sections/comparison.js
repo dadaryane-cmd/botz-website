@@ -12,7 +12,7 @@ import { h } from '../../lib/dom.js'
 import { formatAmd, formatMonths } from '../../lib/format.js'
 import { t, ui } from '../../lib/i18n.js'
 import { isRecurring, priceFor } from '../../pricing/engine.js'
-import { categoryLabel, categoryName, estimateLink } from '../../pricing/estimate.js'
+import { categoryLabel, categoryName, estimatePath } from '../../pricing/estimate.js'
 import { getSelection, subscribe, updateSelection } from '../../pricing/selection.js'
 import { heading, lead, section } from './section.js'
 
@@ -113,7 +113,7 @@ function packageRow(pkg, longest) {
       { scope: 'row' },
       h(
         'a',
-        { href: estimateLink({ packageKey: pkg.key, months: longest, addons: {} }) },
+        { href: estimatePath({ packageKey: pkg.key, months: longest, addons: {} }) },
         // The table's group shows the service on screen; read out of context, "Start" alone
         // says little, so screen readers and search engines get "SMM Start".
         pkg.category !== 'website' &&

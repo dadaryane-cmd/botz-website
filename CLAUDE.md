@@ -77,7 +77,12 @@ published article (from `post.html`) at its address in each language (`ru/o-nas/
 the `<base href>` and the search-engine tags (title, description, canonical, hreflang, Open Graph,
 schema.org JSON-LD; `site/scripts/seo/`) between each page's `seo:start` and `seo:end` markers,
 plus the route table, the blog list, `sitemap.xml`, `robots.txt` and a redirect at every earlier
-address (`about-ru.html`, `smm.html` …). Full addresses start from `url` in `content/site.json`.
+address (`about-ru.html`, `smm.html` …). Last, it opens every page once in headless Chrome
+(preinstalled on GitHub's build machines; `scripts/prerender.js`) and saves the drawn header,
+content, footer and phone bar into its file, so crawlers that do not run JavaScript read the whole
+page; the script draws it again on load. So links the script writes must not hold the page's own
+server (write `/en/pricing/…`, not `location.origin`): the build stops if a page links to the
+local server it was drawn on, or has no main heading. Full addresses start from `url` in `content/site.json`.
 The page shells in `public/` (`about.html` …) are templates and are not published as pages. It
 also runs daily, so articles dated in the future appear on their day. The build stops if a live
 page carries `noindex` or a preview page lacks it. Search-engine verification codes and the GA4

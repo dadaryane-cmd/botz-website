@@ -13,6 +13,9 @@
  * - a redirect at every earlier address (about.html, about-en.html, smm.html …), so old links and
  *   bookmarks still lead to the page. The page shells themselves are not published.
  *
+ * Last, every page is drawn once in headless Chrome and saved with its header, content and footer
+ * in the HTML (scripts/prerender.js), for crawlers that do not run the page's script.
+ *
  * Articles dated in the future are left out until a later publish (the workflow also runs daily).
  * With --preview the site is built for /preview/ under the site's address, with every page marked
  * noindex (the workflow publishes the `preview` branch built this way).
@@ -34,6 +37,7 @@ import { PUBLIC_DIR } from './build-preloads.js'
 import { readContent, ROUTES_FILE } from './read-content.js'
 import { INDEX_FILE, postsFolder, readPostIndex, toJson } from './read-posts.js'
 import { escapeHtml, scriptJson, withSeoTags } from './seo/head-tags.js'
+import { prerenderPages } from './prerender.js'
 import { pageDescription, publishedPages } from './seo/pages.js'
 import { robotsTxt, sitemapXml } from './seo/sitemap.js'
 
@@ -250,9 +254,13 @@ function rewritePages(transform) {
   }
 }
 
-/** Each page in each language at its address, with its base and search-engine tags. */
+/**
+ * Each page in each language at its address, with its base and search-engine tags. Returns the
+ * files written (ru/o-nas/index.html …).
+ */
 function writePages({ pages, routes, content, rootPath }) {
   const template = readFileSync(join(PUBLIC_DIR, ARTICLE_TEMPLATE), 'utf8')
+  const files = []
   for (const entry of pages) {
     const source = entry.post
       ? articlePage(template, entry.post.slug)
@@ -263,8 +271,10 @@ function writePages({ pages, routes, content, rootPath }) {
         ? postPath(routes, entry.post.slug, language)
         : pagePath(routes, entry.key, language)
       writeFile(pageFile(path), withSeoTags(withBase(source, rootPath), description))
+      files.push(pageFile(path))
     }
   }
+  return files
 }
 
 /** The 404 page: GitHub Pages shows it at any missing address, in any folder. */
@@ -272,7 +282,7 @@ function writeNotFound(rootPath) {
   writeFile('404.html', withBase(readFileSync(join(PUBLIC_DIR, '404.html'), 'utf8'), rootPath))
 }
 
-function build({ preview = false, today } = {}) {
+async function build({ preview = false, today } = {}) {
   const content = readContent(PUBLIC_DIR)
   // The preview is a whole copy of the site in /preview/: its addresses point there.
   const siteUrl = preview ? new URL('preview/', content.site.url).href : content.site.url
@@ -298,7 +308,7 @@ function build({ preview = false, today } = {}) {
   writeFile(ROUTES_FILE, toJson(routes))
 
   const pages = publishedPages({ pages: content.pages, posts })
-  writePages({ pages, routes, content: { ...content, site }, rootPath })
+  const pageFiles = writePages({ pages, routes, content: { ...content, site }, rootPath })
   writeNotFound(rootPath)
   for (const { file, path } of earlierAddresses(routes)) {
     writeFile(file, redirectPage(new URL(path, siteUrl).href))
@@ -307,6 +317,7 @@ function build({ preview = false, today } = {}) {
   writeFile('robots.txt', robotsTxt(siteUrl))
 
   if (preview) rewritePages(withNoindex)
+  await prerenderPages({ distDir: DIST_DIR, rootPath, files: pageFiles })
   checkIndexing(builtPages(), { preview })
   // After the checks: these files must stay exactly as the search engine wrote them.
   if (existsSync(VERIFICATION_DIR)) cpSync(VERIFICATION_DIR, DIST_DIR, { recursive: true })
@@ -317,5 +328,5 @@ function build({ preview = false, today } = {}) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  build({ preview: process.argv.includes('--preview') })
+  await build({ preview: process.argv.includes('--preview') })
 }
