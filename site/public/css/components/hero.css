@@ -13,7 +13,7 @@
   /* On the narrowest phones a little smaller, so the longest words fit on the screen. */
   font-size: clamp(min(2.9rem, 11.5vw), 8vw, 6.5rem);
   font-weight: 800;
-  line-height: 0.95;
+  line-height: var(--title-leading);
 }
 
 /* Armenian titles' longest words ("ծառայություններ") are 8.45 times the font size wide. */

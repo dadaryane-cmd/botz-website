@@ -127,7 +127,7 @@
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 5vw, 3.6rem);
   font-weight: 800;
-  line-height: 1;
+  line-height: var(--title-leading);
 }
 
 .article-meta {

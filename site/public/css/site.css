@@ -204,6 +204,13 @@
    */
   --font-display: 'Mardoto', system-ui, sans-serif;
   --heading-tracking: -0.01em;
+  /*
+   * Line spacing of the big titles (Mardoto Black), set close but never touching. Measured, one
+   * line's lowest strokes and the next line's tallest meet at 0.93 of the font size in English
+   * ("g" over "A") and at 0.97 in Armenian, whose letters reach further up and down ("ք" over
+   * "ծ"): Armenian gets more room (below).
+   */
+  --title-leading: 1;
   --font-body: 'Mardoto', system-ui, sans-serif;
   --font-button: 'Mardoto', system-ui, sans-serif;
   --font-mono: 'Mardoto', system-ui, sans-serif;
@@ -215,6 +222,11 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
   color-scheme: light;
+}
+
+/* html lang="hy" */
+:root:lang(hy) {
+  --title-leading: 1.08;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -2578,7 +2590,7 @@ a.social-link:focus-visible {
   /* On the narrowest phones a little smaller, so the longest words fit on the screen. */
   font-size: clamp(min(2.9rem, 11.5vw), 8vw, 6.5rem);
   font-weight: 800;
-  line-height: 0.95;
+  line-height: var(--title-leading);
 }
 
 /* Armenian titles' longest words ("ծառայություններ") are 8.45 times the font size wide. */
@@ -3290,7 +3302,7 @@ a.social-link:focus-visible {
   font-family: var(--font-display);
   font-size: clamp(3rem, 8vw, 5.5rem);
   font-weight: 800;
-  line-height: 0.95;
+  line-height: var(--title-leading);
 }
 
 .profile-role {
@@ -4804,7 +4816,7 @@ a.social-link:focus-visible {
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 5vw, 3.6rem);
   font-weight: 800;
-  line-height: 1;
+  line-height: var(--title-leading);
 }
 
 .article-meta {
