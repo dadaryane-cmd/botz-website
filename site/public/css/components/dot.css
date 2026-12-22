@@ -46,17 +46,17 @@
 }
 
 /*
- * Section headings and the home title: the dot at the end of the first word, as it sits after
- * the logo's "B" (the word is marked by js/lib/first-word.js). In the logo the dot is 30% as
+ * Section headings and the home title: the dot at the end of a word (the one marked `{dot}` in
+ * content, or the first), as it sits after the logo's "B" (js/lib/dot-word.js). In the logo the dot is 30% as
  * tall as the capital and rises 9% above it. Capitals are 0.711em tall, so the dot is 0.21em
  * across and its foot is 0.711 + 0.064 - 0.21 ≈ 0.565em above the baseline. The word and its
  * dot never part between lines.
  */
-:is(h2.heading, .hero-home h1.heading) .first-word {
+:is(h2.heading, .hero-home h1.heading) .dot-word {
   white-space: nowrap;
 }
 
-:is(h2.heading, .hero-home h1.heading) .first-word::after {
+:is(h2.heading, .hero-home h1.heading) .dot-word::after {
   content: '';
   display: inline-block;
   width: 0.21em;
