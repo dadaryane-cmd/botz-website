@@ -11,7 +11,7 @@ import { t, ui } from '../../lib/i18n.js'
 import { sectionHref } from '../../lib/page.js'
 import { REVEAL } from '../../lib/reveal.js'
 import { availableLengths, baseMonthlyPrice, isRecurring, priceFor } from '../../pricing/engine.js'
-import { categoryName, estimateLink, packageTitle } from '../../pricing/estimate.js'
+import { categoryName, estimatePath, packageTitle } from '../../pricing/estimate.js'
 import { button, heading, lead, section } from './section.js'
 
 export function renderPackagePreview(config) {
@@ -81,7 +81,7 @@ function previewRow(pkg, months) {
       'a',
       {
         class: 'preview-row',
-        href: estimateLink({ packageKey: pkg.key, months: term, addons: {} }),
+        href: estimatePath({ packageKey: pkg.key, months: term, addons: {} }),
       },
       h(
         'span',
@@ -122,7 +122,7 @@ function oneTimeRow(pkg) {
       {
         class: 'preview-row',
         // A one-time package has no contract length; the link keeps the usual one selected.
-        href: estimateLink({ packageKey: pkg.key, months: DEFAULT_CONTRACT_LENGTH, addons: {} }),
+        href: estimatePath({ packageKey: pkg.key, months: DEFAULT_CONTRACT_LENGTH, addons: {} }),
       },
       // Below the columns, so the full name: "SEO Foundation", "Website Development".
       h('span', { class: 'preview-name' }, h('strong', null, packageTitle(pkg))),

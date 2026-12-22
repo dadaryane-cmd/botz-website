@@ -59,10 +59,19 @@ export const estimateWhatsappHref = (totals = currentQuote()) =>
 export const packageWhatsappHref = (pkg, months) =>
   estimateWhatsappHref(quote(catalog, { packageKey: pkg.key, months, addons: {} }))
 
-/** Absolute link that reopens the pricing tool with this selection. */
+/** Absolute link that reopens the pricing tool with this selection (to send in a message). */
 export function estimateLink(selection = getSelection()) {
   const url = new URL(localizeHref('pricing.html', getLanguage(), routes), document.baseURI)
   url.search = toParams(selection)
   url.hash = 'pricing'
   return url.href
+}
+
+/**
+ * The same, as a link within the site (/en/pricing/?pkg=…#pricing): without the server's address,
+ * so a page drawn when publishing (scripts/prerender.js) links to the site it is published on.
+ */
+export function estimatePath(selection) {
+  const url = new URL(estimateLink(selection))
+  return url.pathname + url.search + url.hash
 }

@@ -8,7 +8,7 @@ import { catalog } from '../../content/index.js'
 import { h } from '../../lib/dom.js'
 import { hasText, t, ui } from '../../lib/i18n.js'
 import { REVEAL } from '../../lib/reveal.js'
-import { estimateLink, packageTitle } from '../../pricing/estimate.js'
+import { estimatePath, packageTitle } from '../../pricing/estimate.js'
 import { heading, lead, section } from './section.js'
 
 export function renderServicePackages(config) {
@@ -45,7 +45,7 @@ const advantage = (item) =>
 
 /** "SMM Pro", who it is for, and "Price and what's included →", opening the prices page on it. */
 function packageLink(pkg) {
-  const href = estimateLink({ packageKey: pkg.key, months: DEFAULT_CONTRACT_LENGTH, addons: {} })
+  const href = estimatePath({ packageKey: pkg.key, months: DEFAULT_CONTRACT_LENGTH, addons: {} })
   return h(
     'li',
     null,
