@@ -82,7 +82,10 @@ address (`about-ru.html`, `smm.html` …). Last, it opens every page once in hea
 content, footer and phone bar into its file, so crawlers that do not run JavaScript read the whole
 page; the script draws it again on load. So links the script writes must not hold the page's own
 server (write `/en/pricing/…`, not `location.origin`): the build stops if a page links to the
-local server it was drawn on, or has no main heading. Full addresses start from `url` in `content/site.json`.
+local server it was drawn on, or has no main heading. After each deploy, the workflow sends the
+pages whose HTML changed (compared with the live site before the deploy) to IndexNow, for Bing,
+Yandex and the other engines that take part (`scripts/indexnow.js`; its key is the
+`<key>.txt` file in `site/verification/`). Full addresses start from `url` in `content/site.json`.
 The page shells in `public/` (`about.html` …) are templates and are not published as pages. It
 also runs daily, so articles dated in the future appear on their day. The build stops if a live
 page carries `noindex` or a preview page lacks it. Search-engine verification codes and the GA4
