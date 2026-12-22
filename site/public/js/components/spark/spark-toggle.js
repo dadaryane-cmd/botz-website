@@ -17,6 +17,7 @@ import { fromMarkup, h } from '../../lib/dom.js'
 import { ui } from '../../lib/i18n.js'
 import { load, save } from '../../lib/storage.js'
 import { getTheme, setTheme } from '../../lib/theme.js'
+import { showAim } from './aim-arc.js'
 import { holdLook } from './held-look.js'
 import { throwSparks } from './sparks.js'
 import { prepareStrike } from './stone-flight.js'
@@ -49,6 +50,13 @@ const TIMING = {
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
+/**
+ * The stone lies on the header's bottom line and the logo's dot is near its top, so the stone is
+ * thrown up close to the header's top edge (this many px below it): over the menu's words, not
+ * through them.
+ */
+const THROW_PEAK_PX = 7
+
 /** More sparks on the strike that brings the first tip; a few on each tap of the intro. */
 const SPARK_COUNT = { usual: 14, celebration: 26, tap: 6 }
 
@@ -61,6 +69,12 @@ const INTRO = { storageKey: 'stonesIntro', delayMs: 2200, touches: 2, visibleMs:
 
 /** Once per page load too: a new header after a language change does not play it again. */
 let introOnThisPage = false
+
+/**
+ * Until a visitor first uses the switch, the stone now and then gives off a spark or two and
+ * glints, like a flint that wants to be struck (every 8-12 s, while the page is in view).
+ */
+const IDLE = { storageKey: 'stoneUsed', everyMs: [8000, 12000], sparks: 2, glintMs: 500 }
 
 /** The stone flares up like a coal, swelling a little, then cools (its ember layer fades). */
 const EMBER_FRAMES = [
@@ -107,7 +121,14 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
   const button = h(
     'button',
     { type: 'button', class: 'spark-toggle' },
-    h('span', { class: 'spark-dots', 'aria-hidden': 'true' }, stone, halo, smoke),
+    h(
+      'span',
+      { class: 'spark-dots', 'aria-hidden': 'true' },
+      stone,
+      h('span', { class: 'spark-shadow' }),
+      halo,
+      smoke,
+    ),
   )
   const tip = h('span', { class: 'spark-tip', 'aria-hidden': 'true' }, ui('trust', 'themeTooltip'))
   // Its lines when someone keeps switching ("One more time?").
@@ -133,10 +154,19 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
     return { x: box.left + box.width / 2, y: box.top + box.height / 2 }
   }
 
+  const header = () => button.closest('.site-header')
+
+  /** How high the stone is thrown (viewport px; undefined without a header). */
+  const throwPeak = () => {
+    const box = header()?.getBoundingClientRect()
+    return box ? box.top + THROW_PEAK_PX : undefined
+  }
+
   /** Sparks bounce off the header's bottom edge. */
-  const sparksAt = (count, point) =>
+  const sparksAt = (count, point, options = {}) =>
     throwSparks(count, point, {
-      floorY: button.closest('.site-header')?.getBoundingClientRect().bottom,
+      ...options,
+      floorY: header()?.getBoundingClientRect().bottom,
     })
 
   /**
@@ -148,7 +178,7 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
     busy = true
     const sparkCount =
       strikes + 1 === FIRST_TIP_STRIKE ? SPARK_COUNT.celebration : SPARK_COUNT.usual
-    const plan = logoDot && !flying ? prepareStrike(stone, logoDot) : null
+    const plan = logoDot && !flying ? prepareStrike(stone, logoDot, { peakY: throwPeak() }) : null
     if (!plan) {
       strikeInPlace(sparkCount)
       return
@@ -286,7 +316,7 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
   /** The stone taps the logo's dot twice, a few sparks each time; the theme stays. */
   function tapTwice() {
     if (!logoDot || busy || flying) return
-    const plan = prepareStrike(stone, logoDot)
+    const plan = prepareStrike(stone, logoDot, { peakY: throwPeak() })
     if (!plan) return
     flying = true
     plan
@@ -311,12 +341,65 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
     introTimer = setTimeout(playIntro, INTRO.delayMs)
   }
 
+  /* ---------- aiming (mouse over the switch) and the idle glint ---------- */
+
+  let hideAim = () => {}
+  /*
+   * After a click, no aiming for a while: the mouse is still there, and when the theme's change
+   * ends the browser reports it entering the switch again.
+   */
+  const AIM_PAUSE_MS = 3000
+  let aimAfter = 0
+
+  function stopAiming() {
+    hideAim()
+    hideAim = () => {}
+  }
+
+  function startAiming(event) {
+    if (event.pointerType !== 'mouse' || !logoDot || busy || flying) return
+    if (performance.now() < aimAfter) return
+    stopAiming()
+    hideAim = showAim(stone, logoDot, { peakY: throwPeak() })
+    // The arc is drawn where things are now; scrolling would leave it behind.
+    addEventListener('scroll', stopAiming, { once: true, passive: true })
+  }
+
+  function scheduleGlint() {
+    const [soonest, latest] = IDLE.everyMs
+    setTimeout(glint, soonest + Math.random() * (latest - soonest))
+  }
+
+  /** A spark or two from the top of the stone, which brightens for a moment. */
+  function glint() {
+    // Gone (a new header after a language change) or used: no more glints.
+    if (!button.isConnected || load(IDLE.storageKey)) return
+    const box = stone.getBoundingClientRect()
+    const resting = !busy && !flying && !document.hidden && box.width > 0
+    if (resting && !prefersReducedMotion()) {
+      const top = { x: box.left + box.width / 2, y: box.top + box.height * 0.3 }
+      sparksAt(IDLE.sparks, top, { flash: false })
+      stone.animate(
+        [{ filter: 'none' }, { filter: 'brightness(1.7)', offset: 0.2 }, { filter: 'none' }],
+        { duration: IDLE.glintMs, easing: 'ease-out' },
+      )
+    }
+    scheduleGlint()
+  }
+
+  if (!load(IDLE.storageKey)) scheduleGlint()
+
   function onClick() {
     markIntroSeen()
+    save(IDLE.storageKey, true)
+    stopAiming()
+    aimAfter = performance.now() + AIM_PAUSE_MS
     toggle()
   }
 
   button.addEventListener('click', onClick)
+  button.addEventListener('pointerenter', startAiming)
+  button.addEventListener('pointerleave', stopAiming)
   updateLabel()
   return {
     // The texts sit beside the button, not in it, so they are not read as part of its name.

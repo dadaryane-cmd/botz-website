@@ -19,22 +19,28 @@ const FADE_FROM = 0.65
 /** The streak's length follows its speed, never shorter than this share. */
 const MIN_STREAK = 0.35
 
-/** `floorY`: where sparks bounce (viewport px), e.g. the header's bottom edge. */
-export function throwSparks(count, point, { floorY } = {}) {
+/**
+ * `floorY`: where sparks bounce (viewport px), e.g. the header's bottom edge. `flash`: false for
+ * a spark or two with no flash (the stone's idle glint).
+ */
+export function throwSparks(count, point, { floorY, flash = true } = {}) {
   const burst = h('span', { class: 'spark-burst', style: `left: ${point.x}px; top: ${point.y}px` })
   liveLayer().append(burst)
 
-  const flash = h('span', { class: 'spark-flash' })
-  burst.append(flash)
-  const animations = [
-    flash.animate(
-      [
-        { transform: 'scale(0.2)', opacity: 1 },
-        { transform: 'scale(1.6)', opacity: 0 },
-      ],
-      { duration: FLASH_MS, easing: 'ease-out' },
-    ),
-  ]
+  const animations = []
+  if (flash) {
+    const light = h('span', { class: 'spark-flash' })
+    burst.append(light)
+    animations.push(
+      light.animate(
+        [
+          { transform: 'scale(0.2)', opacity: 1 },
+          { transform: 'scale(1.6)', opacity: 0 },
+        ],
+        { duration: FLASH_MS, easing: 'ease-out' },
+      ),
+    )
+  }
 
   const floor = floorY == null ? null : floorY - point.y
   for (const trail of sparkTrails(count, Math.random, { floor })) {

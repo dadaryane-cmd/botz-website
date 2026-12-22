@@ -46,7 +46,8 @@ const pose = ({ x, y, angle = 0, stretch = 1 }) => ({
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 /**
- * Plan `stone`'s strike on `target`: where they will touch (`origin`, viewport px), which way the
+ * Plan `stone`'s strike on `target` (thrown up to `peakY`, viewport px, if given; flight.js):
+ * where they will touch (`origin`, viewport px), which way the
  * blow goes (`direction`), `touched` (a promise: they have touched for the first time) and
  * `fly(options)`, which sends the stone and returns a promise that it is home. Null when either
  * is not shown (nothing to fly).
@@ -55,16 +56,18 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
  * touch) and `launchWhen` (a promise: the stone leaves once it resolves, e.g. once the page's
  * picture is taken for the theme change, so the flight never stops on the way).
  */
-export function prepareStrike(stone, target) {
+export function prepareStrike(stone, target, { peakY } = {}) {
   const stoneBox = stone.getBoundingClientRect()
   const targetBox = target.getBoundingClientRect()
   if (!stoneBox.width || !targetBox.width) return null
 
   const targetCentre = centreOf(targetBox)
-  const flight = strikeFlight(centreOf(stoneBox), targetCentre, {
-    flyer: stoneBox.width / 2,
-    stone: targetBox.width / 2,
-  })
+  const flight = strikeFlight(
+    centreOf(stoneBox),
+    targetCentre,
+    { flyer: stoneBox.width / 2, stone: targetBox.width / 2 },
+    { peakY },
+  )
   const origin = { x: targetCentre.x + flight.contact.x, y: targetCentre.y + flight.contact.y }
 
   let markTouched = () => {}

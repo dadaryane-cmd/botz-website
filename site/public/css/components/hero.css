@@ -1,4 +1,4 @@
-/* Hero section. The home variant fills the first screen with large type alone. */
+/* Hero section. The home variant is the first screen, a poster: large type alone. */
 
 .hero {
   position: relative;
@@ -35,31 +35,70 @@
   padding-top: clamp(16px, 3vw, 40px);
 }
 
-/* ---- home: the first screen, type alone ---- */
+/* ---- home: the first screen, a poster ---- */
 
 /*
- * The copy, centred in the first screen minus the header. A strip of the next section (the red
- * band) shows below, so the page plainly goes on.
+ * The title spans the width; on computers the description and buttons sit under it on the
+ * right, and a strip of the next section (the red band) shows below, so the page plainly goes on.
  */
 .hero-home {
   display: flex;
   align-items: center;
   min-height: clamp(520px, calc(100svh - 72px - 56px), 900px);
-  padding: clamp(48px, 8vh, 96px) 0;
+  padding: clamp(40px, 7vh, 88px) 0;
 }
 
+/* The title is sized from this box's width (cqi). */
 .hero-home .container {
   width: 100%;
+  container-type: inline-size;
 }
 
-/* The home title is the whole first screen, so it is larger than other page titles. */
-.hero-home h1.heading {
-  font-size: clamp(min(2.9rem, 11.5vw), 9vw, 8rem);
+/*
+ * The title's longest line spans the width: "Digital Marketing" is 7.58 times the font size wide,
+ * "գործակալություն" 8.30 and "маркетинговое" 7.08 (measured in Mardoto Black; the measures below
+ * leave 2% to spare). On a short screen it stays small enough that the buttons are still on the
+ * first screen: its three lines take 2.85 times the font size, the rest about 380px. (`.hero`
+ * twice: this wins over the other titles' sizes, Armenian ones included.)
+ */
+.hero.hero-home h1.heading {
+  --title-measure: 7.75;
+  max-width: none;
+  margin-bottom: clamp(24px, 5vh, 56px);
+  font-size: min(100cqi / var(--title-measure), (100svh - 380px) / 2.85);
+  line-height: 0.92;
 }
 
-/* Armenian: "մարքեթինգային" and "գործակալություն" are the longest words; this keeps them inside. */
 :lang(hy) .hero-home h1.heading {
-  font-size: clamp(min(2.9rem, 9.6vw), 8vw, 7.4rem);
+  --title-measure: 8.5;
+}
+
+:lang(ru) .hero-home h1.heading {
+  --title-measure: 7.25;
+}
+
+@media (min-width: 960px) {
+  .hero-home .hero-text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+    column-gap: 48px;
+  }
+
+  .hero-home .hero-text > * {
+    grid-column: 2;
+  }
+
+  .hero-home h1.heading {
+    grid-column: 1 / -1;
+  }
+
+  .hero-home .lead {
+    margin-top: 0;
+  }
+
+  .hero-home .btn-row {
+    margin-bottom: 0;
+  }
 }
 
 /*
@@ -100,10 +139,37 @@
   font-weight: 500;
 }
 
-/* Phones: the copy from the top, at its own height, the red band right after it. */
+/*
+ * Phones: the first screen is the poster. The title at the top, as wide as the screen; the
+ * description and buttons at the bottom, where the thumb is, above the call / WhatsApp bar
+ * (mobile-bar.css, 12px from the edge and about 56px tall).
+ */
 @media (max-width: 759px) {
   .hero-home {
-    min-height: 0;
-    padding: 32px 0 56px;
+    align-items: stretch;
+    min-height: calc(100svh - 73px);
+    padding: 28px 0 96px;
+  }
+
+  .hero-home .container {
+    display: flex;
+  }
+
+  .hero-home .hero-text {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero.hero-home h1.heading {
+    font-size: calc(100cqi / var(--title-measure));
+  }
+
+  .hero-home .lead {
+    margin-top: auto;
+  }
+
+  .hero-home .btn-row {
+    margin-bottom: 0;
   }
 }

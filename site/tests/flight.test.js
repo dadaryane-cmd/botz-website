@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { arcPoints, flightFrames, strikeFlight } from '../public/js/components/spark/flight.js'
+import {
+  aimPath,
+  arcPoints,
+  flightFrames,
+  strikeFlight,
+} from '../public/js/components/spark/flight.js'
 
 const radii = { flyer: 5, stone: 5 }
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-9, `${actual}`)
@@ -92,5 +97,65 @@ describe('flight frames', () => {
       frames.map(({ x, y }) => ({ x, y })),
       straight,
     )
+  })
+})
+
+describe('aim path', () => {
+  const from = { x: 500, y: 60 }
+  const to = { x: 60, y: 30 }
+
+  it('runs from just outside the stone to where it will touch the other', () => {
+    const path = aimPath(from, to, radii)
+    const first = path[0]
+    const last = path.at(-1)
+    assert.ok(Math.hypot(first.x - from.x, first.y - from.y) >= 9)
+    const flight = strikeFlight(from, to, radii)
+    near(last.x, from.x + flight.stop.x)
+    near(last.y, from.y + flight.stop.y)
+  })
+
+  it('rises over the straight line between them, like the flight', () => {
+    const path = aimPath(from, to, radii)
+    const middle = path[Math.floor(path.length / 2)]
+    const lineY = from.y + ((middle.x - from.x) / (to.x - from.x)) * (to.y - from.y)
+    assert.ok(middle.y < lineY)
+  })
+
+  it('is empty when there is nowhere to fly', () => {
+    assert.deepEqual(aimPath(from, from, radii), [])
+  })
+})
+
+describe('a thrown flight (peakY)', () => {
+  const from = { x: 640, y: 67 }
+  const to = { x: 145, y: 20 }
+
+  it('rises exactly to the peak, then comes down onto the other stone', () => {
+    const flight = strikeFlight(from, to, radii, { peakY: 6 })
+    const points = arcPoints(flight.stop, flight.apex, 400)
+    const highest = Math.min(...points.map((point) => point.y))
+    near(Math.round(highest * 1000) / 1000, Math.round((6 - from.y) * 1000) / 1000)
+    assert.ok(points.at(-1).y > highest)
+    assert.deepEqual(points.at(-1), flight.stop)
+  })
+
+  it('also peaks where asked over level ground', () => {
+    const flight = strikeFlight({ x: 0, y: 50 }, { x: 200, y: 50 }, radii, { peakY: 20 })
+    near(flight.apex.y, -30)
+  })
+
+  it('keeps the low arc when the peak is not above both ends', () => {
+    const low = strikeFlight(from, to, radii)
+    assert.deepEqual(strikeFlight(from, to, radii, { peakY: 40 }), low)
+  })
+})
+
+describe('a thrown flight leaves steeply', () => {
+  it('climbs most of the way to its peak in the first fifth of the way across', () => {
+    const from = { x: 640, y: 67 }
+    const flight = strikeFlight(from, { x: 145, y: 20 }, radii, { peakY: 6 })
+    const points = arcPoints(flight.stop, flight.apex, 400)
+    const fifthAcross = points.find((point) => point.x <= flight.stop.x / 5)
+    assert.ok(fifthAcross.y < (6 - from.y) * 0.75)
   })
 })

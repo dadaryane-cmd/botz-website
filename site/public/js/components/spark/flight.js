@@ -1,7 +1,8 @@
 /**
- * The logo's dot flying to strike the theme switch: where it stops (just touching the stone),
- * the top of the small arc it flies in, the point where the two touch, and how long the flight
- * takes (longer across a wide header, within limits). Pure: positions in, numbers out.
+ * The theme switch's stone flying to strike the logo's dot: where it stops (just touching the
+ * dot), the top of the small arc it flies in, the point where the two touch, how long the flight
+ * takes (longer across a wide header, within limits), and the path shown while aiming. Pure:
+ * positions in, numbers out.
  */
 
 const FLIGHT = {
@@ -13,6 +14,11 @@ const FLIGHT = {
   msPerPx: 0.3,
   minMs: 240,
   maxMs: 450,
+  /**
+   * Thrown (peakY): the curve's middle control point sits this share of the way across, so the
+   * stone leaves steeply, through the gap it lies in, and glides down onto the other.
+   */
+  launchShare: 0.02,
 }
 
 const ORIGIN = { x: 0, y: 0 }
@@ -23,8 +29,11 @@ const STILL = { stop: ORIGIN, apex: ORIGIN, contact: ORIGIN, direction: ORIGIN, 
  * radii ({ flyer, stone }). Returns the moves as offsets from `from` (`stop`, `apex`), the contact
  * point as an offset from the stone's centre, the `direction` of flight (a unit vector: the stone
  * is knocked that way) and the duration in ms.
+ *
+ * The arc rises a little over the straight line; with `peakY` (viewport px, above both ends) it
+ * is thrown instead: steeply up to that height, then gliding down onto the other.
  */
-export function strikeFlight(from, to, radii) {
+export function strikeFlight(from, to, radii, { peakY } = {}) {
   const dx = to.x - from.x
   const dy = to.y - from.y
   const distance = Math.hypot(dx, dy)
@@ -34,12 +43,27 @@ export function strikeFlight(from, to, radii) {
   const travel = Math.max(0, distance - radii.flyer - radii.stone)
   const stop = { x: unit.x * travel, y: unit.y * travel }
   const lift = Math.min(FLIGHT.maxLift, travel * FLIGHT.liftShare)
-  const apex = { x: stop.x / 2, y: stop.y / 2 - lift }
+  const peak = peakY === undefined ? null : peakY - from.y
+  const apex =
+    peak !== null && peak < Math.min(0, stop.y)
+      ? { x: (FLIGHT.launchShare * stop.x) / 2 + stop.x / 4, y: thrownMiddleY(stop.y, peak) }
+      : { x: stop.x / 2, y: stop.y / 2 - lift }
   const contact = { x: -unit.x * radii.stone, y: -unit.y * radii.stone }
   const durationMs = Math.round(
     Math.min(FLIGHT.maxMs, Math.max(FLIGHT.minMs, FLIGHT.baseMs + travel * FLIGHT.msPerPx)),
   )
   return { stop, apex, contact, direction: unit, durationMs }
+}
+
+/**
+ * The height, halfway through the flight, of a curve from 0 to `end` whose highest point is
+ * `peak` (all offsets; up is negative). The height of the curve's middle control point, c, alone
+ * sets its highest point, at c² / (2c − end); solving that for `peak` gives
+ * c = peak − √(peak · (peak − end)), and the curve passes c/2 + end/4 halfway.
+ */
+function thrownMiddleY(end, peak) {
+  const control = peak - Math.sqrt(peak * (peak - end))
+  return control / 2 + end / 4
 }
 
 /**
@@ -73,4 +97,16 @@ export function flightFrames(points, { maxStretch = 1.3, speed = 'end' } = {}) {
     const pace = speed === 'end' ? t * t : Math.sin(Math.PI * t)
     return { ...point, angle, stretch: 1 + (maxStretch - 1) * pace }
   })
+}
+
+/**
+ * The path the stone will fly, shown while it is aimed (the mouse over it): points in viewport
+ * px from just outside the stone (`clear` px from its centre) to where it will touch the other.
+ * `peakY` as for strikeFlight.
+ */
+export function aimPath(from, to, radii, { count = 24, clear = radii.flyer + 4, peakY } = {}) {
+  const { stop, apex } = strikeFlight(from, to, radii, { peakY })
+  return arcPoints(stop, apex, count)
+    .filter((point) => Math.hypot(point.x, point.y) >= clear)
+    .map((point) => ({ x: from.x + point.x, y: from.y + point.y }))
 }

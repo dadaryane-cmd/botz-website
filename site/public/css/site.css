@@ -1637,9 +1637,10 @@ h1.heading {
 
 /*
  * Theme switch: one dot, a flint stone (js/components/spark/spark-toggle.js); the logo's dot is
- * the other. Grey in dark mode; it flies to the logo and strikes the logo's dot, sparks fly, the
- * light comes on and it glows brand red. Switched off, it flares like an ember, cools to a stone
- * and gives off a wisp of smoke.
+ * the other. It lies on the header's bottom line like a pebble on the ground. Grey in dark mode;
+ * it flies to the logo and strikes the logo's dot, sparks fly, the light comes on and it glows
+ * brand red. Switched off, it flares like an ember, cools to a stone and gives off a wisp of
+ * smoke.
  */
 
 :root {
@@ -1654,13 +1655,13 @@ h1.heading {
 
 /*
  * The button and, under it, its tooltip and lines. Those texts are decoration and stay outside
- * the button, so its accessible name is just "Switch to light/dark mode". It sits in the very
- * middle of the header: between the halves of the menu on computers (header.css), between the
- * logo and ☰ on phones.
+ * the button, so its accessible name is just "Switch to light/dark mode". It sits in the middle
+ * of the header (between the halves of the menu on computers, header.css; between the logo and ☰
+ * on phones), standing on the header's bottom line: the stone lies on it, like on the ground.
  */
 .spark-switch {
   position: absolute;
-  top: calc(50% - 22px);
+  bottom: 0;
   left: calc(50% - 22px);
   width: 44px;
   height: 44px;
@@ -1668,7 +1669,7 @@ h1.heading {
 
 .spark-toggle {
   display: grid;
-  place-items: center;
+  place-items: end center;
   width: 44px;
   height: 44px;
   padding: 0;
@@ -1688,19 +1689,25 @@ h1.heading {
   pointer-events: none;
 }
 
-/* Lit: the brand's dot. */
+/*
+ * Lit: the brand's red, a stone lit a little from above (a faint highlight, a darker underside),
+ * so it reads as a round thing lying there rather than a flat mark.
+ */
 .spark-dot {
   position: relative;
   width: var(--spark-dot-size);
   height: var(--spark-dot-size);
   border-radius: 50%;
-  background: var(--accent);
-  transition:
-    background-color 0.2s var(--ease-out),
-    transform 0.2s var(--ease-out);
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--accent) 65%, #ffffff),
+    var(--accent) 45%,
+    color-mix(in srgb, var(--accent) 75%, #000000)
+  );
+  transition: transform 0.2s var(--ease-out);
 }
 
-/* Dark: a grey stone, lit a little from above. */
+/* Dark: a grey flint, lit a little from above. */
 [data-theme='dark'] .spark-dot {
   background: radial-gradient(
     circle at 35% 30%,
@@ -1709,10 +1716,39 @@ h1.heading {
   );
 }
 
-/* Hover: the stone swells a little, ready to be struck. */
+/* Where the stone touches the line, a small soft shadow; it goes when the stone does. */
+.spark-shadow {
+  position: absolute;
+  z-index: -1;
+  bottom: -2px;
+  left: 50%;
+  width: 14px;
+  height: 4px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.35), transparent);
+  transition:
+    opacity 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+
+[data-theme='dark'] .spark-shadow {
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.7), transparent);
+}
+
+.spark-dot.is-away ~ .spark-shadow {
+  opacity: 0;
+}
+
+/* Hover: the stone is picked up, ready to throw (its shadow stays on the ground, smaller). */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .spark-toggle:hover .spark-dot {
-    transform: scale(1.2);
+    transform: translateY(-5px) scale(1.1);
+  }
+
+  .spark-toggle:hover .spark-shadow {
+    opacity: 0.55;
+    transform: scale(0.7);
   }
 }
 
@@ -1778,6 +1814,19 @@ h1.heading {
 
 .spark-dot.is-away {
   visibility: hidden;
+}
+
+/* Aiming (spark/aim-arc.js): the dotted path the stone will fly, over the whole screen. */
+.aim-arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2.5;
+  stroke-linecap: round;
 }
 
 /* The strike: a flash and sparks from where the stones touch (placed from JS). */
@@ -2328,7 +2377,7 @@ a.social-link:focus-visible {
 
 /* ---- components/hero.css ---- */
 
-/* Hero section. The home variant fills the first screen with large type alone. */
+/* Hero section. The home variant is the first screen, a poster: large type alone. */
 
 .hero {
   position: relative;
@@ -2365,31 +2414,70 @@ a.social-link:focus-visible {
   padding-top: clamp(16px, 3vw, 40px);
 }
 
-/* ---- home: the first screen, type alone ---- */
+/* ---- home: the first screen, a poster ---- */
 
 /*
- * The copy, centred in the first screen minus the header. A strip of the next section (the red
- * band) shows below, so the page plainly goes on.
+ * The title spans the width; on computers the description and buttons sit under it on the
+ * right, and a strip of the next section (the red band) shows below, so the page plainly goes on.
  */
 .hero-home {
   display: flex;
   align-items: center;
   min-height: clamp(520px, calc(100svh - 72px - 56px), 900px);
-  padding: clamp(48px, 8vh, 96px) 0;
+  padding: clamp(40px, 7vh, 88px) 0;
 }
 
+/* The title is sized from this box's width (cqi). */
 .hero-home .container {
   width: 100%;
+  container-type: inline-size;
 }
 
-/* The home title is the whole first screen, so it is larger than other page titles. */
-.hero-home h1.heading {
-  font-size: clamp(min(2.9rem, 11.5vw), 9vw, 8rem);
+/*
+ * The title's longest line spans the width: "Digital Marketing" is 7.58 times the font size wide,
+ * "գործակալություն" 8.30 and "маркетинговое" 7.08 (measured in Mardoto Black; the measures below
+ * leave 2% to spare). On a short screen it stays small enough that the buttons are still on the
+ * first screen: its three lines take 2.85 times the font size, the rest about 380px. (`.hero`
+ * twice: this wins over the other titles' sizes, Armenian ones included.)
+ */
+.hero.hero-home h1.heading {
+  --title-measure: 7.75;
+  max-width: none;
+  margin-bottom: clamp(24px, 5vh, 56px);
+  font-size: min(100cqi / var(--title-measure), (100svh - 380px) / 2.85);
+  line-height: 0.92;
 }
 
-/* Armenian: "մարքեթինգային" and "գործակալություն" are the longest words; this keeps them inside. */
 :lang(hy) .hero-home h1.heading {
-  font-size: clamp(min(2.9rem, 9.6vw), 8vw, 7.4rem);
+  --title-measure: 8.5;
+}
+
+:lang(ru) .hero-home h1.heading {
+  --title-measure: 7.25;
+}
+
+@media (min-width: 960px) {
+  .hero-home .hero-text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+    column-gap: 48px;
+  }
+
+  .hero-home .hero-text > * {
+    grid-column: 2;
+  }
+
+  .hero-home h1.heading {
+    grid-column: 1 / -1;
+  }
+
+  .hero-home .lead {
+    margin-top: 0;
+  }
+
+  .hero-home .btn-row {
+    margin-bottom: 0;
+  }
 }
 
 /*
@@ -2430,11 +2518,38 @@ a.social-link:focus-visible {
   font-weight: 500;
 }
 
-/* Phones: the copy from the top, at its own height, the red band right after it. */
+/*
+ * Phones: the first screen is the poster. The title at the top, as wide as the screen; the
+ * description and buttons at the bottom, where the thumb is, above the call / WhatsApp bar
+ * (mobile-bar.css, 12px from the edge and about 56px tall).
+ */
 @media (max-width: 759px) {
   .hero-home {
-    min-height: 0;
-    padding: 32px 0 56px;
+    align-items: stretch;
+    min-height: calc(100svh - 73px);
+    padding: 28px 0 96px;
+  }
+
+  .hero-home .container {
+    display: flex;
+  }
+
+  .hero-home .hero-text {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero.hero-home h1.heading {
+    font-size: calc(100cqi / var(--title-measure));
+  }
+
+  .hero-home .lead {
+    margin-top: auto;
+  }
+
+  .hero-home .btn-row {
+    margin-bottom: 0;
   }
 }
 
