@@ -625,6 +625,10 @@ const navigationEntry = {
   path: `${CONTENT}/navigation.json`,
   format: 'json',
   fields: [
+    text('home', 'Name of the home page', {
+      description:
+        'In the breadcrumbs search engines show ("Home › Pricing"); the logo leads home.',
+    }),
     list(
       object('header', 'Menu', [
         text('label', 'Label'),

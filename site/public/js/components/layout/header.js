@@ -16,10 +16,11 @@ const WIDE_NAV_MIN_PX = 1120
 const isWideScreen = () => window.matchMedia(`(min-width: ${WIDE_NAV_MIN_PX}px)`).matches
 
 /**
- * Logo, navigation (with a "Services" submenu) and the offer button (a free audit), WhatsApp,
- * the language menu and the phone menu button, with the theme switch (a stone that strikes the
- * logo's dot) just after the logo. On phones the menu fills the screen and also holds a labelled
- * theme row, the languages and call / WhatsApp buttons.
+ * Logo, the pages (with a "Services" submenu; the logo is the way home) in the middle, and the
+ * things to act on at the right: WhatsApp, the language menu and the offer button (a free audit),
+ * with the theme switch (a stone that strikes the logo's dot) just after the logo. On phones the
+ * menu fills the screen and holds the pages, a labelled theme row, the languages, the offer and
+ * call / WhatsApp buttons.
  */
 export function renderHeader(header) {
   // The logo's dot is the second stone: the theme switch's stone flies to strike it.
@@ -32,14 +33,13 @@ export function renderHeader(header) {
     'nav',
     { class: 'nav', id: 'site-nav', 'aria-label': ui('common', 'menu') },
     h('ul', { class: 'nav-links' }, navigation.header.map(navItem)),
-    // The offer (a free audit): its note prefills the contact form's message.
-    button(navigation.cta, { size: 'small' }),
-    // Phone menu only (header.css): the theme row, languages and direct contact at the bottom.
+    // Phone menu only (header.css): the theme row, languages, the offer and direct contact.
     h(
       'div',
       { class: 'nav-extras' },
       themeRow.element,
       languageSwitch(),
+      offerButton(),
       h(
         'div',
         { class: 'nav-contact' },
@@ -81,12 +81,16 @@ export function renderHeader(header) {
         { class: 'header-tools' },
         whatsappLink(),
         languageMenu(),
+        offerButton(),
         themeSwitch.element,
         menuToggle,
       ),
     ),
   )
 }
+
+/** The offer (a free audit): its note prefills the contact form's message. */
+const offerButton = () => button(navigation.cta, { size: 'small' })
 
 /** Wide screens: WhatsApp at a glance beside the offer (phones have it in the bottom bar). */
 const whatsappLink = () =>
