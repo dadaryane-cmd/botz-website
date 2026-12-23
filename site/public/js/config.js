@@ -40,6 +40,12 @@ export const DEFAULT_CONTRACT_LENGTH = 3
 export const MAX_ADDON_QUANTITY = 20
 
 /**
+ * Phones: below this width the pricing tool folds its long lists and the comparison shows one
+ * contract length at a time (pricing.css, comparison.css use the same width).
+ */
+export const PHONE_QUERY = '(max-width: 720px)'
+
+/**
  * Packages taken off the price list, and the one an old estimate link or saved choice opens
  * instead (pricing review, December 2026).
  */

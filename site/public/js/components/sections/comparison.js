@@ -6,7 +6,7 @@
  * once open they show one contract length at a time, picked with the same buttons (and the same
  * shared choice) as the pricing tool's.
  */
-import { CONTRACT_LENGTHS, PACKAGE_CATEGORIES } from '../../config.js'
+import { CONTRACT_LENGTHS, PACKAGE_CATEGORIES, PHONE_QUERY } from '../../config.js'
 import { catalog } from '../../content/index.js'
 import { h } from '../../lib/dom.js'
 import { formatAmd, formatMonths } from '../../lib/format.js'
@@ -15,9 +15,6 @@ import { isRecurring, priceFor } from '../../pricing/engine.js'
 import { categoryLabel, categoryName, estimatePath } from '../../pricing/estimate.js'
 import { getSelection, subscribe, updateSelection } from '../../pricing/selection.js'
 import { heading, lead, section } from './section.js'
-
-/** Below this width the tables show one contract length at a time (comparison.css). */
-const PHONE_QUERY = '(max-width: 720px)'
 
 export function renderComparison(config) {
   const categories = config.categories?.length ? config.categories : PACKAGE_CATEGORIES

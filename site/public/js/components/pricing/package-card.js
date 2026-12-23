@@ -1,4 +1,5 @@
 /** One package in the pricing tool: name, price for the chosen length and a select button. */
+import { PHONE_QUERY } from '../../config.js'
 import { catalog } from '../../content/index.js'
 import { h } from '../../lib/dom.js'
 import { formatAmd, formatMonths } from '../../lib/format.js'
@@ -6,12 +7,10 @@ import { hasText, t, ui } from '../../lib/i18n.js'
 import { external } from '../../lib/links.js'
 import { availableLengths, findPackage, isRecurring, priceFor } from '../../pricing/engine.js'
 import { packageTitle, packageWhatsappHref } from '../../pricing/estimate.js'
+import { includesShown } from '../../pricing/includes.js'
 import { updateSelection } from '../../pricing/selection.js'
 import { animatedAmount } from '../animated-amount.js'
 import { whatsappIcon } from '../whatsapp-link.js'
-
-/** How many "What's included" items a card shows before "Show all". */
-const INCLUDES_SHOWN = 4
 
 /** Packages whose full list is open; the tool re-renders on every change and keeps them open. */
 const openLists = new Set()
@@ -92,38 +91,45 @@ function buyingDetails(pkg, selection, price, isSelected) {
 /**
  * What the package includes each month (content/catalog.json), with its note if any. The first
  * few items show at once; the rest open under "Show all", so the cards stay short and even. A wide
- * card has the room to show them all.
+ * card has the room to show them all. On a phone the whole list and the note open under one
+ * "What's included (8)" button (pricing/includes.js).
  */
 function includedList(pkg, wide) {
-  const count = wide ? pkg.includes.length : INCLUDES_SHOWN
+  const compact = window.matchMedia(PHONE_QUERY).matches
+  const count = includesShown({ total: pkg.includes.length, wide, compact })
   const shown = pkg.includes.slice(0, count)
   const more = pkg.includes.slice(count)
+  const note = hasText(pkg.note) && h('p', { class: 'muted small' }, t(pkg.note))
   const items = (texts) =>
     h(
       'ul',
       { class: 'check-list' },
       texts.map((text) => h('li', null, t(text))),
     )
+  const summary = compact
+    ? ui('pricing', 'includedCount', { n: pkg.includes.length })
+    : ui('pricing', 'showAllIncluded', { n: pkg.includes.length })
   return h(
     'div',
     { class: 'package-includes' },
-    h('p', { class: 'label' }, ui('pricing', 'includedTitle')),
-    items(shown),
+    !compact && h('p', { class: 'label' }, ui('pricing', 'includedTitle')),
+    shown.length > 0 && items(shown),
     more.length > 0 &&
       h(
         'details',
         {
-          class: 'package-more',
+          class: compact ? 'package-more is-whole' : 'package-more',
           open: openLists.has(pkg.key),
           ontoggle: (event) => {
             if (event.target.open) openLists.add(pkg.key)
             else openLists.delete(pkg.key)
           },
         },
-        h('summary', null, ui('pricing', 'showAllIncluded', { n: pkg.includes.length })),
+        h('summary', null, summary),
         items(more),
+        compact && note,
       ),
-    hasText(pkg.note) && h('p', { class: 'muted small' }, t(pkg.note)),
+    !compact && note,
   )
 }
 

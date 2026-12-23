@@ -1,0 +1,5 @@
+
+> start
+> node scripts/serve.js
+
+BOTZ site: http://localhost:8080

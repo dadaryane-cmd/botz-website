@@ -171,6 +171,17 @@
   cursor: pointer;
 }
 
+/* Phones: the whole list under "What's included (8)", between the tagline and the price. */
+.package-more.is-whole summary {
+  margin: 0 0 -4px;
+  padding-block: 12px;
+  font-size: 0.9rem;
+}
+
+.package-more.is-whole .check-list {
+  margin-top: 4px;
+}
+
 /* The rest of the list opens smoothly where the browser can animate to "auto" height (as the FAQ). */
 @media (prefers-reduced-motion: no-preference) {
   @supports (interpolate-size: allow-keywords) {
@@ -219,6 +230,27 @@
   margin: 0 0 16px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
+}
+
+/*
+ * Phones: Select and WhatsApp side by side under the price, one row instead of two; on the
+ * narrowest phones, where "WhatsApp" would not fit beside "Select", one under the other.
+ */
+@media (max-width: 720px) {
+  .package-buy {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+    gap: 8px;
+  }
+
+  .package-price {
+    grid-column: 1 / -1;
+    margin-bottom: 8px;
+  }
+
+  .package-buy .package-whatsapp {
+    margin-top: 0;
+  }
 }
 
 /*
@@ -285,6 +317,22 @@
 
 .addons {
   margin-top: 40px;
+}
+
+/* The extras' fold: always open on a larger screen, so its button shows on phones only. */
+.addons-fold > summary {
+  display: none;
+  list-style: none;
+}
+
+.addons-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .addons-fold:not([open]) > summary {
+    display: inline-flex;
+  }
 }
 
 /* Two columns where there is room, so the list of extras stays short. */

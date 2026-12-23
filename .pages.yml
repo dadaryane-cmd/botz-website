@@ -1866,6 +1866,9 @@ content:
           - name: includedTitle
             label: Included title
             component: line
+          - name: includedCount
+            label: Included count
+            component: line
           - name: showAllIncluded
             label: Show all included
             component: line

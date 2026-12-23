@@ -261,6 +261,11 @@
       "en": "What's included",
       "ru": "Что входит"
     },
+    "includedCount": {
+      "hy": "Ինչ է ներառված ({n})",
+      "en": "What's included ({n})",
+      "ru": "Что входит ({n})"
+    },
     "showAllIncluded": {
       "hy": "Ցույց տալ բոլորը ({n})",
       "en": "Show all ({n})",

@@ -2,23 +2,47 @@
  * Extras in the pricing tool, each with an add button or a quantity stepper. Most are paid once;
  * a monthly one (ads management) is paid each month of the contract.
  */
-import { MAX_ADDON_QUANTITY } from '../../config.js'
+import { MAX_ADDON_QUANTITY, PHONE_QUERY } from '../../config.js'
 import { catalog } from '../../content/index.js'
 import { h } from '../../lib/dom.js'
 import { formatAmd } from '../../lib/format.js'
 import { t, ui } from '../../lib/i18n.js'
 import { getSelection, updateSelection } from '../../pricing/selection.js'
 
+/** Once the visitor opens the list on a phone it stays open: the tool re-renders on each change. */
+let openedOnPhone = false
+
+/**
+ * On a phone the list sits folded under "Show all (7)" (pricing.css), unless an extra is already
+ * chosen; on a larger screen it is always open.
+ */
 export function addonList(selection) {
+  const hasChosen = Object.keys(selection.addons).length > 0
+  const open = openedOnPhone || hasChosen || !window.matchMedia(PHONE_QUERY).matches
   return h(
     'div',
     { class: 'addons' },
     h('h3', null, ui('pricing', 'addonsTitle')),
     h('p', { class: 'muted' }, ui('pricing', 'addonsIntro')),
     h(
-      'ul',
-      { class: 'addon-list' },
-      catalog.addons.map((addon) => addonRow(addon, selection.addons[addon.key] ?? 0)),
+      'details',
+      {
+        class: 'addons-fold',
+        open,
+        ontoggle: (event) => {
+          if (event.target.open) openedOnPhone = true
+        },
+      },
+      h(
+        'summary',
+        { class: 'btn btn-secondary btn-small' },
+        ui('pricing', 'showAllIncluded', { n: catalog.addons.length }),
+      ),
+      h(
+        'ul',
+        { class: 'addon-list' },
+        catalog.addons.map((addon) => addonRow(addon, selection.addons[addon.key] ?? 0)),
+      ),
     ),
   )
 }
