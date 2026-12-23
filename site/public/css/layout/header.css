@@ -2,7 +2,7 @@
 
 /*
  * The height of the header's row: full at the top of the page, compact once it is scrolled
- * (compact-header.js). Registered so the change can glide; the bulb and the phone menu follow it.
+ * (compact-header.js). Registered so the change can glide; the phone menu follows it.
  */
 @property --header-row {
   syntax: '<length>';
@@ -13,15 +13,13 @@
 .site-header {
   --header-row: 72px;
   --header-height: calc(var(--header-row) + 1px);
-  /* The bulb (44px button, centred in the row) hangs from the header's top edge. */
-  --bulb-drop: calc((44px - var(--header-row)) / 2);
   position: sticky;
   top: 0;
   z-index: 50;
   /* As the row gets shorter its place is kept, so the page below never moves. */
   margin-bottom: calc(72px - var(--header-row));
   border-bottom: 1px solid var(--border);
-  /* The bulb's glow must not widen the page; vertically it may hang below the header. */
+  /* The switch's sparks must not widen the page; vertically they may fall below the header. */
   overflow-x: clip;
   transition:
     --header-row 0.25s var(--ease-out),
@@ -49,6 +47,8 @@
 }
 
 .header-bar {
+  /* The theme switch is placed just after the logo (spark-toggle.css). */
+  position: relative;
   display: flex;
   align-items: center;
   gap: 20px;
@@ -68,18 +68,43 @@
 
 /*
  * Compact, the logo is scaled from its left edge (104px of 128px): a transform costs the browser
- * nothing per frame, where a changing width would lay out the header again each time.
+ * nothing per frame, where a changing width would lay out the header again each time. The letters
+ * and the dot are scaled together.
  */
-.logo img {
+.logo-mark {
+  position: relative;
   display: block;
-  width: 128px;
-  height: auto;
   transform-origin: left center;
   transition: transform 0.25s var(--ease-out);
 }
 
-.is-compact .logo img {
+.logo img {
+  display: block;
+  width: 128px;
+  height: auto;
+}
+
+.is-compact .logo-mark {
   transform: scale(0.8125);
+}
+
+/*
+ * The logo's dot, where the drawing has it (measured from the picture drawn at 128px: the dot
+ * is 10.96px across, centred 41.75px from the left and 5.94px from the top). Red by day, white
+ * at night, like the letters. The theme switch's stone strikes it (spark-toggle.css).
+ */
+.logo-dot {
+  position: absolute;
+  top: 1.07%;
+  left: 28.34%;
+  width: 8.56%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #931c16;
+}
+
+[data-theme='dark'] .logo-dot {
+  background: #ffffff;
 }
 
 /* One logo per theme; switching themes is pure CSS. */
@@ -90,8 +115,7 @@
 
 /*
  * Wide screens: the pages in the middle, the things to act on at the right. The logo and the
- * tools take equal columns, so the pages sit in the header's middle; where the tools need more
- * room than their half, the pages give way a little to the left.
+ * tools take equal columns, so the pages sit in the header's middle whatever the tools' width.
  */
 @media (min-width: 1120px) {
   .header-bar {
@@ -109,6 +133,7 @@
 }
 
 .nav {
+  flex: 1;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -233,18 +258,20 @@
   }
 }
 
-/* Languages, the offer and call / WhatsApp inside the menu are for phones only. */
+/* The theme row, languages, the offer and call / WhatsApp inside the menu are for phones only. */
 .nav-extras {
   display: none;
 }
 
+/* WhatsApp, the language and the offer, the offer last: the one red button, at the end. */
 .header-tools {
+  flex: none;
   display: flex;
+  justify-content: flex-end;
   align-items: center;
   gap: 8px;
 }
 
-/* The offer last before the lamp: the one red button, at the end. */
 .header-tools > .btn {
   margin-left: 8px;
 }
@@ -440,8 +467,8 @@
 
 /*
  * Below 1120px (header.js WIDE_NAV_MIN_PX) a full-screen menu behind ☰. The full header (logo,
- * menu, WhatsApp, language, the offer, lamp) needs about 1080px in the longest language
- * (Armenian) to stay on one line with the logo at full size.
+ * menu, WhatsApp, language, the offer, theme switch) needs about 1080px in the longest language
+ * (Armenian) to stay on one line with the logo at full size and the menu centred.
  */
 @media (max-width: 1119px) {
   .menu-toggle {
@@ -449,12 +476,13 @@
   }
 
   .header-tools {
+    width: auto;
     margin-left: auto;
   }
 
   /*
-   * The header keeps logo, lamp and ☰; the languages and the offer move into the menu, WhatsApp
-   * to the bar.
+   * The header keeps logo, theme switch and ☰; the languages and the offer move into the menu,
+   * WhatsApp to the bar.
    */
   .header-tools > .language-menu,
   .header-tools > .btn,
@@ -595,19 +623,24 @@
   }
 
   /*
-   * Everything to act on sits together at the bottom, within the thumb's reach: the languages,
-   * the offer, then call and WhatsApp.
+   * Everything to act on sits together at the bottom, within the thumb's reach: the theme row,
+   * the languages, the offer, then call and WhatsApp.
    */
   .nav-extras {
     display: contents;
   }
 
-  /* The three languages share the width equally. */
+  /* At the bottom: the theme row (spark-toggle.css), then the three languages, sharing the width. */
+  .nav-theme {
+    order: 1;
+    margin-top: auto;
+  }
+
   .nav-extras .language-switch {
     order: 1;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    margin-top: auto;
+    margin-top: 8px;
   }
 
   /* Full size here, as the call and WhatsApp buttons under it (the header's is small). */
@@ -633,7 +666,7 @@
   }
 
   /* 84px of 100px. */
-  .is-compact .logo img {
+  .is-compact .logo-mark {
     transform: scale(0.84);
   }
 }

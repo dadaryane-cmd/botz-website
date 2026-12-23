@@ -36,10 +36,6 @@
     <link rel="modulepreload" href="js/components/blog/article.js" />
     <link rel="modulepreload" href="js/components/blog/markdown.js" />
     <link rel="modulepreload" href="js/components/blog/post-meta.js" />
-    <link rel="modulepreload" href="js/components/bulb/bulb-toggle.js" />
-    <link rel="modulepreload" href="js/components/bulb/lamp-light.js" />
-    <link rel="modulepreload" href="js/components/bulb/lamp-play.js" />
-    <link rel="modulepreload" href="js/components/bulb/tip-card.js" />
     <link rel="modulepreload" href="js/components/cursor/follower.js" />
     <link rel="modulepreload" href="js/components/cursor/index.js" />
     <link rel="modulepreload" href="js/components/cursor/price-tip.js" />
@@ -79,6 +75,19 @@
     <link rel="modulepreload" href="js/components/sections/services.js" />
     <link rel="modulepreload" href="js/components/sections/split.js" />
     <link rel="modulepreload" href="js/components/sections/team.js" />
+    <link rel="modulepreload" href="js/components/spark/aim-arc.js" />
+    <link rel="modulepreload" href="js/components/spark/flight.js" />
+    <link rel="modulepreload" href="js/components/spark/fuse-run.js" />
+    <link rel="modulepreload" href="js/components/spark/fuse.js" />
+    <link rel="modulepreload" href="js/components/spark/held-look.js" />
+    <link rel="modulepreload" href="js/components/spark/slingshot.js" />
+    <link rel="modulepreload" href="js/components/spark/spark-burst.js" />
+    <link rel="modulepreload" href="js/components/spark/spark-toggle.js" />
+    <link rel="modulepreload" href="js/components/spark/sparks.js" />
+    <link rel="modulepreload" href="js/components/spark/stone-flight.js" />
+    <link rel="modulepreload" href="js/components/spark/strike-play.js" />
+    <link rel="modulepreload" href="js/components/spark/theme-row.js" />
+    <link rel="modulepreload" href="js/components/spark/tip-card.js" />
     <link rel="modulepreload" href="js/components/statement.js" />
     <link rel="modulepreload" href="js/components/whatsapp-link.js" />
     <link rel="modulepreload" href="js/config.js" />
@@ -98,6 +107,8 @@
     <link rel="modulepreload" href="js/lib/i18n.js" />
     <link rel="modulepreload" href="js/lib/letters.js" />
     <link rel="modulepreload" href="js/lib/links.js" />
+    <link rel="modulepreload" href="js/lib/live-layer.js" />
+    <link rel="modulepreload" href="js/lib/low-power.js" />
     <link rel="modulepreload" href="js/lib/page.js" />
     <link rel="modulepreload" href="js/lib/people.js" />
     <link rel="modulepreload" href="js/lib/reveal.js" />
@@ -119,7 +130,9 @@
     <link rel="modulepreload" href="js/services/web3forms.js" />
     <script>
       // Classic script in <head>, run before the page paints (block-scoped: no globals).
-      // 1. Theme: the saved choice, else light (the brand's red on white), set now so the page never flashes the other theme.
+      // 1. Theme: the saved choice, else the device's (dark if the visitor's phone or computer is set to
+      //    dark), set now so the page never flashes the other theme. Only a choice made with the switch
+      //    is saved: until then each visit follows the device again.
       // 2. Early fetches for the first screen, which the browser would otherwise find only once the
       //    script has drawn the page: the fonts its text uses in the page's language. Fonts that arrive
       //    after the text is drawn re-wrap it
@@ -136,7 +149,8 @@
         }
 
         const savedTheme = readSaved('theme')
-        const theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'light'
+        const deviceTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        const theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : deviceTheme
         root.dataset.theme = theme
 
         // The language is the address's (js/lib/urls.js): the en/ and ru/ folders under the site's

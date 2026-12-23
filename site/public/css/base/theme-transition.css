@@ -1,6 +1,7 @@
 /*
- * Theme change (js/lib/theme.js): a circle of the new theme spreading from the bulb
- * (View Transitions API), or a short crossfade where that is not supported.
+ * Theme change (js/lib/theme.js): the new theme opening up and down from the header's line, lit
+ * by the theme switch (View Transitions API, animated from JS; the new page's picture lies over
+ * the old one), or a short crossfade where that is not supported.
  */
 
 ::view-transition-old(root),
@@ -9,77 +10,67 @@
   mix-blend-mode: normal;
 }
 
-/* Turning off: the old (light) page shrinks into the bulb, so it must be on top. */
-html[data-vt='off']::view-transition-old(root) {
-  z-index: 2;
-}
-
-html[data-vt='off']::view-transition-new(root) {
-  z-index: 1;
-}
-
-/* Soft-edged reveal: a feathered radial mask whose radius (--vt-r) is animated from JavaScript. */
-@property --vt-r {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
-}
-
-html[data-vt='on'][data-vt-soft]::view-transition-new(root),
-html[data-vt='off'][data-vt-soft]::view-transition-old(root) {
-  --vt-mask: radial-gradient(
-    circle at var(--vt-x) var(--vt-y),
-    #000 calc(var(--vt-r) - var(--vt-feather)),
-    rgb(0 0 0 / 0.55) calc(var(--vt-r) - var(--vt-feather) * 0.45),
-    transparent var(--vt-r)
-  );
-  mask-image: var(--vt-mask);
-}
-
-/* The page being covered stays fully visible until the animation takes over. */
-html[data-vt='off'][data-vt-soft]::view-transition-old(root) {
-  --vt-r: 400vmax;
-}
-
-/* The bulb gets its own live layer, so it keeps swinging and glowing during the reveal. */
-html[data-vt] .bulb-toggle {
-  view-transition-name: theme-bulb;
-}
-
-::view-transition-group(theme-bulb),
-::view-transition-new(theme-bulb) {
-  animation: none;
-}
-
-::view-transition-old(theme-bulb) {
-  display: none;
+/*
+ * What moves while the theme changes, over the whole page (js/lib/live-layer.js). Cut to the
+ * screen: shown live during the reveal, anything spilling past it would make the browser fit its
+ * picture differently.
+ */
+.live-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 /*
- * The cord and wire are drawn over both themes at once while the circle spreads from the bulb:
- * in either theme's text colour they would vanish against the other and leave the bead floating
- * on its own. Halfway between navy and blush, they show on both.
+ * The switch, the logo's dot (struck by the switch's stone when the light comes on) and the live
+ * layer (the flying stone, the sparks) are shown live during the reveal, so
+ * they keep moving while the page is a snapshot. The live layer covers the page and never moves
+ * itself.
  */
-html[data-vt] .bulb-toggle {
-  --bulb-wire: color-mix(in srgb, var(--bg) 50%, var(--inverse-bg));
-  --bulb-cord: color-mix(in srgb, var(--bg) 50%, var(--inverse-bg));
+html[data-vt] .spark-toggle {
+  view-transition-name: theme-switch;
 }
 
-/* Snapshots must show final colours, not mid-transition ones (the live bulb keeps its own). */
+html[data-vt='on'] .logo-dot {
+  view-transition-name: theme-logo-dot;
+}
+
+html[data-vt] .live-layer {
+  view-transition-name: theme-live;
+}
+
+::view-transition-group(theme-switch),
+::view-transition-new(theme-switch),
+::view-transition-group(theme-logo-dot),
+::view-transition-new(theme-logo-dot),
+::view-transition-group(theme-live),
+::view-transition-new(theme-live) {
+  animation: none;
+}
+
+::view-transition-old(theme-switch),
+::view-transition-old(theme-logo-dot),
+::view-transition-old(theme-live) {
+  display: none;
+}
+
+/* Snapshots must show final colours, not mid-transition ones (the live switch keeps its own). */
 html[data-vt],
-html[data-vt] *:not(.bulb-toggle, .bulb-toggle *) {
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .live-layer *) {
   transition: none !important;
 }
 
 /*
  * Frame rate: the new page is drawn live under the spreading circle, and anything still moving
- * on it (the sign's bulbs, headings sliding in…) makes the browser redraw the whole screen on every
- * frame. Holding those animations for the moment of the reveal lets it reuse one picture; only
- * the bulb keeps moving.
+ * on it (headings sliding in…) makes the browser redraw the whole screen on every frame. Holding
+ * those animations for the moment of the reveal lets it reuse one picture; only the switch, its
+ * flying stone and the sparks keep moving.
  */
-html[data-vt] *:not(.bulb-toggle, .bulb-toggle *),
-html[data-vt] *:not(.bulb-toggle, .bulb-toggle *)::before,
-html[data-vt] *:not(.bulb-toggle, .bulb-toggle *)::after {
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .live-layer *),
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .live-layer *)::before,
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .live-layer *)::after {
   animation-play-state: paused !important;
 }
 

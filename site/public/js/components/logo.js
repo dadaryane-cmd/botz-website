@@ -25,9 +25,18 @@ export const logoPicture = (theme, attributes = {}) =>
     ...attributes,
   })
 
-/** The header logo, one per theme. */
-export const logoImages = () =>
-  ['light', 'dark'].map((theme) => logoPicture(theme, { alt: t(site.name) }))
+/**
+ * The header logo: the letters (one picture per theme, images/botz-logo-*-no-dot.svg) with the
+ * logo's dot drawn on top as an element of its own, in exactly its place (header.css), so the
+ * dot can move on its own: the theme switch's stone strikes it (spark/spark-toggle.js).
+ */
+export function headerLogo() {
+  const letters = ['light', 'dark'].map((theme) =>
+    logoPicture(theme, { src: `images/botz-logo-${theme}-no-dot.svg`, alt: t(site.name) }),
+  )
+  const dot = h('span', { class: 'logo-dot', 'aria-hidden': 'true' })
+  return { element: h('span', { class: 'logo-mark' }, letters, dot), dot }
+}
 
 /**
  * Words right after the logo in a heading take the logo's proportions: a capital first letter

@@ -1,0 +1,105 @@
+/*
+ * The card of marketing tips that appears when a visitor keeps striking the theme switch
+ * (js/components/spark/tip-card.js).
+ */
+
+.tip-card {
+  position: fixed;
+  z-index: 60;
+  top: 84px;
+  right: var(--gutter);
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  width: min(340px, calc(100vw - 2 * var(--gutter)));
+  padding: 18px 52px 18px 20px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-small);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.28);
+  opacity: 0;
+  transform: translateY(-12px);
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+
+.tip-card.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.tip-card p {
+  margin: 0;
+}
+
+.tip-card-title {
+  font: 700 1.05rem var(--font-display);
+  color: var(--accent-text);
+}
+
+.tip-card-number {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tip-card-text {
+  line-height: 1.5;
+}
+
+/* A new tip fades in, so it is clear the text changed. */
+@media (prefers-reduced-motion: no-preference) {
+  .tip-card-body.is-new {
+    animation: tip-card-in 0.4s var(--ease-out);
+  }
+}
+
+@keyframes tip-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.tip-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-top: 6px;
+}
+
+.tip-card-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.tip-card-close:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Phones: centred near the bottom, above the call / WhatsApp bar. */
+@media (max-width: 720px) {
+  .tip-card {
+    top: auto;
+    bottom: 84px;
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    transform: translateY(12px);
+  }
+}

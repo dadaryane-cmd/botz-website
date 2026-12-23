@@ -1,0 +1,281 @@
+/*
+ * Theme switch: one dot, a flint stone (js/components/spark/spark-toggle.js); the logo's dot is
+ * the other. It lies on the header's bottom line, flat and crisp like the logo's dot: grey in
+ * dark mode, brand red in light mode. It flies to the logo and strikes the logo's dot; sparks
+ * fall on the header's line, which burns along like a fuse, and the light opens from it.
+ * Switched off, the stone hops, the dark runs along the line and opens from it.
+ */
+
+:root {
+  --spark-dot-size: 10px;
+  /* The phone menu's row shows two stones side by side. */
+  --spark-gap: 6px;
+}
+
+/*
+ * The button and, under it, its tooltip and lines. Those texts are decoration and stay outside
+ * the button, so its accessible name is just "Switch to light/dark mode". It sits just after the
+ * logo, standing on the header's bottom line: the stone lies on it, like on the ground, 14px past
+ * the logo's last letter. `--logo-drawn` is the logo's width as drawn (header.css), which shrinks
+ * in the compact header; the switch follows it with a transform, as the logo is scaled.
+ */
+.spark-switch {
+  --logo-drawn: 128px;
+  position: absolute;
+  bottom: 0;
+  /* The logo starts after the page margin (--gutter, layout.css). */
+  left: calc(var(--gutter) + 128px + 14px - 22px);
+  width: 44px;
+  height: 44px;
+  transform: translateX(calc(var(--logo-drawn) - 128px));
+  transition: transform 0.25s var(--ease-out);
+}
+
+.is-compact .spark-switch {
+  --logo-drawn: 104px;
+}
+
+@media (max-width: 420px) {
+  .spark-switch {
+    --logo-drawn: 100px;
+  }
+
+  .is-compact .spark-switch {
+    --logo-drawn: 84px;
+  }
+}
+
+.spark-toggle {
+  display: grid;
+  place-items: end center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  /* Held to aim (spark/slingshot.js): no text selection or phone callout. */
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.spark-dots {
+  position: relative;
+  /* The halo sits behind the stone without slipping behind the header. */
+  isolation: isolate;
+  display: flex;
+  pointer-events: none;
+}
+
+/* Lit: the brand's red, flat like the logo's dot. */
+.spark-dot {
+  position: relative;
+  width: var(--spark-dot-size);
+  height: var(--spark-dot-size);
+  border-radius: 50%;
+  background: var(--accent);
+  transition: transform 0.2s var(--ease-out);
+}
+
+/* Dark: a grey flint. */
+[data-theme='dark'] .spark-dot {
+  background: var(--muted);
+}
+
+/* Hover: the stone is picked up, ready to throw. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .spark-toggle:hover .spark-dot {
+    transform: translateY(-4px);
+  }
+}
+
+/*
+ * ---- what flies outside the switch: the stone on its way to the logo and the sparks, in the
+ * live layer over the whole page (lib/live-layer.js, css/base/theme-transition.css) ----
+ */
+
+/* The flying copy of the stone, placed and sized from JS; its place in the switch stays empty. */
+.live-layer > .spark-dot {
+  position: absolute;
+}
+
+.spark-dot.is-away {
+  visibility: hidden;
+}
+
+/* Aiming (spark/aim-arc.js): the dotted path the stone will fly, over the whole screen. */
+.aim-arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/*
+ * The header's line as a fuse (spark/fuse.js), over the header's 1px bottom border: bright red
+ * fire in the dark; switching off, the charcoal of the night running over the light page.
+ */
+.theme-fuse {
+  position: absolute;
+  height: 2px;
+  margin-top: -1.5px;
+}
+
+.theme-fuse.is-on {
+  background: #ef4b3c;
+}
+
+.theme-fuse.is-off {
+  background: #1e2225;
+}
+
+/* The strike: a ring and sparks from where the stones touch (placed from JS). */
+.spark-burst {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* A thin ring that opens from the point of the strike and fades. */
+.spark-ring {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ffb21f;
+  border-radius: 50%;
+}
+
+/*
+ * A short, sharp streak, its head (right end) leading: it is turned about the head towards its
+ * path. Drawn in its colour (currentColor), which JS cools from white-hot to red as it flies.
+ */
+.spark {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  height: 2px;
+  border-radius: 1px;
+  color: #fff3c4;
+  background: currentColor;
+  transform-origin: 100% 50%;
+}
+
+/* ---- tooltip (hover / keyboard focus) ---- */
+
+.spark-tip {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + 8px);
+  left: 50%;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.16);
+  opacity: 0;
+  transform: translate(-50%, -4px);
+  transition:
+    opacity 0.15s var(--ease-out),
+    transform 0.15s var(--ease-out);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .spark-toggle:hover ~ .spark-tip {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+
+.spark-toggle:focus-visible ~ .spark-tip {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+.spark-tip.is-suppressed {
+  display: none;
+}
+
+/* ---- its lines (the first-visit intro, or when someone keeps switching): a bubble under it ---- */
+
+.spark-saying {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 12px);
+  left: 50%;
+  /* Sized by its text, not by the narrow button; it may wrap instead of running off a phone. */
+  width: max-content;
+  max-width: min(240px, 60vw);
+  padding: 6px 12px;
+  /* Round at one line, still neat when a longer line wraps to two. */
+  border-radius: 14px;
+  background: var(--text);
+  color: var(--bg);
+  font: 600 0.75rem var(--font-mono);
+  text-align: center;
+  /* Two even lines when it wraps, never one word left alone. */
+  text-wrap: balance;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.18);
+  opacity: 0;
+  transform: translate(-50%, -6px);
+  transition:
+    opacity 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+  pointer-events: none;
+}
+
+.spark-saying.is-visible {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+/* ---- the phone menu's row: the stones, and what striking them does ---- */
+
+.nav-theme {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.nav-theme-stones {
+  display: flex;
+  flex: none;
+  gap: var(--spark-gap);
+}
+
+.nav-theme-text {
+  display: grid;
+}
+
+.nav-theme-title {
+  font-weight: 700;
+}
+
+.nav-theme-action {
+  font-size: 0.875rem;
+  color: var(--muted);
+}

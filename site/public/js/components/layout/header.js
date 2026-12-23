@@ -4,9 +4,10 @@ import { h } from '../../lib/dom.js'
 import { getLanguage, rememberLanguage, t, ui } from '../../lib/i18n.js'
 import { phoneHref } from '../../lib/links.js'
 import { currentFile, currentPageIn } from '../../lib/page.js'
-import { renderBulbToggle } from '../bulb/bulb-toggle.js'
-import { logoImages } from '../logo.js'
+import { headerLogo } from '../logo.js'
 import { button } from '../sections/section.js'
+import { renderSparkToggle } from '../spark/spark-toggle.js'
+import { renderThemeRow } from '../spark/theme-row.js'
 import { whatsappIcon, whatsappLinkAttributes } from '../whatsapp-link.js'
 
 /** From this width the full navigation shows and the phone menu is not used (header.css). */
@@ -17,18 +18,26 @@ const isWideScreen = () => window.matchMedia(`(min-width: ${WIDE_NAV_MIN_PX}px)`
 /**
  * Logo, the pages (with a "Services" submenu; the logo is the way home) in the middle, and the
  * things to act on at the right: WhatsApp, the language menu and the offer button (a free audit),
- * then the bulb theme toggle and the phone menu button. On phones the menu fills the screen and
- * holds the pages, the languages, the offer and call / WhatsApp buttons.
+ * with the theme switch (a stone that strikes the logo's dot) just after the logo. On phones the
+ * menu fills the screen and holds the pages, a labelled theme row, the languages, the offer and
+ * call / WhatsApp buttons.
  */
 export function renderHeader(header) {
+  // The logo's dot is the second stone: the theme switch's stone flies to strike it.
+  const logo = headerLogo()
+  // The theme switch and its labelled row in the phone menu, kept in step.
+  const themeRow = renderThemeRow(() => themeSwitch.toggle())
+  const themeSwitch = renderSparkToggle({ onSwitch: themeRow.update, logoDot: logo.dot })
+
   const nav = h(
     'nav',
     { class: 'nav', id: 'site-nav', 'aria-label': ui('common', 'menu') },
     h('ul', { class: 'nav-links' }, navigation.header.map(navItem)),
-    // Phone menu only (header.css): languages, the offer and direct contact at the bottom.
+    // Phone menu only (header.css): the theme row, languages, the offer and direct contact.
     h(
       'div',
       { class: 'nav-extras' },
+      themeRow.element,
       languageSwitch(),
       offerButton(),
       h(
@@ -63,16 +72,17 @@ export function renderHeader(header) {
       'div',
       { class: 'container container-wide header-bar' },
       // Both logos are rendered; CSS shows the one for the current theme, so a theme change
-      // never re-renders the header (and never interrupts the bulb's animation).
-      h('a', { class: 'logo', href: 'index.html' }, logoImages()),
+      // never re-renders the header (and never interrupts the switch's animation).
+      h('a', { class: 'logo', href: 'index.html' }, logo.element),
       nav,
+      // The switch is placed just after the logo by CSS (spark-toggle.css).
       h(
         'div',
         { class: 'header-tools' },
         whatsappLink(),
         languageMenu(),
         offerButton(),
-        renderBulbToggle(),
+        themeSwitch.element,
         menuToggle,
       ),
     ),

@@ -1,7 +1,7 @@
 /**
  * A statement that lights up (section type `sign`): a large headline and a tagline whose words
- * brighten one after another as the section scrolls into view, with a warm glow behind them like
- * the header's lamp (css/components/statement.css). Scrolling back dims them again. Visitors who
+ * brighten one after another as the section scrolls into view, with a warm glow behind them
+ * (css/components/statement.css). Scrolling back dims them again. Visitors who
  * ask for less motion see it fully lit.
  */
 import { prefersReducedMotion } from '../lib/animation.js'

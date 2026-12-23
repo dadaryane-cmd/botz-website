@@ -962,7 +962,7 @@ h1.heading {
 
 /*
  * The height of the header's row: full at the top of the page, compact once it is scrolled
- * (compact-header.js). Registered so the change can glide; the bulb and the phone menu follow it.
+ * (compact-header.js). Registered so the change can glide; the phone menu follows it.
  */
 @property --header-row {
   syntax: '<length>';
@@ -973,15 +973,13 @@ h1.heading {
 .site-header {
   --header-row: 72px;
   --header-height: calc(var(--header-row) + 1px);
-  /* The bulb (44px button, centred in the row) hangs from the header's top edge. */
-  --bulb-drop: calc((44px - var(--header-row)) / 2);
   position: sticky;
   top: 0;
   z-index: 50;
   /* As the row gets shorter its place is kept, so the page below never moves. */
   margin-bottom: calc(72px - var(--header-row));
   border-bottom: 1px solid var(--border);
-  /* The bulb's glow must not widen the page; vertically it may hang below the header. */
+  /* The switch's sparks must not widen the page; vertically they may fall below the header. */
   overflow-x: clip;
   transition:
     --header-row 0.25s var(--ease-out),
@@ -1009,6 +1007,8 @@ h1.heading {
 }
 
 .header-bar {
+  /* The theme switch is placed just after the logo (spark-toggle.css). */
+  position: relative;
   display: flex;
   align-items: center;
   gap: 20px;
@@ -1028,18 +1028,43 @@ h1.heading {
 
 /*
  * Compact, the logo is scaled from its left edge (104px of 128px): a transform costs the browser
- * nothing per frame, where a changing width would lay out the header again each time.
+ * nothing per frame, where a changing width would lay out the header again each time. The letters
+ * and the dot are scaled together.
  */
-.logo img {
+.logo-mark {
+  position: relative;
   display: block;
-  width: 128px;
-  height: auto;
   transform-origin: left center;
   transition: transform 0.25s var(--ease-out);
 }
 
-.is-compact .logo img {
+.logo img {
+  display: block;
+  width: 128px;
+  height: auto;
+}
+
+.is-compact .logo-mark {
   transform: scale(0.8125);
+}
+
+/*
+ * The logo's dot, where the drawing has it (measured from the picture drawn at 128px: the dot
+ * is 10.96px across, centred 41.75px from the left and 5.94px from the top). Red by day, white
+ * at night, like the letters. The theme switch's stone strikes it (spark-toggle.css).
+ */
+.logo-dot {
+  position: absolute;
+  top: 1.07%;
+  left: 28.34%;
+  width: 8.56%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #931c16;
+}
+
+[data-theme='dark'] .logo-dot {
+  background: #ffffff;
 }
 
 /* One logo per theme; switching themes is pure CSS. */
@@ -1050,8 +1075,7 @@ h1.heading {
 
 /*
  * Wide screens: the pages in the middle, the things to act on at the right. The logo and the
- * tools take equal columns, so the pages sit in the header's middle; where the tools need more
- * room than their half, the pages give way a little to the left.
+ * tools take equal columns, so the pages sit in the header's middle whatever the tools' width.
  */
 @media (min-width: 1120px) {
   .header-bar {
@@ -1069,6 +1093,7 @@ h1.heading {
 }
 
 .nav {
+  flex: 1;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1193,18 +1218,20 @@ h1.heading {
   }
 }
 
-/* Languages, the offer and call / WhatsApp inside the menu are for phones only. */
+/* The theme row, languages, the offer and call / WhatsApp inside the menu are for phones only. */
 .nav-extras {
   display: none;
 }
 
+/* WhatsApp, the language and the offer, the offer last: the one red button, at the end. */
 .header-tools {
+  flex: none;
   display: flex;
+  justify-content: flex-end;
   align-items: center;
   gap: 8px;
 }
 
-/* The offer last before the lamp: the one red button, at the end. */
 .header-tools > .btn {
   margin-left: 8px;
 }
@@ -1400,8 +1427,8 @@ h1.heading {
 
 /*
  * Below 1120px (header.js WIDE_NAV_MIN_PX) a full-screen menu behind ☰. The full header (logo,
- * menu, WhatsApp, language, the offer, lamp) needs about 1080px in the longest language
- * (Armenian) to stay on one line with the logo at full size.
+ * menu, WhatsApp, language, the offer, theme switch) needs about 1080px in the longest language
+ * (Armenian) to stay on one line with the logo at full size and the menu centred.
  */
 @media (max-width: 1119px) {
   .menu-toggle {
@@ -1409,12 +1436,13 @@ h1.heading {
   }
 
   .header-tools {
+    width: auto;
     margin-left: auto;
   }
 
   /*
-   * The header keeps logo, lamp and ☰; the languages and the offer move into the menu, WhatsApp
-   * to the bar.
+   * The header keeps logo, theme switch and ☰; the languages and the offer move into the menu,
+   * WhatsApp to the bar.
    */
   .header-tools > .language-menu,
   .header-tools > .btn,
@@ -1555,19 +1583,24 @@ h1.heading {
   }
 
   /*
-   * Everything to act on sits together at the bottom, within the thumb's reach: the languages,
-   * the offer, then call and WhatsApp.
+   * Everything to act on sits together at the bottom, within the thumb's reach: the theme row,
+   * the languages, the offer, then call and WhatsApp.
    */
   .nav-extras {
     display: contents;
   }
 
-  /* The three languages share the width equally. */
+  /* At the bottom: the theme row (spark-toggle.css), then the three languages, sharing the width. */
+  .nav-theme {
+    order: 1;
+    margin-top: auto;
+  }
+
   .nav-extras .language-switch {
     order: 1;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    margin-top: auto;
+    margin-top: 8px;
   }
 
   /* Full size here, as the call and WhatsApp buttons under it (the header's is small). */
@@ -1593,7 +1626,7 @@ h1.heading {
   }
 
   /* 84px of 100px. */
-  .is-compact .logo img {
+  .is-compact .logo-mark {
     transform: scale(0.84);
   }
 }
@@ -1616,55 +1649,58 @@ h1.heading {
   }
 }
 
-/* ---- components/bulb.css ---- */
+/* ---- components/spark-toggle.css ---- */
 
-/* Hanging light bulb theme toggle (js/components/bulb/bulb-toggle.js). */
+/*
+ * Theme switch: one dot, a flint stone (js/components/spark/spark-toggle.js); the logo's dot is
+ * the other. It lies on the header's bottom line, flat and crisp like the logo's dot: grey in
+ * dark mode, brand red in light mode. It flies to the logo and strikes the logo's dot; sparks
+ * fall on the header's line, which burns along like a fuse, and the light opens from it.
+ * Switched off, the stone hops, the dark runs along the line and opens from it.
+ */
 
 :root {
-  --bulb-width: 40px;
-  --bulb-cord-length: 16px;
-  --bulb-bead-size: 10px;
-  --bulb-wire: color-mix(in srgb, var(--text) 55%, transparent);
-  --bulb-cord: color-mix(in srgb, var(--text) 70%, transparent);
-  --bulb-bead-color: var(--accent);
-  --bulb-cap-light: #d9d4cc;
-  --bulb-cap-dark: #7b746b;
-  --bulb-glass-off: rgb(170 182 196 / 0.22);
-  --bulb-glass-stroke: rgb(170 182 196 / 0.65);
-  --bulb-glass-on-core: rgb(255 236 190 / 0.95);
-  --bulb-glass-on-edge: rgb(255 201 77 / 0.35);
-  --bulb-filament-dim: #8a4a20;
-  --bulb-filament-hot: #ff9f1c;
-  --bulb-glow: rgb(255 190 80 / 0.55);
-  --bulb-flicker-ms: 250ms;
-  --bulb-on-ms: 400ms;
-  --bulb-off-ms: 150ms;
-  --bulb-afterglow-ms: 300ms;
+  --spark-dot-size: 10px;
+  /* The phone menu's row shows two stones side by side. */
+  --spark-gap: 6px;
 }
 
-@media (max-width: 759px) {
-  :root {
-    --bulb-width: 34px;
-    --bulb-cord-length: 13px;
-    --bulb-bead-size: 9px;
+/*
+ * The button and, under it, its tooltip and lines. Those texts are decoration and stay outside
+ * the button, so its accessible name is just "Switch to light/dark mode". It sits just after the
+ * logo, standing on the header's bottom line: the stone lies on it, like on the ground, 14px past
+ * the logo's last letter. `--logo-drawn` is the logo's width as drawn (header.css), which shrinks
+ * in the compact header; the switch follows it with a transform, as the logo is scaled.
+ */
+.spark-switch {
+  --logo-drawn: 128px;
+  position: absolute;
+  bottom: 0;
+  /* The logo starts after the page margin (--gutter, layout.css). */
+  left: calc(var(--gutter) + 128px + 14px - 22px);
+  width: 44px;
+  height: 44px;
+  transform: translateX(calc(var(--logo-drawn) - 128px));
+  transition: transform 0.25s var(--ease-out);
+}
+
+.is-compact .spark-switch {
+  --logo-drawn: 104px;
+}
+
+@media (max-width: 420px) {
+  .spark-switch {
+    --logo-drawn: 100px;
+  }
+
+  .is-compact .spark-switch {
+    --logo-drawn: 84px;
   }
 }
 
-/* ---- the button: a 44px touch target; the drawing hangs from the header's top edge ---- */
-
-/*
- * The button and, beside it, its tooltip, hint and lines. Those texts are decoration and stay
- * outside the button, so its accessible name is just "Switch to light/dark theme".
- */
-.bulb {
-  position: relative;
-  flex: none;
-  width: 44px;
-  height: 44px;
-}
-
-.bulb-toggle {
-  position: relative;
+.spark-toggle {
+  display: grid;
+  place-items: end center;
   width: 44px;
   height: 44px;
   padding: 0;
@@ -1672,383 +1708,128 @@ h1.heading {
   border-radius: 14px;
   background: none;
   color: inherit;
-  /* The usual pointer of anything clickable; no hand that opens and closes while pulling. */
   cursor: pointer;
-  touch-action: none;
-  user-select: none;
   -webkit-tap-highlight-color: transparent;
+  /* Held to aim (spark/slingshot.js): no text selection or phone callout. */
+  -webkit-touch-callout: none;
+  user-select: none;
 }
 
-.bulb-sway,
-.bulb-swing,
-.bulb-cord,
-.bulb-bead,
-.bulb-bead-lift,
-.bulb-bead-shape,
-.bulb-halo,
-.bulb-mote {
-  display: block;
-}
-
-.bulb-sway {
-  position: absolute;
-  top: var(--bulb-drop);
-  left: 50%;
-  width: var(--bulb-width);
-  margin-left: calc(var(--bulb-width) / -2);
-  transform-origin: 50% 0;
-}
-
-.bulb-swing {
+.spark-dots {
   position: relative;
-  transform-origin: 50% 0;
-  will-change: transform;
-}
-
-/* ---- drawing ---- */
-
-.bulb-svg {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: var(--bulb-width);
-  height: calc(var(--bulb-width) * 1.5);
-  overflow: visible;
-}
-
-.bulb-wire {
-  stroke: var(--bulb-wire);
-  stroke-width: 1.5;
-}
-
-.bulb-ridges {
-  stroke: rgb(0 0 0 / 0.28);
-  stroke-width: 1;
-}
-
-.bulb-glass {
-  fill: var(--bulb-glass-off);
-  stroke: var(--bulb-glass-stroke);
-  stroke-width: 1;
-}
-
-.bulb-glass-on {
-  opacity: 0;
-  transition: opacity var(--bulb-on-ms) var(--ease-out);
-}
-
-.bulb-filament-dim {
-  fill: none;
-  stroke: var(--bulb-filament-dim);
-  stroke-width: 1;
-  stroke-linejoin: round;
-  opacity: 0.35;
-}
-
-.bulb-filament-hot {
-  opacity: 0;
-  transition: opacity var(--bulb-off-ms) var(--ease-out);
-}
-
-.bulb-filament-core {
-  fill: none;
-  stroke: #fff4d6;
-  stroke-width: 1.1;
-  stroke-linejoin: round;
-}
-
-.bulb-filament-glow {
-  fill: none;
-  stroke: var(--bulb-filament-hot);
-  stroke-width: 3.4;
-  stroke-linecap: round;
-  opacity: 0.55;
-}
-
-.bulb-shine {
-  fill: rgb(255 255 255 / 0.45);
-}
-
-.bulb-halo {
-  position: absolute;
-  z-index: 0;
-  left: 50%;
-  top: calc(var(--bulb-width) * 1.075);
-  width: calc(var(--bulb-width) * 3);
-  height: calc(var(--bulb-width) * 3);
-  margin: calc(var(--bulb-width) * -1.5) 0 0 calc(var(--bulb-width) * -1.5);
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--bulb-glow) 0%, transparent 68%);
-  opacity: 0;
-  transform: scale(0.6);
-  transition:
-    opacity 300ms var(--ease-out),
-    transform 300ms var(--ease-out);
+  /* The halo sits behind the stone without slipping behind the header. */
+  isolation: isolate;
+  display: flex;
   pointer-events: none;
 }
 
-.bulb-mote {
-  position: absolute;
-  width: 3px;
-  height: 3px;
+/* Lit: the brand's red, flat like the logo's dot. */
+.spark-dot {
+  position: relative;
+  width: var(--spark-dot-size);
+  height: var(--spark-dot-size);
   border-radius: 50%;
-  background: #ffe2a0;
-  opacity: 0;
+  background: var(--accent);
+  transition: transform 0.2s var(--ease-out);
 }
 
-.bulb-mote:nth-child(1) {
-  left: 30%;
-  top: 55%;
+/* Dark: a grey flint. */
+[data-theme='dark'] .spark-dot {
+  background: var(--muted);
 }
 
-.bulb-mote:nth-child(2) {
-  left: 62%;
-  top: 62%;
-  animation-delay: -0.9s;
-}
-
-.bulb-mote:nth-child(3) {
-  left: 45%;
-  top: 70%;
-  animation-delay: -1.8s;
-}
-
-.bulb-mote:nth-child(4) {
-  left: 70%;
-  top: 45%;
-  animation-delay: -2.7s;
-}
-
-.bulb-cord {
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  top: calc(var(--bulb-width) * 1.375 - 1px);
-  width: 1.75px;
-  height: var(--bulb-cord-length);
-  margin-left: -0.875px;
-  border-radius: 2px;
-  background: var(--bulb-cord);
-  transform-origin: 50% 0;
-  will-change: transform;
-}
-
-.bulb-bead {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  top: calc(var(--bulb-width) * 1.375 + var(--bulb-cord-length) - 2px);
-  width: var(--bulb-bead-size);
-  margin-left: calc(var(--bulb-bead-size) / -2);
-  will-change: transform;
-}
-
-/* Invisible, finger-sized grab area around the small bead. */
-.bulb-bead::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 36px;
-  height: 40px;
-  margin: -16px 0 0 -18px;
-  border-radius: 50%;
-}
-
-.bulb-bead-lift {
-  transition: transform 0.25s var(--ease-out);
-}
-
-.bulb-bead-shape {
-  width: var(--bulb-bead-size);
-  height: var(--bulb-bead-size);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.75) 0 18%, transparent 42%),
-    radial-gradient(
-      circle at 50% 55%,
-      var(--bulb-bead-color),
-      color-mix(in srgb, var(--bulb-bead-color) 55%, #000) 100%
-    );
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
-  transform-origin: 50% 0;
-}
-
-/* ---- on (light theme): warm glass, glowing filament, halo ---- */
-
-[data-theme='light'] .bulb-glass-on {
-  opacity: 1;
-}
-
-[data-theme='light'] .bulb-filament-hot {
-  opacity: 1;
-  transition-duration: var(--bulb-on-ms);
-}
-
-[data-theme='light'] .bulb-filament-dim {
-  opacity: 0;
-}
-
-[data-theme='light'] .bulb-halo {
-  opacity: 1;
-  transform: scale(1);
-  transition-duration: var(--bulb-on-ms);
-}
-
-/* A faint shadow of the bulb on the header. */
-[data-theme='light'] .bulb-svg {
-  filter: drop-shadow(2px 5px 3px rgb(80 40 0 / 0.16));
-}
-
-/* ---- switching: flicker when warming up, afterglow when switched off ---- */
-
-.bulb-toggle.is-turning-on .bulb-filament-hot {
-  animation: bulb-flicker var(--bulb-flicker-ms) steps(1, end);
-}
-
-.bulb-toggle.is-turning-on .bulb-halo {
-  animation: bulb-halo-in var(--bulb-on-ms) var(--ease-out);
-}
-
-.bulb-toggle.is-turning-off .bulb-filament-dim {
-  animation: bulb-afterglow calc(var(--bulb-off-ms) + var(--bulb-afterglow-ms)) var(--ease-out);
-}
-
-.bulb-toggle.is-click .bulb-bead-shape {
-  animation: bulb-squash 80ms var(--ease-out);
-}
-
-@keyframes bulb-flicker {
-  0% {
-    opacity: 0.25;
-  }
-  18% {
-    opacity: 0.9;
-  }
-  34% {
-    opacity: 0.15;
-  }
-  52% {
-    opacity: 1;
-  }
-  68% {
-    opacity: 0.4;
-  }
-  84% {
-    opacity: 1;
-  }
-}
-
-@keyframes bulb-halo-in {
-  from {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes bulb-afterglow {
-  0% {
-    opacity: 0.95;
-  }
-  35% {
-    opacity: 0.6;
-  }
-  100% {
-    opacity: 0.35;
-  }
-}
-
-@keyframes bulb-squash {
-  50% {
-    transform: scale(1.1, 0.85);
+/* Hover: the stone is picked up, ready to throw. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .spark-toggle:hover .spark-dot {
+    transform: translateY(-4px);
   }
 }
 
 /*
- * ---- idle and hover motion ----
- * The lamp swings for a moment when the page opens and while the mouse is on it, then hangs
- * still, and the dust shows a few times: the headline and the sign already move, and too much
- * moving at once pulls the eye from the headline and the offer.
+ * ---- what flies outside the switch: the stone on its way to the logo and the sparks, in the
+ * live layer over the whole page (lib/live-layer.js, css/base/theme-transition.css) ----
  */
 
-@media (prefers-reduced-motion: no-preference) {
-  .bulb-sway {
-    animation: bulb-sway 5s ease-in-out 2;
-  }
-
-  [data-theme='light'] .bulb-mote {
-    animation: bulb-mote 3.6s ease-in-out 3;
-  }
+/* The flying copy of the stone, placed and sized from JS; its place in the switch stays empty. */
+.live-layer > .spark-dot {
+  position: absolute;
 }
 
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .bulb-toggle:hover .bulb-sway {
-    animation: bulb-sway-hover 1.6s ease-in-out infinite;
-  }
+.spark-dot.is-away {
+  visibility: hidden;
 }
 
-@media (hover: hover) {
-  .bulb-toggle:hover .bulb-bead-lift {
-    transform: translateY(-3px);
-  }
-
-  .bulb-toggle.is-dragging .bulb-bead-lift {
-    transform: none;
-  }
+/* Aiming (spark/aim-arc.js): the dotted path the stone will fly, over the whole screen. */
+.aim-arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2.5;
+  stroke-linecap: round;
 }
 
-/* Both swings start and end hanging straight, so starting or stopping never jumps. */
-@keyframes bulb-sway {
-  0%,
-  100% {
-    transform: none;
-  }
-  25% {
-    transform: rotate(-1.5deg);
-  }
-  75% {
-    transform: rotate(1.5deg);
-  }
+/*
+ * The header's line as a fuse (spark/fuse.js), over the header's 1px bottom border: bright red
+ * fire in the dark; switching off, the charcoal of the night running over the light page.
+ */
+.theme-fuse {
+  position: absolute;
+  height: 2px;
+  margin-top: -1.5px;
 }
 
-@keyframes bulb-sway-hover {
-  0%,
-  100% {
-    transform: none;
-  }
-  25% {
-    transform: rotate(-3deg);
-  }
-  75% {
-    transform: rotate(3deg);
-  }
+.theme-fuse.is-on {
+  background: #ef4b3c;
 }
 
-@keyframes bulb-mote {
-  0% {
-    opacity: 0;
-    transform: translate(0, 4px);
-  }
-  40% {
-    opacity: 0.8;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(4px, -10px);
-  }
+.theme-fuse.is-off {
+  background: #1e2225;
+}
+
+/* The strike: a ring and sparks from where the stones touch (placed from JS). */
+.spark-burst {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* A thin ring that opens from the point of the strike and fades. */
+.spark-ring {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ffb21f;
+  border-radius: 50%;
+}
+
+/*
+ * A short, sharp streak, its head (right end) leading: it is turned about the head towards its
+ * path. Drawn in its colour (currentColor), which JS cools from white-hot to red as it flies.
+ */
+.spark {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  height: 2px;
+  border-radius: 1px;
+  color: #fff3c4;
+  background: currentColor;
+  transform-origin: 100% 50%;
 }
 
 /* ---- tooltip (hover / keyboard focus) ---- */
 
-.bulb-tip {
+.spark-tip {
   position: absolute;
   z-index: 4;
-  top: 50%;
-  right: calc(100% + 8px);
+  top: calc(100% + 8px);
+  left: 50%;
   padding: 5px 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -2059,7 +1840,7 @@ h1.heading {
   white-space: nowrap;
   box-shadow: 0 6px 16px rgb(0 0 0 / 0.16);
   opacity: 0;
-  transform: translate(6px, -50%);
+  transform: translate(-50%, -4px);
   transition:
     opacity 0.15s var(--ease-out),
     transform 0.15s var(--ease-out);
@@ -2067,124 +1848,99 @@ h1.heading {
 }
 
 @media (hover: hover) {
-  .bulb-toggle:hover ~ .bulb-tip {
+  .spark-toggle:hover ~ .spark-tip {
     opacity: 1;
-    transform: translate(0, -50%);
+    transform: translateX(-50%);
   }
 }
 
-.bulb-toggle:focus-visible ~ .bulb-tip {
+.spark-toggle:focus-visible ~ .spark-tip {
   opacity: 1;
-  transform: translate(0, -50%);
+  transform: translateX(-50%);
 }
 
-.bulb-tip.is-suppressed {
+.spark-tip.is-suppressed {
   display: none;
 }
 
-/* ---- first-visit "Pull the cord" hint, just below the bead ---- */
+/* ---- its lines (the first-visit intro, or when someone keeps switching): a bubble under it ---- */
 
-.bulb-hint {
+.spark-saying {
   position: absolute;
   z-index: 3;
-  top: 74px;
-  right: calc(50% - 10px);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+  top: calc(100% + 12px);
+  left: 50%;
+  /* Sized by its text, not by the narrow button; it may wrap instead of running off a phone. */
+  width: max-content;
+  max-width: min(240px, 60vw);
   padding: 6px 12px;
-  border-radius: 999px;
+  /* Round at one line, still neat when a longer line wraps to two. */
+  border-radius: 14px;
   background: var(--text);
   color: var(--bg);
   font: 600 0.75rem var(--font-mono);
-  white-space: nowrap;
+  text-align: center;
+  /* Two even lines when it wraps, never one word left alone. */
+  text-wrap: balance;
   box-shadow: 0 8px 20px rgb(0 0 0 / 0.18);
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translate(-50%, -6px);
   transition:
     opacity 0.35s var(--ease-out),
     transform 0.35s var(--ease-out);
   pointer-events: none;
 }
 
-.bulb-hint.is-visible {
+.spark-saying.is-visible {
   opacity: 1;
-  transform: none;
+  transform: translateX(-50%);
 }
 
-.bulb-hint-arrow {
+/* ---- the phone menu's row: the stones, and what striking them does ---- */
+
+.nav-theme {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.nav-theme-stones {
+  display: flex;
   flex: none;
-  color: var(--accent);
+  gap: var(--spark-gap);
 }
 
-/* Three bobs to catch the eye, then it rests (a hint that never stops becomes noise). */
-@media (prefers-reduced-motion: no-preference) {
-  .bulb-hint.is-visible {
-    animation: bulb-hint-bob 1.8s ease-in-out 0.4s 3;
-  }
+.nav-theme-text {
+  display: grid;
 }
+
+.nav-theme-title {
+  font-weight: 700;
+}
+
+.nav-theme-action {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* ---- components/tip-card.css ---- */
 
 /*
- * The bob moves `translate`, not `transform` (which slides the hint in): animating one property
- * twice would keep the browser from running it on the graphics card.
+ * The card of marketing tips that appears when a visitor keeps striking the theme switch
+ * (js/components/spark/tip-card.js).
  */
-@keyframes bulb-hint-bob {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -4px;
-  }
-}
 
-/* Phones: beside the bulb inside the header row, so it never covers the hero headline. */
-@media (max-width: 759px) {
-  .bulb-hint {
-    top: 50%;
-    right: calc(100% + 6px);
-    transform: translate(6px, -50%);
-  }
-
-  .bulb-hint.is-visible {
-    transform: translate(0, -50%);
-    animation: none;
-  }
-
-  .bulb-hint-arrow {
-    order: 1;
-    transform: rotate(45deg);
-  }
-}
-
-/* The narrowest phones have no room beside the bulb: the hint would cover the logo. */
-@media (max-width: 359px) {
-  .bulb-hint {
-    display: none;
-  }
-}
-
-/* ---- playing with the lamp: its lines, then a flicker and a card with marketing tips ---- */
-
-/* A line can be longer than the hint; it may wrap instead of running off a phone screen. */
-.bulb-saying {
-  /* Sized by its text, not by the narrow lamp button it hangs from. */
-  width: max-content;
-  max-width: min(240px, 60vw);
-  white-space: normal;
-  text-align: center;
-}
-
-.bulb-toggle.is-celebrating .bulb-glass-on,
-.bulb-toggle.is-celebrating .bulb-filament-hot {
-  animation: bulb-flicker var(--bulb-flicker-ms) steps(1, end) 4;
-}
-
-.bulb-toggle.is-celebrating .bulb-halo {
-  animation: bulb-halo-in var(--bulb-on-ms) var(--ease-out) 3;
-}
-
-.lamp-tip {
+.tip-card {
   position: fixed;
   z-index: 60;
   top: 84px;
@@ -2193,7 +1949,7 @@ h1.heading {
   gap: 8px;
   justify-items: start;
   width: min(340px, calc(100vw - 2 * var(--gutter)));
-  padding: 18px 44px 18px 20px;
+  padding: 18px 52px 18px 20px;
   border: 1px solid var(--accent);
   border-radius: var(--radius-small);
   background: var(--card);
@@ -2206,21 +1962,21 @@ h1.heading {
     transform 0.3s var(--ease-out);
 }
 
-.lamp-tip.is-visible {
+.tip-card.is-visible {
   opacity: 1;
   transform: none;
 }
 
-.lamp-tip p {
+.tip-card p {
   margin: 0;
 }
 
-.lamp-tip-title {
+.tip-card-title {
   font: 700 1.05rem var(--font-display);
   color: var(--accent-text);
 }
 
-.lamp-tip-number {
+.tip-card-number {
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -2228,25 +1984,25 @@ h1.heading {
   color: var(--muted);
 }
 
-.lamp-tip-text {
+.tip-card-text {
   line-height: 1.5;
 }
 
 /* A new tip fades in, so it is clear the text changed. */
 @media (prefers-reduced-motion: no-preference) {
-  .lamp-tip-body.is-new {
-    animation: lamp-tip-in 0.4s var(--ease-out);
+  .tip-card-body.is-new {
+    animation: tip-card-in 0.4s var(--ease-out);
   }
 }
 
-@keyframes lamp-tip-in {
+@keyframes tip-card-in {
   from {
     opacity: 0;
     transform: translateY(6px);
   }
 }
 
-.lamp-tip-actions {
+.tip-card-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2254,12 +2010,12 @@ h1.heading {
   margin-top: 6px;
 }
 
-.lamp-tip-close {
+.tip-card-close {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 32px;
-  height: 32px;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 50%;
   background: none;
@@ -2268,14 +2024,14 @@ h1.heading {
   cursor: pointer;
 }
 
-.lamp-tip-close:hover {
+.tip-card-close:hover {
   background: var(--surface);
   color: var(--text);
 }
 
 /* Phones: centred near the bottom, above the call / WhatsApp bar. */
 @media (max-width: 720px) {
-  .lamp-tip {
+  .tip-card {
     top: auto;
     bottom: 84px;
     left: var(--gutter);
@@ -2283,34 +2039,6 @@ h1.heading {
     width: auto;
     transform: translateY(12px);
   }
-}
-
-/* ---- components/lamp-light.css ---- */
-
-/*
- * The lamp's warm pool of light over the page in light mode (js/components/bulb/lamp-light.js).
- * Multiply tints like real light and keeps text crisp: warm near the bulb, a little dimmer far
- * from it, as in a room lit by one lamp. It sits under the header, as under a ceiling.
- */
-
-.lamp-light {
-  position: fixed;
-  inset: 0;
-  z-index: 45;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-  opacity: 0;
-  background: radial-gradient(
-    ellipse 85vmax 75vmax at var(--lamp-x, 100%) var(--lamp-y, 0),
-    rgb(255 214 150 / 0.7) 0,
-    rgb(255 236 205 / 0.35) 35%,
-    rgb(236 224 224 / 0.5) 100%
-  );
-  transition: opacity 500ms var(--ease-out);
-}
-
-[data-theme='light'] .lamp-light {
-  opacity: 1;
 }
 
 /* ---- layout/footer.css ---- */
@@ -2750,7 +2478,7 @@ a.social-link:focus-visible {
   text-align: center;
 }
 
-/* The lamp's warm light: a glow behind the words that grows as they light up. */
+/* A warm light: a glow behind the words that grows as they light up. */
 .statement::before {
   content: '';
   position: absolute;
@@ -5060,8 +4788,9 @@ a.social-link:focus-visible {
 /* ---- base/theme-transition.css ---- */
 
 /*
- * Theme change (js/lib/theme.js): a circle of the new theme spreading from the bulb
- * (View Transitions API), or a short crossfade where that is not supported.
+ * Theme change (js/lib/theme.js): the new theme opening up and down from the header's line, lit
+ * by the theme switch (View Transitions API, animated from JS; the new page's picture lies over
+ * the old one), or a short crossfade where that is not supported.
  */
 
 ::view-transition-old(root),
@@ -5070,77 +4799,67 @@ a.social-link:focus-visible {
   mix-blend-mode: normal;
 }
 
-/* Turning off: the old (light) page shrinks into the bulb, so it must be on top. */
-html[data-vt='off']::view-transition-old(root) {
-  z-index: 2;
-}
-
-html[data-vt='off']::view-transition-new(root) {
-  z-index: 1;
-}
-
-/* Soft-edged reveal: a feathered radial mask whose radius (--vt-r) is animated from JavaScript. */
-@property --vt-r {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
-}
-
-html[data-vt='on'][data-vt-soft]::view-transition-new(root),
-html[data-vt='off'][data-vt-soft]::view-transition-old(root) {
-  --vt-mask: radial-gradient(
-    circle at var(--vt-x) var(--vt-y),
-    #000 calc(var(--vt-r) - var(--vt-feather)),
-    rgb(0 0 0 / 0.55) calc(var(--vt-r) - var(--vt-feather) * 0.45),
-    transparent var(--vt-r)
-  );
-  mask-image: var(--vt-mask);
-}
-
-/* The page being covered stays fully visible until the animation takes over. */
-html[data-vt='off'][data-vt-soft]::view-transition-old(root) {
-  --vt-r: 400vmax;
-}
-
-/* The bulb gets its own live layer, so it keeps swinging and glowing during the reveal. */
-html[data-vt] .bulb-toggle {
-  view-transition-name: theme-bulb;
-}
-
-::view-transition-group(theme-bulb),
-::view-transition-new(theme-bulb) {
-  animation: none;
-}
-
-::view-transition-old(theme-bulb) {
-  display: none;
+/*
+ * What moves while the theme changes, over the whole page (js/lib/live-layer.js). Cut to the
+ * screen: shown live during the reveal, anything spilling past it would make the browser fit its
+ * picture differently.
+ */
+.live-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 /*
- * The cord and wire are drawn over both themes at once while the circle spreads from the bulb:
- * in either theme's text colour they would vanish against the other and leave the bead floating
- * on its own. Halfway between navy and blush, they show on both.
+ * The switch, the logo's dot (struck by the switch's stone when the light comes on) and the live
+ * layer (the flying stone, the sparks) are shown live during the reveal, so
+ * they keep moving while the page is a snapshot. The live layer covers the page and never moves
+ * itself.
  */
-html[data-vt] .bulb-toggle {
-  --bulb-wire: color-mix(in srgb, var(--bg) 50%, var(--inverse-bg));
-  --bulb-cord: color-mix(in srgb, var(--bg) 50%, var(--inverse-bg));
+html[data-vt] .spark-toggle {
+  view-transition-name: theme-switch;
 }
 
-/* Snapshots must show final colours, not mid-transition ones (the live bulb keeps its own). */
+html[data-vt='on'] .logo-dot {
+  view-transition-name: theme-logo-dot;
+}
+
+html[data-vt] .live-layer {
+  view-transition-name: theme-live;
+}
+
+::view-transition-group(theme-switch),
+::view-transition-new(theme-switch),
+::view-transition-group(theme-logo-dot),
+::view-transition-new(theme-logo-dot),
+::view-transition-group(theme-live),
+::view-transition-new(theme-live) {
+  animation: none;
+}
+
+::view-transition-old(theme-switch),
+::view-transition-old(theme-logo-dot),
+::view-transition-old(theme-live) {
+  display: none;
+}
+
+/* Snapshots must show final colours, not mid-transition ones (the live switch keeps its own). */
 html[data-vt],
-html[data-vt] *:not(.bulb-toggle, .bulb-toggle *) {
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .live-layer *) {
   transition: none !important;
 }
 
 /*
  * Frame rate: the new page is drawn live under the spreading circle, and anything still moving
- * on it (the sign's bulbs, headings sliding in…) makes the browser redraw the whole screen on every
- * frame. Holding those animations for the moment of the reveal lets it reuse one picture; only
- * the bulb keeps moving.
+ * on it (headings sliding in…) makes the browser redraw the whole screen on every frame. Holding
+ * those animations for the moment of the reveal lets it reuse one picture; only the switch, its
+ * flying stone and the sparks keep moving.
  */
-html[data-vt] *:not(.bulb-toggle, .bulb-toggle *),
-html[data-vt] *:not(.bulb-toggle, .bulb-toggle *)::before,
-html[data-vt] *:not(.bulb-toggle, .bulb-toggle *)::after {
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .live-layer *),
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .live-layer *)::before,
+html[data-vt] *:not(.spark-toggle, .spark-toggle *, .live-layer *)::after {
   animation-play-state: paused !important;
 }
 

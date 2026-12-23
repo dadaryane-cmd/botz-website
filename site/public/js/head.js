@@ -1,5 +1,7 @@
 // Classic script in <head>, run before the page paints (block-scoped: no globals).
-// 1. Theme: the saved choice, else light (the brand's red on white), set now so the page never flashes the other theme.
+// 1. Theme: the saved choice, else the device's (dark if the visitor's phone or computer is set to
+//    dark), set now so the page never flashes the other theme. Only a choice made with the switch
+//    is saved: until then each visit follows the device again.
 // 2. Early fetches for the first screen, which the browser would otherwise find only once the
 //    script has drawn the page: the fonts its text uses in the page's language. Fonts that arrive
 //    after the text is drawn re-wrap it
@@ -16,7 +18,8 @@
   }
 
   const savedTheme = readSaved('theme')
-  const theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'light'
+  const deviceTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  const theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : deviceTheme
   root.dataset.theme = theme
 
   // The language is the address's (js/lib/urls.js): the en/ and ru/ folders under the site's

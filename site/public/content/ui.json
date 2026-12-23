@@ -25,10 +25,15 @@
       "en": "Switch to dark mode",
       "ru": "Включить тёмную тему"
     },
-    "pullHint": {
-      "hy": "Քաշեք լարը",
-      "en": "Pull the cord",
-      "ru": "Потяните шнурок"
+    "strikeHint": {
+      "hy": "Զարկեք քարերը իրար՝ բաց / մուգ թեմա",
+      "en": "Strike the stones: light / dark mode",
+      "ru": "Столкните камни: светлая / тёмная тема"
+    },
+    "strikeStones": {
+      "hy": "Զարկեք քարերը իրար",
+      "en": "Strike the stones",
+      "ru": "Столкните камни"
     }
   },
   "services": {
@@ -818,9 +823,9 @@
       "ru": "Закрыть"
     },
     "auditMessage": {
-      "hy": "Ձեր կայքում գտա լամպի խորհուրդները։ Կցանկանայի անվճար մարքեթինգային աուդիտ։",
-      "en": "I found the lamp tips on your website. I’d like a free marketing audit.",
-      "ru": "Нашёл(ла) советы лампы на вашем сайте. Хочу бесплатный маркетинговый аудит."
+      "hy": "Ձեր կայքում գտա թաքնված խորհուրդները։ Կցանկանայի անվճար մարքեթինգային աուդիտ։",
+      "en": "I found the hidden tips on your website. I’d like a free marketing audit.",
+      "ru": "Нашёл(ла) спрятанные советы на вашем сайте. Хочу бесплатный маркетинговый аудит."
     }
   },
   "servicesPage": {

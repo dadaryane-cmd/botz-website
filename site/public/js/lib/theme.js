@@ -1,21 +1,23 @@
 /**
  * Light/dark theme on <html data-theme>. head.js sets it before first paint (the saved
- * choice, else light, the brand's red on white); a choice made with the lamp is saved and wins from then on.
+ * choice, else the device's light or dark setting); a choice made with the switch is saved and
+ * wins from then on.
  */
+import { isLowPowerDevice } from './low-power.js'
 import { save } from './storage.js'
 
 const root = document.documentElement
 
 const REVEAL = {
-  onMs: 460,
-  offMs: 400,
-  easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
-  /** Soft edge of the reveal circle, as a share of its radius, capped in px. */
-  feather: 0.22,
-  featherMax: 240,
-  /** Crossfade used where View Transitions are not supported. */
+  /** The new theme opens from the line to the top and bottom of the screen. */
+  openMs: 620,
+  easing: 'cubic-bezier(0.5, 0, 0.2, 1)',
+  /** Crossfade used where View Transitions are not supported, and on weak devices. */
   fadeMs: 300,
 }
+
+/** How long the new theme takes to cover the screen once it starts (ms). */
+export const THEME_OPEN_MS = REVEAL.openMs
 
 /** The most recent reveal; only it may clean up after itself. */
 let latestTransition = null
@@ -32,14 +34,21 @@ export function syncThemeColor() {
   if (meta && background) meta.content = background
 }
 
-/** True while the new theme is spreading from the bulb (a view transition is running). */
+/** True while the new theme is spreading from the switch (a view transition is running). */
 export const isThemeChanging = () => 'vt' in root.dataset
 
 /**
- * Switch to `theme`. With `origin` ({ x, y } in viewport px) the new theme spreads from that point
- * as a circle (View Transitions API); otherwise, or where unsupported, colours crossfade.
+ * Switch to `theme`. With `lineY` (viewport px: the header's bottom line, lit by the theme
+ * switch) the new theme opens from that line up and down over the page (View Transitions API),
+ * or on a weak device (lib/low-power.js) fades in over the old one; otherwise, or where
+ * unsupported, colours crossfade.
+ *
+ * The browser takes a picture of the page first, which can hold the screen still for a moment.
+ * So that this never stops something moving, take it before the motion starts: the returned
+ * promise says the picture is taken, and the new theme opens once `startWhen()` (called then)
+ * resolves. Meanwhile the old page shows; what moves belongs in the live layer (lib/live-layer.js).
  */
-export function setTheme(theme, { origin, animate = true } = {}) {
+export function setTheme(theme, { lineY, animate = true, startWhen = () => {} } = {}) {
   const commit = () => {
     root.dataset.theme = theme
     save('theme', theme)
@@ -47,11 +56,21 @@ export function setTheme(theme, { origin, animate = true } = {}) {
   }
   if (!animate) {
     commit()
-  } else if (document.startViewTransition && origin) {
-    revealFrom(origin, theme === 'light', commit)
-  } else {
-    crossfade(commit)
+    return Promise.resolve()
   }
+  if (document.startViewTransition && lineY !== undefined) {
+    return openFrom(lineY, theme === 'light', commit, startWhen)
+  }
+  whenToStart(startWhen).then(() => crossfade(commit))
+  return Promise.resolve()
+}
+
+/** `startWhen()`, but never later than START_LIMIT_MS: the page must not stay half switched. */
+const START_LIMIT_MS = 3000
+
+function whenToStart(startWhen) {
+  const limit = new Promise((resolve) => setTimeout(resolve, START_LIMIT_MS))
+  return Promise.race([Promise.resolve(startWhen()), limit]).catch(() => {})
 }
 
 function crossfade(commit) {
@@ -60,46 +79,46 @@ function crossfade(commit) {
   setTimeout(() => root.classList.remove('theme-fade'), REVEAL.fadeMs + 50)
 }
 
-/** Light grows out of the origin when turning on; darkness closes into it when turning off. */
-function revealFrom({ x, y }, turningOn, commit) {
-  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
-  const feather = Math.round(Math.min(REVEAL.featherMax, radius * REVEAL.feather))
-  // A soft edge needs an animatable custom property (@property); otherwise use a crisp clip-path.
-  const soft = 'registerProperty' in CSS
-
+/**
+ * The new page's picture lies over the old one, cut to nothing at `lineY`, and opens up and down
+ * from it with a crisp edge. A weak device gets a plain fade instead: changing the opacity of one
+ * picture costs it almost nothing, where the moving clip can make it stutter.
+ */
+function openFrom(lineY, turningOn, commit, startWhen) {
   root.dataset.vt = turningOn ? 'on' : 'off'
-  if (soft) {
-    root.dataset.vtSoft = ''
-    root.style.setProperty('--vt-x', `${x}px`)
-    root.style.setProperty('--vt-y', `${y}px`)
-    root.style.setProperty('--vt-feather', `${feather}px`)
-  }
-
   const transition = document.startViewTransition(commit)
   latestTransition = transition
-  transition.ready
+  const ready = transition.ready
     .then(() => {
-      const options = {
-        duration: turningOn ? REVEAL.onMs : REVEAL.offMs,
-        easing: REVEAL.easing,
-        fill: 'both',
-        pseudoElement: turningOn ? '::view-transition-new(root)' : '::view-transition-old(root)',
-      }
-      const [small, large] = soft
-        ? ['0px', `${radius + feather}px`]
-        : [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]
-      const frames = turningOn ? [small, large] : [large, small]
-      root.animate(soft ? { '--vt-r': frames } : { clipPath: frames }, options)
+      const animation = isLowPowerDevice(navigator) ? fadeAnimation() : lineAnimation(lineY)
+      // Held at its first frame (the old page) until it is time; the transition waits for it.
+      animation.pause()
+      whenToStart(startWhen).then(() => animation.play())
     })
     // The browser may skip the transition (e.g. the tab is hidden); the theme still changes.
     .catch(() => {})
   transition.finished.finally(() => {
-    // A quick second pull starts a new transition and cuts this one short: leave its state be.
+    // A quick second switch starts a new transition and cuts this one short: leave its state be.
     if (transition !== latestTransition) return
     delete root.dataset.vt
-    delete root.dataset.vtSoft
-    for (const property of ['--vt-x', '--vt-y', '--vt-feather']) {
-      root.style.removeProperty(property)
-    }
   })
+  return ready
+}
+
+const NEW_PAGE = '::view-transition-new(root)'
+
+function lineAnimation(lineY) {
+  const line = Math.round(lineY)
+  const shut = `inset(${line}px 0 ${Math.max(0, innerHeight - line)}px 0)`
+  return root.animate(
+    { clipPath: [shut, 'inset(0 0 0 0)'] },
+    { duration: REVEAL.openMs, easing: REVEAL.easing, fill: 'both', pseudoElement: NEW_PAGE },
+  )
+}
+
+function fadeAnimation() {
+  return root.animate(
+    { opacity: [0, 1] },
+    { duration: REVEAL.fadeMs, easing: REVEAL.easing, fill: 'both', pseudoElement: NEW_PAGE },
+  )
 }
