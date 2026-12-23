@@ -4,7 +4,7 @@
 
 .quick-contacts {
   display: grid;
-  /* Side by side on wide screens; on phones one under the other, each a full-width button. */
+  /* Side by side, as wide buttons on larger screens and as small tiles on phones (below). */
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 12px;
   margin: 28px 0 0;
@@ -63,6 +63,50 @@
 .quick-contact.is-primary .quick-contact-detail {
   color: inherit;
   opacity: 0.85;
+}
+
+/*
+ * Phones: the three side by side as tiles, the icon over the name. The number and the handle are
+ * left to screen readers (still read as part of the link): the footer and the call bar show them.
+ */
+@media (max-width: 720px) {
+  .quick-contacts {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 8px;
+  }
+
+  .quick-contact {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: 6px;
+    padding: 12px 6px;
+    text-align: center;
+  }
+
+  .quick-contact-icon {
+    grid-row: auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .quick-contact strong {
+    max-width: 100%;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  .quick-contact-detail {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 .quick-contact:focus-visible {

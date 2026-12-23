@@ -104,6 +104,53 @@
   padding-top: 8px;
 }
 
+/*
+ * Phones, a few articles picked for another page ("Further reading", "Articles by Mariam"): a row
+ * each, the cover as a small square beside the date and title. The description and author are on
+ * the article itself; the blog page keeps its full cards.
+ */
+@media (max-width: 720px) {
+  .post-list.is-selection {
+    gap: 12px;
+  }
+
+  .post-list.is-selection .post-card {
+    display: grid;
+    /* A narrower square on the narrowest phones, to leave the title its room. */
+    grid-template-columns: clamp(80px, 26vw, 104px) minmax(0, 1fr);
+  }
+
+  .post-list.is-selection .post-card > picture {
+    display: block;
+  }
+
+  .post-list.is-selection .post-cover {
+    height: 100%;
+    min-height: clamp(80px, 26vw, 104px);
+    aspect-ratio: auto;
+  }
+
+  .post-list.is-selection .post-card-text {
+    justify-content: center;
+    padding: 14px 16px;
+  }
+
+  .post-list.is-selection .post-card-text > .muted,
+  .post-list.is-selection .post-card-text > .post-meta:last-child {
+    display: none;
+  }
+
+  .post-list.is-selection .post-meta {
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+  }
+
+  .post-list.is-selection .post-card-title {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+}
+
 /* ---- Article page ---- */
 
 .article {

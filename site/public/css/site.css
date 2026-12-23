@@ -4399,7 +4399,7 @@ a.social-link:focus-visible {
 
 .quick-contacts {
   display: grid;
-  /* Side by side on wide screens; on phones one under the other, each a full-width button. */
+  /* Side by side, as wide buttons on larger screens and as small tiles on phones (below). */
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 12px;
   margin: 28px 0 0;
@@ -4458,6 +4458,50 @@ a.social-link:focus-visible {
 .quick-contact.is-primary .quick-contact-detail {
   color: inherit;
   opacity: 0.85;
+}
+
+/*
+ * Phones: the three side by side as tiles, the icon over the name. The number and the handle are
+ * left to screen readers (still read as part of the link): the footer and the call bar show them.
+ */
+@media (max-width: 720px) {
+  .quick-contacts {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 8px;
+  }
+
+  .quick-contact {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: 6px;
+    padding: 12px 6px;
+    text-align: center;
+  }
+
+  .quick-contact-icon {
+    grid-row: auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .quick-contact strong {
+    max-width: 100%;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  .quick-contact-detail {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 .quick-contact:focus-visible {
@@ -4733,6 +4777,53 @@ a.social-link:focus-visible {
 .post-card-text > .post-meta:last-child {
   margin: auto 0 0;
   padding-top: 8px;
+}
+
+/*
+ * Phones, a few articles picked for another page ("Further reading", "Articles by Mariam"): a row
+ * each, the cover as a small square beside the date and title. The description and author are on
+ * the article itself; the blog page keeps its full cards.
+ */
+@media (max-width: 720px) {
+  .post-list.is-selection {
+    gap: 12px;
+  }
+
+  .post-list.is-selection .post-card {
+    display: grid;
+    /* A narrower square on the narrowest phones, to leave the title its room. */
+    grid-template-columns: clamp(80px, 26vw, 104px) minmax(0, 1fr);
+  }
+
+  .post-list.is-selection .post-card > picture {
+    display: block;
+  }
+
+  .post-list.is-selection .post-cover {
+    height: 100%;
+    min-height: clamp(80px, 26vw, 104px);
+    aspect-ratio: auto;
+  }
+
+  .post-list.is-selection .post-card-text {
+    justify-content: center;
+    padding: 14px 16px;
+  }
+
+  .post-list.is-selection .post-card-text > .muted,
+  .post-list.is-selection .post-card-text > .post-meta:last-child {
+    display: none;
+  }
+
+  .post-list.is-selection .post-meta {
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+  }
+
+  .post-list.is-selection .post-card-title {
+    margin: 0;
+    font-size: 1.05rem;
+  }
 }
 
 /* ---- Article page ---- */

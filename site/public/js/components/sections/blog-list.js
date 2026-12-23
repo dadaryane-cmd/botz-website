@@ -25,7 +25,8 @@ export function renderBlogList(config) {
     posts.length > 0
       ? h(
           'ul',
-          { class: 'post-list' },
+          // A selection on another page is a short list: compact rows on phones (blog.css).
+          { class: isSelection ? 'post-list is-selection' : 'post-list' },
           posts.map((post) => postCard(post, titleLevel)),
         )
       : h('p', { class: 'muted' }, ui('blog', 'empty')),
