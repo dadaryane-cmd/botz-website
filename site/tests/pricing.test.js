@@ -3,6 +3,7 @@ import { describe, it } from 'node:test'
 import { catalog } from '../public/js/content/index.js'
 import { CONTRACT_LENGTHS } from '../public/js/config.js'
 import {
+  barAmounts,
   baseMonthlyPrice,
   findPackage,
   priceFor,
@@ -198,6 +199,38 @@ describe('quote', () => {
     const totals = quote(catalog, { packageKey: null, months: 6, addons: { nope: 3, reel: 0 } })
     assert.equal(totals.isEmpty, true)
     assert.equal(totals.total, 0)
+  })
+})
+
+describe("the phone's estimate bar", () => {
+  const addon = (key) => catalog.addons.find((item) => item.key === key)
+  const bar = (selection) => barAmounts(quote(catalog, { months: 3, addons: {}, ...selection }))
+  const growth = priceFor(pkg('smm-gold'), 3).monthly
+
+  it('shows a monthly package at its price per month', () => {
+    assert.deepEqual(bar({ packageKey: 'smm-gold' }), { monthly: growth, oneTime: 0 })
+  })
+
+  it('keeps one-time extras apart from the price per month', () => {
+    assert.deepEqual(bar({ packageKey: 'smm-gold', addons: { reel: 1 } }), {
+      monthly: growth,
+      oneTime: addon('reel').price,
+    })
+  })
+
+  it('adds monthly extras to the price per month', () => {
+    assert.deepEqual(bar({ packageKey: 'smm-gold', addons: { 'meta-ads': 1 } }), {
+      monthly: growth + addon('meta-ads').price,
+      oneTime: 0,
+    })
+  })
+
+  it('shows the total when everything is paid once', () => {
+    const launch = pkg('launch-month').oneTimePrice
+    assert.deepEqual(bar({ packageKey: 'launch-month', addons: { reel: 1 } }), {
+      monthly: null,
+      oneTime: launch + addon('reel').price,
+    })
   })
 })
 

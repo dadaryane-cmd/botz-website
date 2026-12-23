@@ -15,6 +15,18 @@ describe('phone numbers', () => {
       assert.equal(isPhone(phone), false, phone)
     }
   })
+
+  it('accepts numbers from abroad and with the 00 prefix', () => {
+    for (const phone of ['+7 912 345 67 89', '0037491003099', '+374 (55) 12-34-56']) {
+      assert.equal(isPhone(phone), true, phone)
+    }
+  })
+
+  it('rejects punctuation without enough digits, and more digits than any number has', () => {
+    for (const phone of ['------', '(( ))  ( )', '+ - - - - -', '12-34', '1234567890123456']) {
+      assert.equal(isPhone(phone), false, phone)
+    }
+  })
 })
 
 describe('send me this estimate', () => {

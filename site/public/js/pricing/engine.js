@@ -83,6 +83,17 @@ function addonLine(addon, quantity, months) {
 const sumOfTotals = (lines) => lines.reduce((sum, line) => sum + line.total, 0)
 
 /**
+ * The short price for the phone's estimate bar, from `quote()`. With a monthly package: the price
+ * per month, monthly extras (ads management) included, and apart what is paid once (a Reel, a
+ * shoot). Otherwise everything is paid once: the total.
+ */
+export function barAmounts(totals) {
+  if (!totals.recurring) return { monthly: null, oneTime: totals.total }
+  const monthlyExtras = totals.monthlyAddons.reduce((sum, line) => sum + line.monthly, 0)
+  return { monthly: totals.recurring.monthly + monthlyExtras, oneTime: totals.oneTimeTotal }
+}
+
+/**
  * Totals for a selection `{ packageKey, months, addons: { key: quantity } }`.
  * Unknown keys and quantities below 1 are ignored.
  */

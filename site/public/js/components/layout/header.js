@@ -61,7 +61,7 @@ export function renderHeader(header) {
       'aria-controls': 'site-nav',
       'aria-expanded': 'false',
       'aria-label': ui('common', 'menu'),
-      onclick: () => setMenuOpen(header, !header.classList.contains('is-open')),
+      onclick: (event) => toggleMenu(header, event),
     },
     h('span', { class: 'burger', 'aria-hidden': 'true' }),
   )
@@ -228,11 +228,36 @@ function setGroupOpen(group, open) {
 
 /* ---------- open and close ---------- */
 
-/** Open or close the phone menu; while it is open the page behind it does not scroll. */
+/**
+ * Open or close the phone menu. While it is open the page behind it neither scrolls nor takes
+ * keyboard focus (inert), so Tab moves through the menu and not the page hidden under it.
+ */
 function setMenuOpen(header, open) {
   header.classList.toggle('is-open', open)
   document.documentElement.classList.toggle('menu-open', open)
   header.querySelector('.menu-toggle')?.setAttribute('aria-expanded', String(open))
+  for (const element of document.body.children) {
+    if (element !== header) element.inert = open
+  }
+}
+
+/**
+ * The menu button. Opened from the keyboard or a screen reader (a click with no pointer:
+ * `detail` 0), focus moves to the menu's first link: the menu comes before its button in the
+ * page, so Tab alone would not reach it. A tap leaves focus alone, so no focus ring appears.
+ */
+function toggleMenu(header, event) {
+  const open = !header.classList.contains('is-open')
+  setMenuOpen(header, open)
+  if (open && event.detail === 0) header.querySelector('#site-nav a')?.focus()
+}
+
+/** Close the phone menu; if focus was in it, it goes back to the menu button. */
+function closeMenuKeepingFocus(header) {
+  const nav = header.querySelector('#site-nav')
+  const focusWasInMenu = nav?.contains(document.activeElement)
+  setMenuOpen(header, false)
+  if (focusWasInMenu) header.querySelector('.menu-toggle')?.focus()
 }
 
 function closeGroups(header, except = null) {
@@ -281,7 +306,7 @@ export function setUpMobileMenu(header) {
     if (event.key !== 'Escape') return
     dismissGroups(header)
     dismissLanguageMenu(header)
-    if (header.classList.contains('is-open')) closeMenu()
+    if (header.classList.contains('is-open')) closeMenuKeepingFocus(header)
   })
   window.matchMedia(`(min-width: ${WIDE_NAV_MIN_PX}px)`).addEventListener('change', (event) => {
     if (event.matches) closeMenu()
