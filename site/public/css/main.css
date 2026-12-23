@@ -28,6 +28,7 @@
 
 /* Sections */
 @import url('components/hero.css');
+@import url('components/snapshots.css');
 @import url('components/statement.css');
 @import url('components/split.css');
 @import url('components/services.css');

@@ -2,6 +2,7 @@ import { h, richText } from '../../lib/dom.js'
 import { markDotWord } from '../../lib/dot-word.js'
 import { hasText, t } from '../../lib/i18n.js'
 import { inlineLogo, matchLogoLetters } from '../logo.js'
+import { renderSnapshots } from '../snapshots.js'
 import { buttonRow, lead } from './section.js'
 
 /**
@@ -21,7 +22,13 @@ export function renderHero(config) {
   if (config.variant !== 'home') {
     // "compact": a smaller title, so the content (e.g. the contact form) starts near the top.
     const classes = config.variant === 'compact' ? 'hero hero-compact' : 'hero'
-    return h('section', { class: classes }, h('div', { class: 'container' }, text))
+    // With snapshots (About): the story beside the founders' photos (hero.css `.hero-story`).
+    const snapshots = renderSnapshots(config.snapshots)
+    return h(
+      'section',
+      { class: snapshots ? `${classes} hero-story` : classes },
+      h('div', { class: 'container' }, text, snapshots),
+    )
   }
   return h(
     'section',

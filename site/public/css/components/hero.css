@@ -30,6 +30,22 @@
   font-size: clamp(2.4rem, 5.5vw, 4.4rem);
 }
 
+/*
+ * A title with the founders' photos (About, snapshots.css): the story on the left and the photos
+ * at the right; on narrower screens the photos follow the story.
+ */
+.hero-story .container {
+  display: grid;
+  gap: clamp(40px, 6vw, 72px);
+  align-items: center;
+}
+
+@media (min-width: 1000px) {
+  .hero-story .container {
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 500px);
+  }
+}
+
 /* A page title is followed directly by its content. */
 .hero:not(.hero-home) + .section {
   padding-top: clamp(16px, 3vw, 40px);

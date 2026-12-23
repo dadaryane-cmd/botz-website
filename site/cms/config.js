@@ -104,6 +104,10 @@ const sectionBlocks = [
           description: 'Home page only: a few words each, shown in a row under the buttons.',
         }),
       ),
+      select('snapshots', 'Founder photos', peopleKeys, {
+        description: 'Shown beside the title as instant photos with name and role (About page).',
+        options: { multiple: true },
+      }),
       hidden(string('variant', 'Variant')),
       ...layout,
     ],

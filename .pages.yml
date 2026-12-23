@@ -37,6 +37,13 @@ components:
             component: line
             description: "Home page only: a few words each, shown in a row under the buttons."
             list: true
+          - name: snapshots
+            label: Founder photos
+            type: select
+            description: Shown beside the title as instant photos with name and role (About page).
+            options:
+              values: [mariam, edgar]
+              multiple: true
           - name: variant
             label: Variant
             type: string

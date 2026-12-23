@@ -1,0 +1,100 @@
+/*
+ * Founders' photos as instant photos (js/components/snapshots.js): white frames with a wide
+ * bottom edge for the caption, laid side by side on a red panel at a slant, so every caption
+ * shows whole.
+ * The square and the paper keep their colours in both themes: they are a picture, not the page.
+ */
+
+.snapshots {
+  --snapshot-red: #931c16;
+  --snapshot-paper: #f7f4ef;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  /* Lighter in the middle, darker at the edges, with fine diagonal lines like printed card. */
+  background:
+    repeating-linear-gradient(135deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 9px),
+    radial-gradient(circle at 50% 42%, #b3261d, var(--snapshot-red) 55%, #6e130f);
+}
+
+/*
+ * All in the same grid cell, each moved from the middle (by its own width) to one side and
+ * turned: the first a little higher, the second a little lower.
+ */
+.snapshot-item {
+  --snapshot-x: -56%;
+  --snapshot-y: -5%;
+  --snapshot-tilt: -6deg;
+  grid-area: 1 / 1;
+  width: 43%;
+  color: inherit;
+  text-decoration: none;
+  transform: translate(var(--snapshot-x), var(--snapshot-y)) rotate(var(--snapshot-tilt));
+  transition:
+    transform 0.35s var(--ease-out),
+    filter 0.35s var(--ease-out);
+  filter: drop-shadow(0 12px 18px rgb(0 0 0 / 0.35));
+}
+
+.snapshot-item:nth-child(2) {
+  --snapshot-x: 56%;
+  --snapshot-y: 6%;
+  --snapshot-tilt: 5deg;
+}
+
+/* A single photo sits in the middle. */
+.snapshot-item:only-child {
+  --snapshot-x: 0%;
+  --snapshot-y: 0%;
+  --snapshot-tilt: -4deg;
+  width: 50%;
+}
+
+/* Pointed at, a photo is picked up: straightened, lifted and laid on top. */
+.snapshot-item:hover,
+.snapshot-item:focus-visible {
+  z-index: 1;
+  transform: translate(var(--snapshot-x), var(--snapshot-y)) rotate(0deg) scale(1.04);
+  filter: drop-shadow(0 18px 26px rgb(0 0 0 / 0.4));
+}
+
+.snapshot-item:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.snapshot {
+  margin: 0;
+  padding: 7% 7% 0;
+  background: var(--snapshot-paper);
+}
+
+/* A touch warm, like an instant print. */
+.snapshot-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  filter: sepia(0.12) saturate(1.05);
+}
+
+.snapshot-caption {
+  padding: 0.7em 0 1em;
+  color: var(--snapshot-red);
+  font-family: var(--font-body);
+  font-size: clamp(0.7rem, 2.6vw, 0.92rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snapshot-item {
+    transition: none;
+  }
+}
