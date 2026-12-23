@@ -11,7 +11,9 @@
  * - content/routes.json (every address) and content/posts/index.json (the blog's list);
  * - sitemap.xml and robots.txt;
  * - a redirect at every earlier address (about.html, about-en.html, smm.html …), so old links and
- *   bookmarks still lead to the page. The page shells themselves are not published.
+ *   bookmarks still lead to the page. The page shells themselves are not published;
+ * - versioned addresses for the scripts and the stylesheet, named by their content
+ *   (scripts/asset-versions.js), so a browser never mixes files from two publishes.
  *
  * Last, every page is drawn once in headless Chrome and saved with its header, content and footer
  * in the HTML (scripts/prerender.js), for crawlers that do not run the page's script.
@@ -33,6 +35,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ARTICLE_PAGE, DEFAULT_LANGUAGE, LANGUAGES } from '../public/js/config.js'
 import { HOME_PAGE, localizeHref, pagePath, postPath, routeTable } from '../public/js/lib/urls.js'
+import { assetVersions, withVersions } from './asset-versions.js'
 import { PUBLIC_DIR } from './build-preloads.js'
 import { readContent, ROUTES_FILE } from './read-content.js'
 import { INDEX_FILE, postsFolder, readPostIndex, toJson } from './read-posts.js'
@@ -317,6 +320,9 @@ async function build({ preview = false, today } = {}) {
   writeFile('robots.txt', robotsTxt(siteUrl))
 
   if (preview) rewritePages(withNoindex)
+  // Before the pages are drawn, so drawing them also proves every versioned address loads.
+  const versions = assetVersions(DIST_DIR)
+  rewritePages((html) => withVersions(html, versions))
   await prerenderPages({ distDir: DIST_DIR, rootPath, files: pageFiles })
   checkIndexing(builtPages(), { preview })
   // After the checks: these files must stay exactly as the search engine wrote them.
