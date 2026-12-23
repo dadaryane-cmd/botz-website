@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { splitDotWord } from '../public/js/lib/dot-word.js'
+import { hasPlainWord, splitDotWord } from '../public/js/lib/dot-word.js'
 
 describe('the word a heading’s dot follows', () => {
   it('is the first word when the text has no {dot}', () => {
@@ -29,13 +29,13 @@ describe('the word a heading’s dot follows', () => {
   it('keeps punctuation after the word outside it', () => {
     assert.equal(splitDotWord('Strategy, creativity').word, 'Strategy')
     assert.equal(splitDotWord('Ինչու SMM՝ BOTZ-ի հետ').word, 'Ինչու')
-    assert.equal(splitDotWord('Ռազմավարություն՝ համեմված').word, 'Ռազմավարություն')
+    assert.equal(splitDotWord('Ռազմավարություն, կրեատիվ').word, 'Ռազմավարություն')
   })
 
   it('keeps what joins a word inside it', () => {
     assert.equal(splitDotWord("Let's discuss").word, "Let's")
     assert.equal(splitDotWord('SMM-ի և SEO-ի').word, 'SMM-ի')
-    assert.equal(splitDotWord('Չգիտե՞ք՝ որ փաթեթն').word, 'Չգիտե՞ք')
+    assert.equal(splitDotWord('Չգիտե՞ք{dot}՝ որ փաթեթն').word, 'Չգիտե՞ք')
     assert.equal(splitDotWord('Ask about SEO-ի{dot}').word, 'SEO-ի')
   })
 
@@ -51,5 +51,30 @@ describe('the word a heading’s dot follows', () => {
     assert.deepEqual(splitDotWord('— note'), { before: '', word: '', after: '— note' })
     assert.equal(splitDotWord('').word, '')
     assert.deepEqual(splitDotWord('{dot} Agency'), { before: '', word: '', after: ' Agency' })
+  })
+})
+
+describe('a dot clear of the raised Armenian marks', () => {
+  it('passes over a word with ՝ after it or ՞ in it, without {dot}', () => {
+    assert.deepEqual(splitDotWord('Չգիտե՞ք՝ որ փաթեթն է'), {
+      before: 'Չգիտե՞ք՝ ',
+      word: 'որ',
+      after: ' փաթեթն է',
+    })
+    assert.equal(splitDotWord('Ռազմավարություն՝ համեմված').word, 'համեմված')
+    assert.equal(splitDotWord('Ինչու՞ մենք').word, 'մենք')
+  })
+
+  it('keeps the first word when every word has a mark', () => {
+    assert.equal(splitDotWord('Ինչու՞').word, 'Ինչու՞')
+  })
+
+  it('follows {dot} even on a word with a mark', () => {
+    assert.equal(splitDotWord('Ինչու՞{dot} մենք').word, 'Ինչու՞')
+  })
+
+  it('tells whether a text has a word clear of marks', () => {
+    assert.equal(hasPlainWord('Չգիտե՞ք՝ '), false)
+    assert.equal(hasPlainWord('որ '), true)
   })
 })

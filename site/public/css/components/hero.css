@@ -31,8 +31,10 @@
 }
 
 /*
- * A title with the founders' photos (About, snapshots.css): the story on the left and the photos
- * at the right; on narrower screens the photos follow the story.
+ * A title with the founders' photos (About, snapshots.css): the title across the whole width, then
+ * the story on the left and the photos at the right; on narrower screens the photos follow the
+ * story. The title's highlighted words ("Botz թիմն ենք։", at most 6.75 times the font size wide)
+ * stay on one line: the title's size follows the screen, so they fit down to 320px.
  */
 .hero-story .container {
   display: grid;
@@ -40,9 +42,32 @@
   align-items: center;
 }
 
+.hero-story h1.heading em {
+  white-space: nowrap;
+}
+
 @media (min-width: 1000px) {
   .hero-story .container {
     grid-template-columns: minmax(0, 1fr) minmax(360px, 500px);
+    /* Title, story, button, then a row that takes what the photos need beyond them. */
+    grid-template-rows: auto auto auto 1fr;
+    row-gap: 0;
+    align-items: start;
+  }
+
+  /* The title, the story and its button become the grid's own items. */
+  .hero-story .hero-text {
+    display: contents;
+  }
+
+  .hero-story h1.heading {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+
+  .hero-story .snapshots {
+    grid-column: 2;
+    grid-row: 2 / -1;
   }
 }
 
