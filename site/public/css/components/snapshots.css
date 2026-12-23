@@ -87,7 +87,8 @@
   padding: 0.7em 0 1em;
   color: var(--snapshot-red);
   font-family: var(--font-body);
-  font-size: clamp(0.7rem, 2.6vw, 0.92rem);
+  /* Never under 13px: a phone's narrow photos still carry readable captions. */
+  font-size: clamp(0.8125rem, 2.6vw, 0.92rem);
   font-style: italic;
   font-weight: 400;
   line-height: 1.25;

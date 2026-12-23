@@ -114,11 +114,17 @@
  */
 @media (pointer: coarse) {
   .text-link,
+  .link-back,
+  .contact-value a,
+  .footer-logo,
   .comparison tbody th a {
     position: relative;
   }
 
   .text-link::after,
+  .link-back::after,
+  .contact-value a::after,
+  .footer-logo::after,
   .comparison tbody th a::after {
     content: '';
     position: absolute;

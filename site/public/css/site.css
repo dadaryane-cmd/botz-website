@@ -661,11 +661,17 @@ h1.heading {
  */
 @media (pointer: coarse) {
   .text-link,
+  .link-back,
+  .contact-value a,
+  .footer-logo,
   .comparison tbody th a {
     position: relative;
   }
 
   .text-link::after,
+  .link-back::after,
+  .contact-value a::after,
+  .footer-logo::after,
   .comparison tbody th a::after {
     content: '';
     position: absolute;
@@ -2557,7 +2563,8 @@ a.social-link:focus-visible {
   padding: 0.7em 0 1em;
   color: var(--snapshot-red);
   font-family: var(--font-body);
-  font-size: clamp(0.7rem, 2.6vw, 0.92rem);
+  /* Never under 13px: a phone's narrow photos still carry readable captions. */
+  font-size: clamp(0.8125rem, 2.6vw, 0.92rem);
   font-style: italic;
   font-weight: 400;
   line-height: 1.25;
@@ -2737,6 +2744,8 @@ a.social-link:focus-visible {
   --sheet-rule: color-mix(in srgb, var(--bg) 22%, transparent);
   padding: clamp(24px, 4vw, 40px);
   border-radius: 24px;
+  /* The sheet is the page's colours reversed, so its red text is the one made for that ground. */
+  --accent-text: var(--inverse-accent-text);
   background: var(--text);
   color: var(--bg);
   box-shadow: 0 24px 60px rgb(0 0 0 / 0.25);
@@ -2747,7 +2756,7 @@ a.social-link:focus-visible {
   font: 600 0.8125rem var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .promise-list {
@@ -3655,8 +3664,9 @@ a.social-link:focus-visible {
 /* "Show all (9)": the rest of the list, opened in place. */
 .package-more summary {
   /* A taller tap area without moving the text (the negative margins give the room back). */
-  margin: -10px 0 -2px;
-  padding-block: 10px;
+  position: relative;
+  margin: -14px 0 -6px;
+  padding-block: 14px;
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--accent-text);

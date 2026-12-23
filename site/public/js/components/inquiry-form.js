@@ -30,7 +30,7 @@ const UNDECIDED_SERVICE = 'other'
 /** Numbers each form, so two forms on one page never share element ids. */
 let formCount = 0
 
-export function renderInquiryForm({ service: pageService }) {
+export function renderInquiryForm({ service: pageService, titleLevel = 'h3' }) {
   const prefix = `inquiry${formCount}`
   formCount += 1
   const id = (name) => `${prefix}-${name}`
@@ -90,7 +90,7 @@ export function renderInquiryForm({ service: pageService }) {
   const form = h(
     'form',
     { class: 'card form', novalidate: true },
-    h('h3', { class: 'form-title' }, ui('form', 'callbackTitle')),
+    h(titleLevel, { class: 'form-title' }, ui('form', 'callbackTitle')),
     h(
       'div',
       { class: 'form-grid' },

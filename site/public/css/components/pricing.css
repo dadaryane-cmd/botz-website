@@ -162,8 +162,9 @@
 /* "Show all (9)": the rest of the list, opened in place. */
 .package-more summary {
   /* A taller tap area without moving the text (the negative margins give the room back). */
-  margin: -10px 0 -2px;
-  padding-block: 10px;
+  position: relative;
+  margin: -14px 0 -6px;
+  padding-block: 14px;
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--accent-text);

@@ -39,7 +39,12 @@ export const renderContact = (config) =>
       { class: 'contact-layout' },
       // On phones the form comes first (css/components/contact.css).
       h('div', { class: 'contact-details' }, directContacts(), nextSteps()),
-      renderInquiryForm({ service: config.service }),
+      // Without a section heading (the contact page, under its title) the form's title is the
+      // next level down from the page title.
+      renderInquiryForm({
+        service: config.service,
+        titleLevel: hasText(config.heading) ? 'h3' : 'h2',
+      }),
     ),
   )
 
