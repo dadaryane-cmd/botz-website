@@ -18,7 +18,7 @@ const isWideScreen = () => window.matchMedia(`(min-width: ${WIDE_NAV_MIN_PX}px)`
 /**
  * Logo, the pages (with a "Services" submenu; the logo is the way home) in the middle, and the
  * things to act on at the right: WhatsApp, the language menu and the offer button (a free audit),
- * with the theme switch (a stone that strikes the logo's dot) just after the logo. On phones the
+ * then the theme switch (a stone thrown to strike the logo's dot) at the right end. On phones the
  * menu fills the screen and holds the pages, a labelled theme row, the languages, the offer and
  * call / WhatsApp buttons.
  */
@@ -75,7 +75,6 @@ export function renderHeader(header) {
       // never re-renders the header (and never interrupts the switch's animation).
       h('a', { class: 'logo', href: 'index.html' }, logo.element),
       nav,
-      // The switch is placed just after the logo by CSS (spark-toggle.css).
       h(
         'div',
         { class: 'header-tools' },

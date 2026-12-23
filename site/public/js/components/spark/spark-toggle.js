@@ -1,5 +1,5 @@
 /**
- * The theme switch: one dot just after the logo, a flint stone. The logo's dot is the other
+ * The theme switch: one dot at the header's right end, a flint stone. The logo's dot is the other
  * stone. Switching to light mode, the switch's stone flies to the logo and strikes its dot
  * (spark/stone-flight.js) and flies back. Sparks fall onto the header's bottom line, which burns
  * along like a fuse from where the first lands (spark/fuse.js), and the light opens from the line

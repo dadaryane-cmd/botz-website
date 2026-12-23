@@ -47,7 +47,6 @@
 }
 
 .header-bar {
-  /* The theme switch is placed just after the logo (spark-toggle.css). */
   position: relative;
   display: flex;
   align-items: center;

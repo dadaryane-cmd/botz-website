@@ -14,35 +14,18 @@
 
 /*
  * The button and, under it, its tooltip and lines. Those texts are decoration and stay outside
- * the button, so its accessible name is just "Switch to light/dark mode". It sits just after the
- * logo, standing on the header's bottom line: the stone lies on it, like on the ground, 14px past
- * the logo's last letter. `--logo-drawn` is the logo's width as drawn (header.css), which shrinks
- * in the compact header; the switch follows it with a transform, as the logo is scaled.
+ * the button, so its accessible name is just "Switch to light/dark mode". It is one of the header's
+ * controls at the right (the last before ☰), where people look for a light / dark switch, clear
+ * of the logo's link; from there it is thrown across the header to the logo's dot. Its stone lies
+ * on the header's bottom line, like on the ground: the controls are centred in the header's row
+ * (44px tall), so the switch moves down by half of what is left, also as the row shrinks.
  */
 .spark-switch {
-  --logo-drawn: 128px;
-  position: absolute;
-  bottom: 0;
-  /* The logo starts after the page margin (--gutter, layout.css). */
-  left: calc(var(--gutter) + 128px + 14px - 22px);
+  position: relative;
+  flex: none;
   width: 44px;
   height: 44px;
-  transform: translateX(calc(var(--logo-drawn) - 128px));
-  transition: transform 0.25s var(--ease-out);
-}
-
-.is-compact .spark-switch {
-  --logo-drawn: 104px;
-}
-
-@media (max-width: 420px) {
-  .spark-switch {
-    --logo-drawn: 100px;
-  }
-
-  .is-compact .spark-switch {
-    --logo-drawn: 84px;
-  }
+  transform: translateY(calc((var(--header-row) - 44px) / 2));
 }
 
 .spark-toggle {
@@ -170,13 +153,13 @@
   transform-origin: 100% 50%;
 }
 
-/* ---- tooltip (hover / keyboard focus) ---- */
+/* ---- tooltip (hover / keyboard focus): it opens to the left, the switch being at the right ---- */
 
 .spark-tip {
   position: absolute;
   z-index: 4;
   top: calc(100% + 8px);
-  left: 50%;
+  right: 0;
   padding: 5px 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -187,7 +170,7 @@
   white-space: nowrap;
   box-shadow: 0 6px 16px rgb(0 0 0 / 0.16);
   opacity: 0;
-  transform: translate(-50%, -4px);
+  transform: translateY(-4px);
   transition:
     opacity 0.15s var(--ease-out),
     transform 0.15s var(--ease-out);
@@ -197,13 +180,13 @@
 @media (hover: hover) {
   .spark-toggle:hover ~ .spark-tip {
     opacity: 1;
-    transform: translateX(-50%);
+    transform: none;
   }
 }
 
 .spark-toggle:focus-visible ~ .spark-tip {
   opacity: 1;
-  transform: translateX(-50%);
+  transform: none;
 }
 
 .spark-tip.is-suppressed {
@@ -216,7 +199,7 @@
   position: absolute;
   z-index: 3;
   top: calc(100% + 12px);
-  left: 50%;
+  right: 0;
   /* Sized by its text, not by the narrow button; it may wrap instead of running off a phone. */
   width: max-content;
   max-width: min(240px, 60vw);
@@ -231,7 +214,7 @@
   text-wrap: balance;
   box-shadow: 0 8px 20px rgb(0 0 0 / 0.18);
   opacity: 0;
-  transform: translate(-50%, -6px);
+  transform: translateY(-6px);
   transition:
     opacity 0.35s var(--ease-out),
     transform 0.35s var(--ease-out);
@@ -240,7 +223,7 @@
 
 .spark-saying.is-visible {
   opacity: 1;
-  transform: translateX(-50%);
+  transform: none;
 }
 
 /* ---- the phone menu's row: the stones, and what striking them does ---- */
