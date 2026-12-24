@@ -11,7 +11,8 @@ name: Deploy website to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ['site/public/**', 'site/scripts/**', '.github/workflows/pages.yml']
+    paths:
+      ['site/public/**', 'site/scripts/**', 'site/verification/**', '.github/workflows/pages.yml']
   schedule:
     - cron: '17 3 * * *'
   workflow_dispatch:
