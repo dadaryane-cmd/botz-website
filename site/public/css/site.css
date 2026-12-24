@@ -513,6 +513,17 @@ h1.heading {
 }
 
 /*
+ * On the dark theme the inverse band stays dark, a shade darker than the page (as the footer),
+ * so it sets a section apart without a flash of white across a dark page.
+ */
+[data-theme='dark'] .bg-inverse {
+  --inverse-bg: #16191b;
+  --inverse-text: #ffffff;
+  --inverse-accent: #c42d22;
+  --inverse-accent-text: #ef7366;
+}
+
+/*
  * A band in the brand red, the same in both themes, for a page's closing call to action. On red
  * the accent is white: buttons turn white with red text, cards and fields are a light veil.
  */
@@ -2169,7 +2180,9 @@ h1.heading {
     gap: 20px;
   }
 
-  .footer-contact {
+  /* Contact, and a link column left without a partner (only one in Pages CMS), take the width. */
+  .footer-contact,
+  .footer-columns > :first-child:nth-last-child(2) {
     grid-column: 1 / -1;
   }
 
@@ -2464,11 +2477,15 @@ a.social-link:focus-visible {
   font-weight: 500;
 }
 
-/* Phones: the copy from the top, at its own height, the red band right after it. */
+/*
+ * Phones: the first screen is the copy alone, centred in the room between the header (57px)
+ * and the call / WhatsApp bar (68px, mobile-bar.css). The red band starts at the screen's
+ * edge: a strip of it, empty above its words, looked like a page that had not loaded.
+ */
 @media (max-width: 759px) {
   .hero-home {
-    min-height: 0;
-    padding: 32px 0 56px;
+    min-height: calc(100svh - 57px);
+    padding: 32px 0 calc(32px + 68px);
   }
 }
 
@@ -3018,10 +3035,20 @@ a.social-link:focus-visible {
   font: 700 1.25rem / 1.2 var(--font-display);
 }
 
-/* "Price and what's included →" at the foot of every card, whatever the length of its text. */
-.service-package-more {
-  margin-top: auto;
+/* "from 84 000 ֏ per month" and "Price and what's included →" at the foot of every card. */
+.service-package-price {
+  margin: auto 0 0;
   padding-top: 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.service-package-price strong {
+  color: var(--text);
+  font: 700 1.35rem / 1.2 var(--font-display);
+}
+
+.service-package-more {
   color: var(--accent-text);
   font-weight: 700;
 }
@@ -3198,11 +3225,14 @@ a.social-link:focus-visible {
   line-height: var(--title-leading);
 }
 
+/*
+ * "Social media marketing" in red, in plain letters as on the team cards (team.css): Armenian
+ * capitals are all of one height, so spaced-out capitals are hard to read there.
+ */
 .profile-role {
   margin: 12px 0 24px;
-  font: 600 0.95rem var(--font-mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 1.1rem;
+  font-weight: 600;
   color: var(--accent-text);
 }
 
@@ -4671,15 +4701,10 @@ a.social-link:focus-visible {
   margin-top: 28px;
 }
 
-/* Phones: the form first, so the request is one step away; what we check follows it. */
+/* Phones: one column, what we check and what you get first, so a visitor knows before typing. */
 @media (max-width: 900px) {
   .audit-layout {
     grid-template-columns: 1fr;
-  }
-
-  .audit-layout > .form,
-  .audit-layout > .form-success {
-    order: -1;
   }
 }
 
@@ -4868,8 +4893,14 @@ a.social-link:focus-visible {
   margin-bottom: clamp(24px, 4vw, 36px);
 }
 
-.article > .container > .post-cover {
+/* The cover is an image inside a <picture> (picture.js), or the logo panel when there is none. */
+.article > .container > .post-cover,
+.article > .container > picture:has(> .post-cover) {
+  display: block;
   margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.article > .container .post-cover {
   border-radius: var(--radius);
 }
 

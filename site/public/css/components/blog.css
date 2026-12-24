@@ -181,8 +181,14 @@
   margin-bottom: clamp(24px, 4vw, 36px);
 }
 
-.article > .container > .post-cover {
+/* The cover is an image inside a <picture> (picture.js), or the logo panel when there is none. */
+.article > .container > .post-cover,
+.article > .container > picture:has(> .post-cover) {
+  display: block;
   margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.article > .container .post-cover {
   border-radius: var(--radius);
 }
 

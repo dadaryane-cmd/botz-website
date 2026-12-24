@@ -65,6 +65,17 @@
 }
 
 /*
+ * On the dark theme the inverse band stays dark, a shade darker than the page (as the footer),
+ * so it sets a section apart without a flash of white across a dark page.
+ */
+[data-theme='dark'] .bg-inverse {
+  --inverse-bg: #16191b;
+  --inverse-text: #ffffff;
+  --inverse-accent: #c42d22;
+  --inverse-accent-text: #ef7366;
+}
+
+/*
  * A band in the brand red, the same in both themes, for a page's closing call to action. On red
  * the accent is white: buttons turn white with red text, cards and fields are a light veil.
  */

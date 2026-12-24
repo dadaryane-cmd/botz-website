@@ -12,14 +12,9 @@
   margin-top: 28px;
 }
 
-/* Phones: the form first, so the request is one step away; what we check follows it. */
+/* Phones: one column, what we check and what you get first, so a visitor knows before typing. */
 @media (max-width: 900px) {
   .audit-layout {
     grid-template-columns: 1fr;
-  }
-
-  .audit-layout > .form,
-  .audit-layout > .form-success {
-    order: -1;
   }
 }

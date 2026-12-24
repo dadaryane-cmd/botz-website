@@ -53,6 +53,16 @@ export function shortPrice(pkg, months) {
 }
 
 /**
+ * A package's lowest price, for "from …" on its card on a service page: a monthly plan's lowest
+ * monthly rate (that of its longest contract), or what a one-time package costs.
+ */
+export function packageStartingPrice(pkg) {
+  if (!isRecurring(pkg)) return { kind: 'oneTime', amount: pkg.oneTimePrice }
+  const rates = availableLengths(pkg).map((months) => pkg.prices[`m${months}`])
+  return { kind: 'monthly', amount: Math.min(...rates) }
+}
+
+/**
  * The lowest price in a category, for "from …" next to a service. A category with monthly plans
  * shows their lowest monthly rate (a one-time way in, like Launch Month, is not what it costs to
  * keep going); otherwise its lowest one-time price. Null when the category has no packages.
@@ -61,9 +71,7 @@ export function startingPrice(catalog, category) {
   const packages = catalog.packages.filter((pkg) => pkg.category === category)
   const recurring = packages.filter(isRecurring)
   if (recurring.length > 0) {
-    const rates = recurring.flatMap((pkg) =>
-      availableLengths(pkg).map((months) => pkg.prices[`m${months}`]),
-    )
+    const rates = recurring.map((pkg) => packageStartingPrice(pkg).amount)
     return { kind: 'monthly', amount: Math.min(...rates) }
   }
   if (packages.length === 0) return null

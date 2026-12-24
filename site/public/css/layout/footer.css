@@ -136,7 +136,9 @@
     gap: 20px;
   }
 
-  .footer-contact {
+  /* Contact, and a link column left without a partner (only one in Pages CMS), take the width. */
+  .footer-contact,
+  .footer-columns > :first-child:nth-last-child(2) {
     grid-column: 1 / -1;
   }
 

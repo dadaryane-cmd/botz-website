@@ -33,11 +33,14 @@
   line-height: var(--title-leading);
 }
 
+/*
+ * "Social media marketing" in red, in plain letters as on the team cards (team.css): Armenian
+ * capitals are all of one height, so spaced-out capitals are hard to read there.
+ */
 .profile-role {
   margin: 12px 0 24px;
-  font: 600 0.95rem var(--font-mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 1.1rem;
+  font-weight: 600;
   color: var(--accent-text);
 }
 

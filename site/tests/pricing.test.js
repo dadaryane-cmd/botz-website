@@ -6,6 +6,7 @@ import {
   barAmounts,
   baseMonthlyPrice,
   findPackage,
+  packageStartingPrice,
   priceFor,
   quote,
   shortPrice,
@@ -125,6 +126,22 @@ describe('baseMonthlyPrice', () => {
   it('is null for one-time packages', () => {
     const website = catalog.packages.find((item) => item.category === 'website')
     assert.equal(baseMonthlyPrice(website), null)
+  })
+})
+
+describe('packageStartingPrice', () => {
+  it("gives a monthly plan's lowest monthly rate", () => {
+    assert.deepEqual(packageStartingPrice({ prices: { m3: 90000, m6: 80000 } }), {
+      kind: 'monthly',
+      amount: 80000,
+    })
+  })
+
+  it('gives what a one-time package costs', () => {
+    assert.deepEqual(packageStartingPrice({ oneTimePrice: 150000 }), {
+      kind: 'oneTime',
+      amount: 150000,
+    })
   })
 })
 
