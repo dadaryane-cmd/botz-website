@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { hasPlainWord, splitDotWord } from '../public/js/lib/dot-word.js'
+import { endsReachingRight, hasPlainWord, splitDotWord } from '../public/js/lib/dot-word.js'
 
 describe('the word a heading’s dot follows', () => {
   it('is the first word when the text has no {dot}', () => {
@@ -76,5 +76,18 @@ describe('a dot clear of the raised Armenian marks', () => {
   it('tells whether a text has a word clear of marks', () => {
     assert.equal(hasPlainWord('Չգիտե՞ք՝ '), false)
     assert.equal(hasPlainWord('որ '), true)
+  })
+})
+
+describe('a dot clear of a letter that reaches out', () => {
+  it('gives more room after "մ" and "f"', () => {
+    assert.equal(endsReachingRight('հարցնում'), true)
+    assert.equal(endsReachingRight('Brief'), true)
+  })
+
+  it('keeps the usual distance after other letters', () => {
+    assert.equal(endsReachingRight('Կրեատիվ'), false)
+    assert.equal(endsReachingRight('մասնագետի'), false)
+    assert.equal(endsReachingRight('specialist'), false)
   })
 })

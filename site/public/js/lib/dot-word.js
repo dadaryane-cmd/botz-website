@@ -19,6 +19,15 @@ const LAST_WORD = new RegExp(`(${WORD})$`, 'u')
 /** The Armenian marks written above the line: ՛ ՜ ՝ ՞ (U+055B–U+055E). */
 const RAISED_MARK = /[\u055B-\u055E]/u
 
+/**
+ * Letters that reach out to the right at the dot's height: the hook of the Armenian "մ" (and the
+ * arm of "f") would all but touch a dot set at the usual distance, so it sits a little further.
+ */
+const REACHES_RIGHT = /[մf]$/u
+
+/** Whether the dot after `word` needs the extra room (css/components/dot.css). */
+export const endsReachingRight = (word) => REACHES_RIGHT.test(word)
+
 /** The word clear of raised marks, in and right after it. */
 const isPlain = (text, match) =>
   !RAISED_MARK.test(match[0]) && !RAISED_MARK.test(text.charAt(match.index + match[0].length))
@@ -86,7 +95,7 @@ export function markDotWord(element) {
     return element
   }
   const marked = document.createElement('span')
-  marked.className = 'dot-word'
+  marked.className = endsReachingRight(word) ? 'dot-word dot-word-roomy' : 'dot-word'
   marked.textContent = word
   target.replaceWith(before, marked, after)
   return element

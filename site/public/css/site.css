@@ -807,6 +807,11 @@ h1.heading {
   vertical-align: 0.565em;
 }
 
+/* After a letter that reaches out at the dot's height ("հարցնում"): as clear as after any other. */
+:is(h2.heading, .hero-home h1.heading) .dot-word-roomy::after {
+  margin-left: 0.14em;
+}
+
 /* ---- components/form.css ---- */
 
 /* Form fields, radio options and form status messages. */
