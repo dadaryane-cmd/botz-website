@@ -50,7 +50,7 @@
 /* A quiet marker instead of a badge: a dot and a word in the accent colour. */
 .preview-tag,
 .preview-note {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
@@ -68,7 +68,7 @@
 }
 
 .preview-price small {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--muted);
 }

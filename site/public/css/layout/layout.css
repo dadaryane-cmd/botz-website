@@ -7,10 +7,6 @@
   padding: 0 var(--gutter);
 }
 
-.container-wide {
-  max-width: 1320px;
-}
-
 .container-narrow {
   max-width: 820px;
 }

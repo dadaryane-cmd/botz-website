@@ -45,17 +45,19 @@ export function renderPricing(config) {
         savingsPackage: savingsPackage(packages, selection),
         onCategory: showCategory,
       }),
+      // The cards take the full width, so three fit side by side with room to read; the estimate
+      // sits beside the notes and add-ons under them, and the bar shows it while choosing.
+      h(
+        'div',
+        { class: 'grid package-grid' },
+        packages.map((pkg) => packageCard(pkg, selection, { wide: isWayIn(pkg) })),
+      ),
       h(
         'div',
         { class: 'pricing-layout' },
         h(
           'div',
           null,
-          h(
-            'div',
-            { class: 'grid package-grid' },
-            packages.map((pkg) => packageCard(pkg, selection, { wide: isWayIn(pkg) })),
-          ),
           // The free first step for the undecided: said once under the cards, not on each.
           h(
             'p',

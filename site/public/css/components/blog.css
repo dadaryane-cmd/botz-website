@@ -157,6 +157,11 @@
   padding-top: clamp(32px, 5vw, 64px);
 }
 
+/* About 70 characters a line: comfortable to read, where the usual narrow column gives 85–90. */
+.article > .container-narrow {
+  max-width: 720px;
+}
+
 .link-back {
   display: inline-block;
   margin-bottom: 24px;

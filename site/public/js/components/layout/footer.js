@@ -15,7 +15,7 @@ export function renderFooter(footer) {
   footer.replaceChildren(
     h(
       'div',
-      { class: 'container container-wide' },
+      { class: 'container' },
       footerTop(),
       h(
         'div',

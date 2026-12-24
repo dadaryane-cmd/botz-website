@@ -70,7 +70,7 @@
 }
 
 .footer-columns h2 {
-  font: 700 0.8rem var(--font-body);
+  font: 700 0.875rem var(--font-body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);

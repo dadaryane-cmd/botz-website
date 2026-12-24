@@ -16,7 +16,7 @@
 .label {
   display: block;
   margin-bottom: 6px;
-  font: 600 0.8125rem var(--font-mono);
+  font: 600 0.875rem var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);

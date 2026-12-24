@@ -6,7 +6,7 @@
   padding: 4px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  font: 600 0.75rem var(--font-mono);
+  font: 600 0.8125rem var(--font-mono);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }

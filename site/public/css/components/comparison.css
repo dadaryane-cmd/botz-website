@@ -48,7 +48,7 @@
 .comparison thead th {
   vertical-align: bottom;
   white-space: normal;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--muted);
 }

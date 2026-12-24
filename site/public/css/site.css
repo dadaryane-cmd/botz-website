@@ -386,7 +386,7 @@ p {
 .label {
   display: block;
   margin-bottom: 6px;
-  font: 600 0.8125rem var(--font-mono);
+  font: 600 0.875rem var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -453,10 +453,6 @@ h1.heading {
   max-width: 1160px;
   margin: 0 auto;
   padding: 0 var(--gutter);
-}
-
-.container-wide {
-  max-width: 1320px;
 }
 
 .container-narrow {
@@ -729,7 +725,7 @@ h1.heading {
   padding: 4px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  font: 600 0.75rem var(--font-mono);
+  font: 600 0.8125rem var(--font-mono);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -1976,7 +1972,7 @@ h1.heading {
 }
 
 .tip-card-number {
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2114,7 +2110,7 @@ h1.heading {
 }
 
 .footer-columns h2 {
-  font: 700 0.8rem var(--font-body);
+  font: 700 0.875rem var(--font-body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -2770,7 +2766,7 @@ a.social-link:focus-visible {
 
 .promise-sheet-title {
   margin: 0 0 8px;
-  font: 600 0.8125rem var(--font-mono);
+  font: 600 0.875rem var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent-text);
@@ -2826,7 +2822,7 @@ a.social-link:focus-visible {
 }
 
 .promise-signed {
-  font: 600 0.75rem var(--font-mono);
+  font: 600 0.8125rem var(--font-mono);
   color: var(--sheet-muted);
 }
 
@@ -3570,7 +3566,7 @@ a.social-link:focus-visible {
 
 .length-saving {
   display: block;
-  font: 600 0.75rem var(--font-mono);
+  font: 600 0.8125rem var(--font-mono);
   color: var(--accent-text);
 }
 
@@ -3591,15 +3587,18 @@ a.social-link:focus-visible {
   }
 }
 
+/* Under the cards: the notes and add-ons, with the estimate beside them. */
 .pricing-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
   gap: 28px;
   align-items: start;
+  margin-top: 24px;
 }
 
+/* Three packages a row on a computer, each wide enough to read; two or one on smaller screens. */
 .package-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
 }
 
 /* "The detailed scope … is confirmed in your proposal": a little apart from the cards above. */
@@ -3747,7 +3746,7 @@ a.social-link:focus-visible {
 
 /* "Not sure which one? … Free audit": the free first step, once under the cards. */
 .pricing-audit {
-  margin: 24px 0 8px;
+  margin: 0 0 8px;
   font-weight: 500;
 }
 
@@ -3979,50 +3978,75 @@ a.social-link:focus-visible {
   }
 }
 
-/* ---- phones: the chosen package and the next step, stuck to the bottom of the screen ---- */
+/* ---- the chosen package and the next step, stuck to the bottom of the screen ---- */
 
 .estimate-bar {
-  display: none;
+  position: sticky;
+  bottom: 16px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  /* Wider screens: a compact bar in the middle, not a strip across the whole page. */
+  width: min(100%, 560px);
+  margin: 24px auto 0;
+  padding: 8px 8px 8px 22px;
+  border-radius: 999px;
+  /* Drawn as an image so Safari on iOS 26 doesn't paint its toolbar cream (css/layout/mobile-bar.css). */
+  background: linear-gradient(var(--inverse-bg), var(--inverse-bg)) var(--bg);
+  color: var(--inverse-text);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+}
+
+/* The text takes the room the button leaves, so a price is never cut short. */
+.estimate-bar-text {
+  display: grid;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.estimate-bar-text strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* "+ 39 000 ֏ one-time": the extras paid once, a line under the monthly price. */
+.estimate-bar-text .estimate-bar-extra {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.estimate-bar .btn {
+  flex: none;
+}
+
+/* Beside the estimate (computers): the bar keeps to the left column, never covering the estimate. */
+@media (min-width: 961px) {
+  .estimate-bar {
+    margin-left: 0;
+  }
 }
 
 @media (max-width: 720px) {
   .estimate-bar {
-    position: sticky;
     bottom: 12px;
-    z-index: 30;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     gap: 12px;
+    width: auto;
     margin-top: 16px;
-    padding: 8px 8px 8px 18px;
-    border-radius: 999px;
-    /* Drawn as an image so Safari on iOS 26 doesn't paint its toolbar cream (css/layout/mobile-bar.css). */
-    background: linear-gradient(var(--inverse-bg), var(--inverse-bg)) var(--bg);
-    color: var(--inverse-text);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+    padding-left: 18px;
   }
 
-  /* The text takes the room the button leaves, so a price is never cut short. */
   .estimate-bar-text {
-    display: grid;
-    flex: 1 1 0;
-    min-width: 0;
-    margin: 0;
     font-size: 0.85rem;
-    line-height: 1.3;
   }
 
-  .estimate-bar-text strong {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  /* "+ 39 000 ֏ one-time": the extras paid once, a line under the monthly price. */
   .estimate-bar-text .estimate-bar-extra {
     font-size: 0.75rem;
-    opacity: 0.8;
   }
 
   /* A long label ("Запросить предложение") takes two lines rather than crowd the price out. */
@@ -4195,7 +4219,7 @@ a.social-link:focus-visible {
 /* A quiet marker instead of a badge: a dot and a word in the accent colour. */
 .preview-tag,
 .preview-note {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
@@ -4213,7 +4237,7 @@ a.social-link:focus-visible {
 }
 
 .preview-price small {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--muted);
 }
@@ -4293,7 +4317,7 @@ a.social-link:focus-visible {
 .comparison thead th {
   vertical-align: bottom;
   white-space: normal;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--muted);
 }
@@ -4867,6 +4891,11 @@ a.social-link:focus-visible {
 
 .article {
   padding-top: clamp(32px, 5vw, 64px);
+}
+
+/* About 70 characters a line: comfortable to read, where the usual narrow column gives 85–90. */
+.article > .container-narrow {
+  max-width: 720px;
 }
 
 .link-back {

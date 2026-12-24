@@ -1,7 +1,7 @@
 /**
- * Phones only (css/components/pricing.css): a slim bar that stays at the bottom of the screen
- * while the visitor looks through the packages, with the chosen package, its price and the next
- * step. It is sticky at the end of the pricing tool, so it rests under the estimate when reached.
+ * A slim bar that stays at the bottom of the screen while the visitor looks through the packages,
+ * with the chosen package, its price and the next step (css/components/pricing.css). It is sticky
+ * at the end of the pricing tool, so it rests under the estimate when reached.
  */
 import { catalog } from '../../content/index.js'
 import { h } from '../../lib/dom.js'

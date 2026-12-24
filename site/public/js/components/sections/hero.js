@@ -30,11 +30,7 @@ export function renderHero(config) {
       h('div', { class: 'container' }, text, snapshots),
     )
   }
-  return h(
-    'section',
-    { class: 'hero hero-home' },
-    h('div', { class: 'container container-wide' }, text),
-  )
+  return h('section', { class: 'hero hero-home' }, h('div', { class: 'container' }, text))
 }
 
 /** Short facts under the buttons (how to start, how fast we reply), each after a brand dot. */

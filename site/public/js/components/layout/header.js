@@ -70,7 +70,7 @@ export function renderHeader(header) {
   header.replaceChildren(
     h(
       'div',
-      { class: 'container container-wide header-bar' },
+      { class: 'container header-bar' },
       // Both logos are rendered; CSS shows the one for the current theme, so a theme change
       // never re-renders the header (and never interrupts the switch's animation).
       h('a', { class: 'logo', href: 'index.html' }, logo.element),
