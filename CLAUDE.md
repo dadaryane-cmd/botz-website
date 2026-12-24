@@ -77,8 +77,8 @@ published article (from `post.html`) at its address in each language (`ru/o-nas/
 the `<base href>` and the search-engine tags (title, description, canonical, hreflang, Open Graph,
 schema.org JSON-LD; `site/scripts/seo/`) between each page's `seo:start` and `seo:end` markers,
 plus the route table, the blog list, `sitemap.xml`, `robots.txt` and a redirect at every earlier
-address (`about-ru.html`, `smm.html` …). Scripts and the stylesheet get addresses named by their
-content (`js/main.js?v=3f9a…`, `scripts/asset-versions.js`): each page's import map sends the
+address (`about-ru.html`, `smm.html` …). Scripts, the stylesheet and the tab icons get addresses
+named by their content (`js/main.js?v=3f9a…`, `scripts/asset-versions.js`): each page's import map sends the
 modules' plain relative imports there, so a browser never mixes files kept from an earlier publish
 with new ones (GitHub Pages lets browsers keep files for 10 minutes); source files keep plain
 addresses. Last, it opens every page once in headless Chrome

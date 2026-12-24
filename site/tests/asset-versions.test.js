@@ -6,11 +6,15 @@ const versions = {
   'js/main.js': 'aaaaaaaaaa',
   'js/lib/dom.js': 'bbbbbbbbbb',
   'css/site.css': 'cccccccccc',
+  'favicon.ico': 'dddddddddd',
+  'images/apple-touch-icon.png': 'eeeeeeeeee',
 }
 
 const page = [
   '<head>',
   '    <base href="/" />',
+  '    <link rel="icon" href="favicon.ico" sizes="any" />',
+  '    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />',
   '    <link rel="stylesheet" href="css/site.css" />',
   '    <link rel="modulepreload" href="js/lib/dom.js" />',
   '    <link rel="preload" href="content/ui.json" as="fetch" crossorigin />',
@@ -48,6 +52,11 @@ describe('withVersions', () => {
     assert.ok(html.includes('href="css/site.css?v=cccccccccc"'))
     assert.ok(html.includes('href="js/lib/dom.js?v=bbbbbbbbbb"'))
     assert.ok(html.includes('src="js/main.js?v=aaaaaaaaaa"'))
+  })
+
+  it('versions the tab and home-screen icons, so a new icon is fetched', () => {
+    assert.ok(html.includes('href="favicon.ico?v=dddddddddd"'))
+    assert.ok(html.includes('href="images/apple-touch-icon.png?v=eeeeeeeeee"'))
   })
 
   it('leaves content files and links alone', () => {

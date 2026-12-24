@@ -1,5 +1,6 @@
 /**
- * Versioned addresses for the published site's scripts and stylesheet (`js/main.js?v=3f9a1c0b2e`).
+ * Versioned addresses for the published site's scripts, stylesheet and icons
+ * (`js/main.js?v=3f9a1c0b2e`).
  *
  * GitHub Pages lets browsers keep a file for 10 minutes, and the addresses never changed from one
  * publish to the next: a phone that had kept some of the previous publish's modules and fetched
@@ -12,7 +13,7 @@
  * (js/content/load.js).
  */
 import { createHash } from 'node:crypto'
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, sep } from 'node:path'
 
 /** Hex digits of the content's SHA-256 kept in the address: plenty to tell versions apart. */
@@ -21,6 +22,18 @@ const HASH_LENGTH = 10
 /** The folders whose files are versioned, from the site's root. */
 const VERSIONED_FOLDERS = ['js', 'css']
 
+/**
+ * The tab and home-screen icons. Browsers keep these far longer than other files (Safari for
+ * weeks), so a new icon showed only once its address changed too.
+ */
+const ICON_FILES = [
+  'favicon.ico',
+  'images/icon-48.png',
+  'images/icon-96.png',
+  'images/icon-192.png',
+  'images/apple-touch-icon.png',
+]
+
 /** A short name for the bytes' content. */
 export const fingerprint = (bytes) =>
   createHash('sha256').update(bytes).digest('hex').slice(0, HASH_LENGTH)
@@ -28,7 +41,10 @@ export const fingerprint = (bytes) =>
 /** The versioned address of a file at `path`, from `versions`. */
 const versioned = (path, versions) => `${path}?v=${versions[path]}`
 
-/** Every script and stylesheet of the built site and its fingerprint: { 'js/main.js': '3f9a…' }. */
+/**
+ * Every script, stylesheet and icon of the built site and its fingerprint:
+ * { 'js/main.js': '3f9a…', 'favicon.ico': '…' }.
+ */
 export function assetVersions(distDir) {
   const versions = {}
   for (const folder of VERSIONED_FOLDERS) {
@@ -37,6 +53,9 @@ export function assetVersions(distDir) {
       const path = `${folder}/${name.split(sep).join('/')}`
       versions[path] = fingerprint(readFileSync(join(distDir, path)))
     }
+  }
+  for (const path of ICON_FILES.filter((icon) => existsSync(join(distDir, icon)))) {
+    versions[path] = fingerprint(readFileSync(join(distDir, path)))
   }
   return versions
 }
@@ -54,15 +73,15 @@ export function importMap(versions) {
 }
 
 /**
- * The page with its stylesheet, module and preload addresses versioned and the import map before
- * its first module (a browser reads an import map only before it starts loading modules). A page
- * without modules (a redirect) is left as it is.
+ * The page with its stylesheet, module, preload and icon addresses versioned and the import map
+ * before its first module (a browser reads an import map only before it starts loading modules).
+ * A page without modules (a redirect) is left as it is.
  */
 export function withVersions(html, versions) {
   const firstModule = html.search(/<link rel="modulepreload"|<script type="module"/)
   if (firstModule === -1) return html
   const withMap = `${html.slice(0, firstModule)}${importMap(versions)}\n    ${html.slice(firstModule)}`
-  return withMap.replace(/(href|src)="([^"?#]+\.(?:js|css))"/g, (attribute, name, path) =>
+  return withMap.replace(/(href|src)="([^"?#]+\.(?:js|css|ico|png))"/g, (attribute, name, path) =>
     versions[path] ? `${name}="${versioned(path, versions)}"` : attribute,
   )
 }
