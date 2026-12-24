@@ -1,13 +1,15 @@
 /*
- * FAQ section (js/components/sections/faq.js): heading and a "write to us" link on the left,
- * the questions on the right; stacked on narrow screens.
+ * FAQ section (js/components/sections/faq.js): the heading and a "write to us" link centred
+ * above the questions, which keep a readable width.
  */
 
 .faq-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 24px clamp(32px, 6vw, 80px);
-  align-items: start;
+  gap: clamp(24px, 4vw, 40px);
+}
+
+.faq-intro {
+  text-align: center;
 }
 
 .faq-intro .heading {
@@ -24,10 +26,9 @@
   white-space: nowrap;
 }
 
-@media (max-width: 860px) {
-  .faq-layout {
-    grid-template-columns: 1fr;
-  }
+.faq-layout > .faq {
+  width: min(100%, 820px);
+  margin-inline: auto;
 }
 
 /* ---- questions ---- */

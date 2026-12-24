@@ -5,6 +5,7 @@
 
 .split-intro {
   max-width: 760px;
+  margin-inline: auto;
 }
 
 .points {
@@ -45,13 +46,16 @@
   color: var(--muted);
 }
 
-/* ---- Variant "promises": the points as a signed sheet beside the statement ---- */
+/* ---- Variant "promises": the points as a signed sheet under the statement ---- */
 
 .promises {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: clamp(32px, 6vw, 80px);
-  align-items: center;
+  gap: clamp(32px, 5vw, 56px);
+}
+
+.promises > .promise-sheet {
+  width: min(100%, 720px);
+  margin-inline: auto;
 }
 
 /*
@@ -146,11 +150,4 @@
   height: 40px;
   border: 2px solid var(--text);
   border-radius: 12px;
-}
-
-/* Narrow screens: the statement above the sheet. */
-@media (max-width: 860px) {
-  .promises {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }

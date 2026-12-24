@@ -12,7 +12,7 @@ const CHECK_ICON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none"
 
 /**
  * A statement with its explanation and its key points. By default the points are cards side by
- * side below; variant "promises" sets them as a signed sheet beside the statement ("everything
+ * side below; variant "promises" sets them as a signed sheet under the statement ("everything
  * we promise is written down").
  */
 export const renderSplit = (config) =>

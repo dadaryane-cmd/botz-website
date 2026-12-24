@@ -1,18 +1,18 @@
 /* One service explained (js/components/sections/service-detail.js), Services page. */
 
+/* The title and its intro are centred above (typography.css); the two columns follow. */
 .service-detail {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 32px clamp(32px, 6vw, 80px);
   align-items: start;
+  margin-top: clamp(24px, 4vw, 40px);
 }
 
-.service-detail-story .heading {
-  margin-bottom: 12px;
-}
-
-.service-detail-story .label {
-  margin-top: 24px;
+/* Without the "how we work" text, the list of what is included stands alone in the middle. */
+.service-detail:not(:has(.service-detail-story)) {
+  grid-template-columns: minmax(0, 720px);
+  justify-content: center;
 }
 
 .service-detail-includes .check-list {

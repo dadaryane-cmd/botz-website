@@ -186,6 +186,15 @@
   margin-bottom: clamp(24px, 4vw, 36px);
 }
 
+/* The title and its date and author centred, like the page titles; the text keeps to the left. */
+.article-title {
+  text-align: center;
+}
+
+.article-meta {
+  justify-content: center;
+}
+
 /* The cover is an image inside a <picture> (picture.js), or the logo panel when there is none. */
 .article > .container > .post-cover,
 .article > .container > picture:has(> .post-cover) {

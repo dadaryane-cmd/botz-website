@@ -17,7 +17,7 @@ export function renderFinder(config) {
   const answers = {}
   let step = INTRO
   // Before the guide starts, its button sits under the invitation to use it; the questions and
-  // the result then fill the panel beside it.
+  // the result then fill the panel below it.
   const start = h('div', { class: 'finder-start' })
   const panel = h('div', { class: 'finder-panel' })
 
@@ -164,12 +164,7 @@ export function renderFinder(config) {
   show(INTRO)
   return section(
     config,
-    h(
-      'div',
-      { class: 'finder' },
-      h('div', null, heading(config.heading), lead(config.intro), start),
-      panel,
-    ),
+    h('div', { class: 'finder' }, heading(config.heading), lead(config.intro), start, panel),
   )
 }
 

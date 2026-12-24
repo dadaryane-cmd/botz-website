@@ -407,6 +407,16 @@ p {
   max-width: 22ch;
 }
 
+/*
+ * Section and page titles are centred, and so is the intro under them. The home page's title keeps
+ * to the left (hero.css); headings inside text and cards (articles, post cards) are not .heading.
+ */
+.heading,
+.heading + .lead {
+  margin-inline: auto;
+  text-align: center;
+}
+
 h1.heading {
   font-size: clamp(2.1rem, 6vw, 4.4rem);
   max-width: 18ch;
@@ -2408,6 +2418,23 @@ a.social-link:focus-visible {
   }
 }
 
+/*
+ * Page titles are centred (typography.css), with their intro and buttons. On About only the title:
+ * the story under it reads beside the photos.
+ */
+.hero:not(.hero-home, .hero-story) .hero-text {
+  text-align: center;
+}
+
+.hero:not(.hero-home, .hero-story) :is(.btn-row, .hero-facts) {
+  justify-content: center;
+}
+
+.hero-story .lead {
+  margin-inline: 0;
+  text-align: start;
+}
+
 /* A page title is followed directly by its content. */
 .hero:not(.hero-home) + .section {
   padding-top: clamp(16px, 3vw, 40px);
@@ -2428,6 +2455,12 @@ a.social-link:focus-visible {
 
 .hero-home .container {
   width: 100%;
+}
+
+/* The one title that keeps to the left: the first screen is set like a poster. */
+.hero-home :is(.heading, .lead) {
+  margin-inline: 0;
+  text-align: start;
 }
 
 /* The home title is the whole first screen, so it is larger than other page titles. */
@@ -2704,6 +2737,7 @@ a.social-link:focus-visible {
 
 .split-intro {
   max-width: 760px;
+  margin-inline: auto;
 }
 
 .points {
@@ -2744,13 +2778,16 @@ a.social-link:focus-visible {
   color: var(--muted);
 }
 
-/* ---- Variant "promises": the points as a signed sheet beside the statement ---- */
+/* ---- Variant "promises": the points as a signed sheet under the statement ---- */
 
 .promises {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: clamp(32px, 6vw, 80px);
-  align-items: center;
+  gap: clamp(32px, 5vw, 56px);
+}
+
+.promises > .promise-sheet {
+  width: min(100%, 720px);
+  margin-inline: auto;
 }
 
 /*
@@ -2845,13 +2882,6 @@ a.social-link:focus-visible {
   height: 40px;
   border: 2px solid var(--text);
   border-radius: 12px;
-}
-
-/* Narrow screens: the statement above the sheet. */
-@media (max-width: 860px) {
-  .promises {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* ---- components/services.css ---- */
@@ -2950,19 +2980,19 @@ a.social-link:focus-visible {
 
 /* One service explained (js/components/sections/service-detail.js), Services page. */
 
+/* The title and its intro are centred above (typography.css); the two columns follow. */
 .service-detail {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 32px clamp(32px, 6vw, 80px);
   align-items: start;
+  margin-top: clamp(24px, 4vw, 40px);
 }
 
-.service-detail-story .heading {
-  margin-bottom: 12px;
-}
-
-.service-detail-story .label {
-  margin-top: 24px;
+/* Without the "how we work" text, the list of what is included stands alone in the middle. */
+.service-detail:not(:has(.service-detail-story)) {
+  grid-template-columns: minmax(0, 720px);
+  justify-content: center;
 }
 
 .service-detail-includes .check-list {
@@ -3392,15 +3422,17 @@ a.social-link:focus-visible {
 /* ---- components/faq.css ---- */
 
 /*
- * FAQ section (js/components/sections/faq.js): heading and a "write to us" link on the left,
- * the questions on the right; stacked on narrow screens.
+ * FAQ section (js/components/sections/faq.js): the heading and a "write to us" link centred
+ * above the questions, which keep a readable width.
  */
 
 .faq-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 24px clamp(32px, 6vw, 80px);
-  align-items: start;
+  gap: clamp(24px, 4vw, 40px);
+}
+
+.faq-intro {
+  text-align: center;
 }
 
 .faq-intro .heading {
@@ -3417,10 +3449,9 @@ a.social-link:focus-visible {
   white-space: nowrap;
 }
 
-@media (max-width: 860px) {
-  .faq-layout {
-    grid-template-columns: 1fr;
-  }
+.faq-layout > .faq {
+  width: min(100%, 820px);
+  margin-inline: auto;
 }
 
 /* ---- questions ---- */
@@ -4435,11 +4466,15 @@ a.social-link:focus-visible {
 
 /* Package finder. */
 
-.finder {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-  gap: clamp(24px, 5vw, 64px);
-  align-items: start;
+/* The heading and its intro centred (typography.css), the start button and the questions under them. */
+.finder-start {
+  display: flex;
+  justify-content: center;
+}
+
+.finder-panel {
+  width: min(100%, 720px);
+  margin: clamp(16px, 3vw, 32px) auto 0;
 }
 
 .finder-question {
@@ -4925,6 +4960,15 @@ a.social-link:focus-visible {
 
 .article-meta {
   margin-bottom: clamp(24px, 4vw, 36px);
+}
+
+/* The title and its date and author centred, like the page titles; the text keeps to the left. */
+.article-title {
+  text-align: center;
+}
+
+.article-meta {
+  justify-content: center;
 }
 
 /* The cover is an image inside a <picture> (picture.js), or the logo panel when there is none. */

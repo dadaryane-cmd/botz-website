@@ -1,7 +1,7 @@
 /**
- * One service explained (Services page): what it solves and how we work on the left, what is
- * included on the right, with a quiet link to its prices. No package cards here: prices live
- * on the Pricing page.
+ * One service explained (Services page): the title and what it solves across the top, then how
+ * we work on the left and what is included on the right, with a quiet link to its prices. No
+ * package cards here: prices live on the Pricing page.
  */
 import { h } from '../../lib/dom.js'
 import { hasText, t, ui } from '../../lib/i18n.js'
@@ -11,19 +11,18 @@ import { heading, lead, section } from './section.js'
 export const renderServiceDetail = (config) =>
   section(
     config,
+    heading(config.title),
+    lead(config.problem),
     h(
       'div',
       { class: 'service-detail' },
-      h(
-        'div',
-        { class: 'service-detail-story' },
-        heading(config.title),
-        lead(config.problem),
-        hasText(config.approach) && [
+      hasText(config.approach) &&
+        h(
+          'div',
+          { class: 'service-detail-story' },
           h('p', { class: 'label' }, ui('servicesPage', 'approachLabel')),
           h('p', null, t(config.approach)),
-        ],
-      ),
+        ),
       h(
         'div',
         { class: 'card service-detail-includes', ...REVEAL },

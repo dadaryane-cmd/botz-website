@@ -71,6 +71,23 @@
   }
 }
 
+/*
+ * Page titles are centred (typography.css), with their intro and buttons. On About only the title:
+ * the story under it reads beside the photos.
+ */
+.hero:not(.hero-home, .hero-story) .hero-text {
+  text-align: center;
+}
+
+.hero:not(.hero-home, .hero-story) :is(.btn-row, .hero-facts) {
+  justify-content: center;
+}
+
+.hero-story .lead {
+  margin-inline: 0;
+  text-align: start;
+}
+
 /* A page title is followed directly by its content. */
 .hero:not(.hero-home) + .section {
   padding-top: clamp(16px, 3vw, 40px);
@@ -91,6 +108,12 @@
 
 .hero-home .container {
   width: 100%;
+}
+
+/* The one title that keeps to the left: the first screen is set like a poster. */
+.hero-home :is(.heading, .lead) {
+  margin-inline: 0;
+  text-align: start;
 }
 
 /* The home title is the whole first screen, so it is larger than other page titles. */

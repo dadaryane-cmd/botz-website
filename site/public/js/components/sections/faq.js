@@ -4,8 +4,8 @@ import { sectionHref } from '../../lib/page.js'
 import { heading, section } from './section.js'
 
 /**
- * Questions and answers (native <details>, so they work without JavaScript). On wide screens the
- * heading and a "write to us" link sit on the left, the questions on the right.
+ * Questions and answers (native <details>, so they work without JavaScript), under the heading
+ * and a "write to us" link.
  */
 export const renderFaq = (config) =>
   section(

@@ -1,10 +1,14 @@
 /* Package finder. */
 
-.finder {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-  gap: clamp(24px, 5vw, 64px);
-  align-items: start;
+/* The heading and its intro centred (typography.css), the start button and the questions under them. */
+.finder-start {
+  display: flex;
+  justify-content: center;
+}
+
+.finder-panel {
+  width: min(100%, 720px);
+  margin: clamp(16px, 3vw, 32px) auto 0;
 }
 
 .finder-question {

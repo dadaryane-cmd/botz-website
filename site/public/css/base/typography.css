@@ -37,6 +37,16 @@
   max-width: 22ch;
 }
 
+/*
+ * Section and page titles are centred, and so is the intro under them. The home page's title keeps
+ * to the left (hero.css); headings inside text and cards (articles, post cards) are not .heading.
+ */
+.heading,
+.heading + .lead {
+  margin-inline: auto;
+  text-align: center;
+}
+
 h1.heading {
   font-size: clamp(2.1rem, 6vw, 4.4rem);
   max-width: 18ch;
