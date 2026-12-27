@@ -570,8 +570,8 @@ h1.heading {
  *
  * The proportions are measured on the logo, in dot radii: the dot is centred on the right edge,
  * 0.32 below the top edge, and the cut has a radius of 1.46. The dot sticks out over the corner
- * without taking room in the layout. Both layers are plain colours cut to shape with masks:
- * ::before is the filled shape (also the hover fill), ::after the outline of the secondary button.
+ * without taking room in the layout. ::before is the shape, a plain colour (also the hover fill)
+ * cut out with masks.
  */
 
 .btn {
@@ -579,7 +579,6 @@ h1.heading {
   --cut: calc(var(--dot) * 1.46);
   --over: calc(var(--dot) * 0.68);
   --curve: 14px;
-  --line: 2px;
   --fill: transparent;
   --dot-mask: radial-gradient(
     circle at calc(100% - var(--dot)) var(--dot),
@@ -592,7 +591,7 @@ h1.heading {
   gap: 6px;
   min-height: 48px;
   padding: 12px 24px;
-  /* Unseen; Windows' high contrast mode, which drops the layers' colours, draws it. */
+  /* Unseen on the main button; Windows' high contrast mode, which drops the shape's colour, draws it. */
   border: 2px solid transparent;
   background: none;
   font: 600 1rem/1.2 var(--font-button);
@@ -600,24 +599,20 @@ h1.heading {
   text-align: center;
   cursor: pointer;
   position: relative;
-  /* Keeps the layers behind the label and above the page. */
+  /* Keeps the shape behind the label and above the page. */
   isolation: isolate;
   transition: color 0.35s var(--ease-out);
 }
 
-.btn::before,
-.btn::after {
+.btn::before {
   content: '';
   position: absolute;
   z-index: -1;
   /* The button's box, border included, plus what the dot sticks out by. */
   inset: calc(-2px - var(--over)) calc(-2px - var(--dot)) -2px -2px;
   pointer-events: none;
-}
-
-/* The filled shape: the dot, the body down to the curve, then the bottom strip and its corner. */
-.btn::before {
   background: linear-gradient(var(--text), var(--text)) bottom / 100% 0 no-repeat var(--fill);
+  /* The dot, the body down to the curve, then the bottom strip and its corner. */
   mask:
     var(--dot-mask),
     radial-gradient(
@@ -627,9 +622,9 @@ h1.heading {
       )
       0 var(--over) / calc(100% - var(--dot)) calc(100% - var(--over) - var(--curve) + 2px)
       no-repeat,
-    linear-gradient(#000, #000) 0 100% / calc(100% - var(--dot) - var(--curve) + 2px) var(--curve)
+    linear-gradient(#000, #000) 0 100% / calc(100% - var(--dot) - var(--curve) + 1px) var(--curve)
       no-repeat,
-    radial-gradient(circle at 0 0, #000 calc(var(--curve) - 0.5px), transparent var(--curve))
+    radial-gradient(circle at 0 0, #000 var(--curve), transparent calc(var(--curve) + 0.5px))
       calc(100% - var(--dot)) 100% / var(--curve) var(--curve) no-repeat;
   transition: background-size 0.35s var(--ease-out);
 }
@@ -668,37 +663,19 @@ h1.heading {
   color: var(--text);
 }
 
-.btn::after {
-  display: none;
+/*
+ * The quieter button beside it: an outline with the same flat edges and round corner, without the
+ * dot and its cut, which belong to the main action alone.
+ */
+.btn-secondary {
+  border-color: var(--text);
+  border-radius: 0 0 var(--curve) 0;
 }
 
-/* The outline: the dot, the curve around it, then the top, right, bottom and left lines. */
-.btn-secondary::after {
-  display: block;
-  background: var(--text);
-  mask:
-    var(--dot-mask),
-    radial-gradient(
-        circle at 100% calc(var(--dot) - var(--over)),
-        transparent calc(var(--cut) - 0.5px),
-        #000 var(--cut) calc(var(--cut) + var(--line) - 0.5px),
-        transparent calc(var(--cut) + var(--line))
-      )
-      0 var(--over) / calc(100% - var(--dot)) calc(100% - var(--over)) no-repeat,
-    linear-gradient(#000, #000) 0 var(--over) / calc(100% - var(--dot) - var(--cut) - 0.5px)
-      var(--line) no-repeat,
-    linear-gradient(#000, #000) calc(100% - var(--dot)) calc(100% - var(--curve) + 0.5px) /
-      var(--line) calc(100% - var(--dot) - var(--cut) - var(--curve)) no-repeat,
-    radial-gradient(
-        circle at 0 0,
-        transparent calc(var(--curve) - var(--line) - 0.5px),
-        #000 calc(var(--curve) - var(--line)) calc(var(--curve) - 0.5px),
-        transparent var(--curve)
-      )
-      calc(100% - var(--dot)) 100% / var(--curve) var(--curve) no-repeat,
-    linear-gradient(#000, #000) 0 100% / calc(100% - var(--dot) - var(--curve) + 0.5px) var(--line)
-      no-repeat,
-    linear-gradient(#000, #000) 0 100% / var(--line) calc(100% - var(--over)) no-repeat;
+.btn-secondary::before {
+  inset: -2px;
+  border-radius: inherit;
+  mask: none;
 }
 
 .btn-link {
