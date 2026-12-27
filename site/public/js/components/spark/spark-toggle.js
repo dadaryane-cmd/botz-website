@@ -342,10 +342,14 @@ export function renderSparkToggle({ onSwitch, logoDot } = {}) {
       })
   }
 
+  /** On a wide screen the home page's photo (scenes.css) starts right under the switch. */
+  const hintCoversPhoto = () =>
+    matchMedia('(min-width: 1000px)').matches && Boolean(document.querySelector('.scenes'))
+
   function playIntro() {
     if (!button.isConnected) return
     markIntroSeen()
-    say(ui('common', 'strikeHint'), INTRO.visibleMs)
+    if (!hintCoversPhoto()) say(ui('common', 'strikeHint'), INTRO.visibleMs)
     if (!prefersReducedMotion()) tapTwice()
   }
 
