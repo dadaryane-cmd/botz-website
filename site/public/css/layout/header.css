@@ -150,7 +150,7 @@
 .nav ul a {
   display: block;
   padding: 8px 10px;
-  border-radius: 999px;
+  border-radius: var(--control-shape);
   font-weight: 600;
   text-decoration: none;
 }
@@ -185,7 +185,7 @@
   gap: 8px;
   padding: 8px 10px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--control-shape);
   background: none;
   color: inherit;
   font: inherit;
@@ -309,7 +309,7 @@
   min-height: 40px;
   padding: 6px 12px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--control-shape);
   font: 600 0.85rem var(--font-body);
   list-style: none;
   cursor: pointer;
@@ -398,7 +398,7 @@
   display: flex;
   padding: 3px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--control-shape);
 }
 
 .language-switch a {
@@ -407,7 +407,7 @@
   min-width: 40px;
   min-height: 36px;
   padding: 4px 8px;
-  border-radius: 999px;
+  border-radius: var(--control-shape);
   color: var(--text);
   font: 600 0.85rem var(--font-body);
   text-decoration: none;
@@ -654,7 +654,7 @@
     order: 3;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 16px;
     margin-top: 8px;
   }
 }

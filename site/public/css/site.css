@@ -216,6 +216,8 @@
   --font-mono: 'Mardoto', system-ui, sans-serif;
   --radius: 28px;
   --radius-small: 14px;
+  /* Filters, the language switch and the bars: flat, with the buttons' round corner. */
+  --control-shape: 0 0 14px 0;
   --gutter: clamp(16px, 4vw, 40px);
   --shadow: 0 1px 2px rgb(30 34 37 / 0.05), 0 8px 24px rgb(30 34 37 / 0.08);
   /* Motion curves: things arrive quickly and settle softly, and leave quickly. */
@@ -477,7 +479,7 @@ h1.heading {
   padding: 8px 16px;
   background: var(--accent);
   color: var(--on-accent);
-  border-radius: 999px;
+  border-radius: var(--control-shape);
 }
 
 .skip-link:focus {
@@ -562,50 +564,85 @@ h1.heading {
 
 /* ---- components/button.css ---- */
 
-/* Button section. */
+/*
+ * Buttons: the logo's "B" stretched around the label. Flat edges, sharp corners, a round one at
+ * the bottom right, and at the top right the logo's dot with the curve cut out around it.
+ *
+ * The proportions are measured on the logo, in dot radii: the dot is centred on the right edge,
+ * 0.32 below the top edge, and the cut has a radius of 1.46. The dot sticks out over the corner
+ * without taking room in the layout. Both layers are plain colours cut to shape with masks:
+ * ::before is the filled shape (also the hover fill), ::after the outline of the secondary button.
+ */
 
 .btn {
+  --dot: 7px;
+  --cut: calc(var(--dot) * 1.46);
+  --over: calc(var(--dot) * 0.68);
+  --curve: 14px;
+  --line: 2px;
+  --fill: transparent;
+  --dot-mask: radial-gradient(
+    circle at calc(100% - var(--dot)) var(--dot),
+    #000 calc(var(--dot) - 0.5px),
+    transparent var(--dot)
+  );
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   min-height: 48px;
   padding: 12px 24px;
+  /* Unseen; Windows' high contrast mode, which drops the layers' colours, draws it. */
   border: 2px solid transparent;
-  border-radius: 999px;
+  background: none;
   font: 600 1rem/1.2 var(--font-button);
   text-decoration: none;
   text-align: center;
   cursor: pointer;
-  /* The hover fill (::after) sits between the background and the label. */
   position: relative;
+  /* Keeps the layers behind the label and above the page. */
   isolation: isolate;
-  overflow: hidden;
-  transition:
-    color 0.35s var(--ease-out),
-    border-color 0.35s var(--ease-out);
+  transition: color 0.35s var(--ease-out);
 }
 
-/* Hover: a fill in the text colour wipes up from the bottom. */
+.btn::before,
 .btn::after {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 0;
-  background: var(--text);
-  transform: translateY(101%);
-  transition: transform 0.35s var(--ease-out);
+  /* The button's box, border included, plus what the dot sticks out by. */
+  inset: calc(-2px - var(--over)) calc(-2px - var(--dot)) -2px -2px;
+  pointer-events: none;
 }
 
-.btn:hover::after,
-.btn:focus-visible::after {
-  transform: translateY(0);
+/* The filled shape: the dot, the body down to the curve, then the bottom strip and its corner. */
+.btn::before {
+  background: linear-gradient(var(--text), var(--text)) bottom / 100% 0 no-repeat var(--fill);
+  mask:
+    var(--dot-mask),
+    radial-gradient(
+        circle at 100% calc(var(--dot) - var(--over)),
+        transparent calc(var(--cut) - 0.5px),
+        #000 var(--cut)
+      )
+      0 var(--over) / calc(100% - var(--dot)) calc(100% - var(--over) - var(--curve) + 2px)
+      no-repeat,
+    linear-gradient(#000, #000) 0 100% / calc(100% - var(--dot) - var(--curve) + 2px) var(--curve)
+      no-repeat,
+    radial-gradient(circle at 0 0, #000 calc(var(--curve) - 0.5px), transparent var(--curve))
+      calc(100% - var(--dot)) 100% / var(--curve) var(--curve) no-repeat;
+  transition: background-size 0.35s var(--ease-out);
+}
+
+/* Hover: a fill in the text colour wipes up from the bottom. */
+.btn:hover::before,
+.btn:focus-visible::before {
+  background-size: 100% 100%;
 }
 
 .btn:hover,
 .btn:focus-visible {
   color: var(--bg);
-  border-color: var(--text);
 }
 
 .btn:disabled {
@@ -613,40 +650,76 @@ h1.heading {
   cursor: not-allowed;
 }
 
-.btn:disabled::after {
-  display: none;
+.btn:disabled::before {
+  background-size: 100% 0;
 }
 
 .btn-primary {
-  background: var(--accent);
+  --fill: var(--accent);
   color: var(--on-accent);
 }
 
-.btn-secondary {
-  background: transparent;
-  border-color: var(--text);
+.btn-primary:disabled {
+  color: var(--on-accent);
+}
+
+.btn-secondary,
+.btn-secondary:disabled {
   color: var(--text);
+}
+
+.btn::after {
+  display: none;
+}
+
+/* The outline: the dot, the curve around it, then the top, right, bottom and left lines. */
+.btn-secondary::after {
+  display: block;
+  background: var(--text);
+  mask:
+    var(--dot-mask),
+    radial-gradient(
+        circle at 100% calc(var(--dot) - var(--over)),
+        transparent calc(var(--cut) - 0.5px),
+        #000 var(--cut) calc(var(--cut) + var(--line) - 0.5px),
+        transparent calc(var(--cut) + var(--line))
+      )
+      0 var(--over) / calc(100% - var(--dot)) calc(100% - var(--over)) no-repeat,
+    linear-gradient(#000, #000) 0 var(--over) / calc(100% - var(--dot) - var(--cut) - 0.5px)
+      var(--line) no-repeat,
+    linear-gradient(#000, #000) calc(100% - var(--dot)) calc(100% - var(--curve) + 0.5px) /
+      var(--line) calc(100% - var(--dot) - var(--cut) - var(--curve)) no-repeat,
+    radial-gradient(
+        circle at 0 0,
+        transparent calc(var(--curve) - var(--line) - 0.5px),
+        #000 calc(var(--curve) - var(--line)) calc(var(--curve) - 0.5px),
+        transparent var(--curve)
+      )
+      calc(100% - var(--dot)) 100% / var(--curve) var(--curve) no-repeat,
+    linear-gradient(#000, #000) 0 100% / calc(100% - var(--dot) - var(--curve) + 0.5px) var(--line)
+      no-repeat,
+    linear-gradient(#000, #000) 0 100% / var(--line) calc(100% - var(--over)) no-repeat;
 }
 
 .btn-link {
   min-height: 40px;
   padding: 8px 4px;
-  background: none;
   color: var(--text);
   text-decoration: underline;
 }
 
-.btn-link::after {
+.btn-link::before {
   display: none;
 }
 
 .btn-link:hover,
 .btn-link:focus-visible {
   color: var(--accent-text);
-  border-color: transparent;
 }
 
 .btn-small {
+  --dot: 5.5px;
+  --curve: 12px;
   min-height: 40px;
   padding: 8px 16px;
   font-size: 0.9rem;
@@ -656,7 +729,7 @@ h1.heading {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   margin: 24px 0;
 }
 
@@ -1138,7 +1211,7 @@ h1.heading {
 .nav ul a {
   display: block;
   padding: 8px 10px;
-  border-radius: 999px;
+  border-radius: var(--control-shape);
   font-weight: 600;
   text-decoration: none;
 }
@@ -1173,7 +1246,7 @@ h1.heading {
   gap: 8px;
   padding: 8px 10px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--control-shape);
   background: none;
   color: inherit;
   font: inherit;
@@ -1297,7 +1370,7 @@ h1.heading {
   min-height: 40px;
   padding: 6px 12px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--control-shape);
   font: 600 0.85rem var(--font-body);
   list-style: none;
   cursor: pointer;
@@ -1386,7 +1459,7 @@ h1.heading {
   display: flex;
   padding: 3px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--control-shape);
 }
 
 .language-switch a {
@@ -1395,7 +1468,7 @@ h1.heading {
   min-width: 40px;
   min-height: 36px;
   padding: 4px 8px;
-  border-radius: 999px;
+  border-radius: var(--control-shape);
   color: var(--text);
   font: 600 0.85rem var(--font-body);
   text-decoration: none;
@@ -1642,7 +1715,7 @@ h1.heading {
     order: 3;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 16px;
     margin-top: 8px;
   }
 }
@@ -2303,7 +2376,7 @@ a.social-link:focus-visible {
     grid-template-columns: 1fr 1fr;
     gap: 8px;
     padding: 6px;
-    border-radius: 999px;
+    border-radius: var(--control-shape);
     /*
      * Safari on iOS 26 paints the strip under its toolbar in the background colour of a fixed
      * element at the bottom edge, which here was the bar's cream under a dark page. It reads only
@@ -2331,7 +2404,7 @@ a.social-link:focus-visible {
     display: grid;
     place-items: center;
     min-height: 44px;
-    border-radius: 999px;
+    border-radius: var(--control-shape);
     color: var(--inverse-text);
     font-weight: 700;
     text-decoration: none;
@@ -3588,7 +3661,7 @@ a.social-link:focus-visible {
   min-height: 44px;
   padding: 8px 16px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--control-shape);
   background: var(--card);
   color: var(--text);
   font: 600 0.95rem var(--font-body);
@@ -3603,7 +3676,6 @@ a.social-link:focus-visible {
 
 /* "save 24,000 ֏" under a contract length: the button grows to two lines. */
 .segmented button:has(.length-saving) {
-  border-radius: 18px;
   line-height: 1.2;
 }
 
@@ -3780,7 +3852,7 @@ a.social-link:focus-visible {
 /* "Message on WhatsApp": under the select button. */
 .package-whatsapp {
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 14px;
 }
 
 .package-whatsapp svg {
@@ -3814,7 +3886,7 @@ a.social-link:focus-visible {
   .package-buy {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
-    gap: 8px;
+    gap: 16px;
   }
 
   .package-price {
@@ -4035,7 +4107,7 @@ a.social-link:focus-visible {
   width: min(100%, 560px);
   margin: 24px auto 0;
   padding: 8px 8px 8px 22px;
-  border-radius: 999px;
+  border-radius: var(--control-shape);
   /* Drawn as an image so Safari on iOS 26 doesn't paint its toolbar cream (css/layout/mobile-bar.css). */
   background: linear-gradient(var(--inverse-bg), var(--inverse-bg)) var(--bg);
   color: var(--inverse-text);

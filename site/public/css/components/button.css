@@ -1,47 +1,82 @@
-/* Button section. */
+/*
+ * Buttons: the logo's "B" stretched around the label. Flat edges, sharp corners, a round one at
+ * the bottom right, and at the top right the logo's dot with the curve cut out around it.
+ *
+ * The proportions are measured on the logo, in dot radii: the dot is centred on the right edge,
+ * 0.32 below the top edge, and the cut has a radius of 1.46. The dot sticks out over the corner
+ * without taking room in the layout. Both layers are plain colours cut to shape with masks:
+ * ::before is the filled shape (also the hover fill), ::after the outline of the secondary button.
+ */
 
 .btn {
+  --dot: 7px;
+  --cut: calc(var(--dot) * 1.46);
+  --over: calc(var(--dot) * 0.68);
+  --curve: 14px;
+  --line: 2px;
+  --fill: transparent;
+  --dot-mask: radial-gradient(
+    circle at calc(100% - var(--dot)) var(--dot),
+    #000 calc(var(--dot) - 0.5px),
+    transparent var(--dot)
+  );
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   min-height: 48px;
   padding: 12px 24px;
+  /* Unseen; Windows' high contrast mode, which drops the layers' colours, draws it. */
   border: 2px solid transparent;
-  border-radius: 999px;
+  background: none;
   font: 600 1rem/1.2 var(--font-button);
   text-decoration: none;
   text-align: center;
   cursor: pointer;
-  /* The hover fill (::after) sits between the background and the label. */
   position: relative;
+  /* Keeps the layers behind the label and above the page. */
   isolation: isolate;
-  overflow: hidden;
-  transition:
-    color 0.35s var(--ease-out),
-    border-color 0.35s var(--ease-out);
+  transition: color 0.35s var(--ease-out);
 }
 
-/* Hover: a fill in the text colour wipes up from the bottom. */
+.btn::before,
 .btn::after {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 0;
-  background: var(--text);
-  transform: translateY(101%);
-  transition: transform 0.35s var(--ease-out);
+  /* The button's box, border included, plus what the dot sticks out by. */
+  inset: calc(-2px - var(--over)) calc(-2px - var(--dot)) -2px -2px;
+  pointer-events: none;
 }
 
-.btn:hover::after,
-.btn:focus-visible::after {
-  transform: translateY(0);
+/* The filled shape: the dot, the body down to the curve, then the bottom strip and its corner. */
+.btn::before {
+  background: linear-gradient(var(--text), var(--text)) bottom / 100% 0 no-repeat var(--fill);
+  mask:
+    var(--dot-mask),
+    radial-gradient(
+        circle at 100% calc(var(--dot) - var(--over)),
+        transparent calc(var(--cut) - 0.5px),
+        #000 var(--cut)
+      )
+      0 var(--over) / calc(100% - var(--dot)) calc(100% - var(--over) - var(--curve) + 2px)
+      no-repeat,
+    linear-gradient(#000, #000) 0 100% / calc(100% - var(--dot) - var(--curve) + 2px) var(--curve)
+      no-repeat,
+    radial-gradient(circle at 0 0, #000 calc(var(--curve) - 0.5px), transparent var(--curve))
+      calc(100% - var(--dot)) 100% / var(--curve) var(--curve) no-repeat;
+  transition: background-size 0.35s var(--ease-out);
+}
+
+/* Hover: a fill in the text colour wipes up from the bottom. */
+.btn:hover::before,
+.btn:focus-visible::before {
+  background-size: 100% 100%;
 }
 
 .btn:hover,
 .btn:focus-visible {
   color: var(--bg);
-  border-color: var(--text);
 }
 
 .btn:disabled {
@@ -49,40 +84,76 @@
   cursor: not-allowed;
 }
 
-.btn:disabled::after {
-  display: none;
+.btn:disabled::before {
+  background-size: 100% 0;
 }
 
 .btn-primary {
-  background: var(--accent);
+  --fill: var(--accent);
   color: var(--on-accent);
 }
 
-.btn-secondary {
-  background: transparent;
-  border-color: var(--text);
+.btn-primary:disabled {
+  color: var(--on-accent);
+}
+
+.btn-secondary,
+.btn-secondary:disabled {
   color: var(--text);
+}
+
+.btn::after {
+  display: none;
+}
+
+/* The outline: the dot, the curve around it, then the top, right, bottom and left lines. */
+.btn-secondary::after {
+  display: block;
+  background: var(--text);
+  mask:
+    var(--dot-mask),
+    radial-gradient(
+        circle at 100% calc(var(--dot) - var(--over)),
+        transparent calc(var(--cut) - 0.5px),
+        #000 var(--cut) calc(var(--cut) + var(--line) - 0.5px),
+        transparent calc(var(--cut) + var(--line))
+      )
+      0 var(--over) / calc(100% - var(--dot)) calc(100% - var(--over)) no-repeat,
+    linear-gradient(#000, #000) 0 var(--over) / calc(100% - var(--dot) - var(--cut) - 0.5px)
+      var(--line) no-repeat,
+    linear-gradient(#000, #000) calc(100% - var(--dot)) calc(100% - var(--curve) + 0.5px) /
+      var(--line) calc(100% - var(--dot) - var(--cut) - var(--curve)) no-repeat,
+    radial-gradient(
+        circle at 0 0,
+        transparent calc(var(--curve) - var(--line) - 0.5px),
+        #000 calc(var(--curve) - var(--line)) calc(var(--curve) - 0.5px),
+        transparent var(--curve)
+      )
+      calc(100% - var(--dot)) 100% / var(--curve) var(--curve) no-repeat,
+    linear-gradient(#000, #000) 0 100% / calc(100% - var(--dot) - var(--curve) + 0.5px) var(--line)
+      no-repeat,
+    linear-gradient(#000, #000) 0 100% / var(--line) calc(100% - var(--over)) no-repeat;
 }
 
 .btn-link {
   min-height: 40px;
   padding: 8px 4px;
-  background: none;
   color: var(--text);
   text-decoration: underline;
 }
 
-.btn-link::after {
+.btn-link::before {
   display: none;
 }
 
 .btn-link:hover,
 .btn-link:focus-visible {
   color: var(--accent-text);
-  border-color: transparent;
 }
 
 .btn-small {
+  --dot: 5.5px;
+  --curve: 12px;
   min-height: 40px;
   padding: 8px 16px;
   font-size: 0.9rem;
@@ -92,7 +163,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   margin: 24px 0;
 }
 

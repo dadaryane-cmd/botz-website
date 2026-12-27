@@ -15,7 +15,7 @@
     grid-template-columns: 1fr 1fr;
     gap: 8px;
     padding: 6px;
-    border-radius: 999px;
+    border-radius: var(--control-shape);
     /*
      * Safari on iOS 26 paints the strip under its toolbar in the background colour of a fixed
      * element at the bottom edge, which here was the bar's cream under a dark page. It reads only
@@ -43,7 +43,7 @@
     display: grid;
     place-items: center;
     min-height: 44px;
-    border-radius: 999px;
+    border-radius: var(--control-shape);
     color: var(--inverse-text);
     font-weight: 700;
     text-decoration: none;

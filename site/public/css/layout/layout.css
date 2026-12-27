@@ -19,7 +19,7 @@
   padding: 8px 16px;
   background: var(--accent);
   color: var(--on-accent);
-  border-radius: 999px;
+  border-radius: var(--control-shape);
 }
 
 .skip-link:focus {

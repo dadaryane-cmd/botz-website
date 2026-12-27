@@ -17,7 +17,7 @@
   min-height: 44px;
   padding: 8px 16px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--control-shape);
   background: var(--card);
   color: var(--text);
   font: 600 0.95rem var(--font-body);
@@ -32,7 +32,6 @@
 
 /* "save 24,000 ֏" under a contract length: the button grows to two lines. */
 .segmented button:has(.length-saving) {
-  border-radius: 18px;
   line-height: 1.2;
 }
 
@@ -209,7 +208,7 @@
 /* "Message on WhatsApp": under the select button. */
 .package-whatsapp {
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 14px;
 }
 
 .package-whatsapp svg {
@@ -243,7 +242,7 @@
   .package-buy {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
-    gap: 8px;
+    gap: 16px;
   }
 
   .package-price {
@@ -464,7 +463,7 @@
   width: min(100%, 560px);
   margin: 24px auto 0;
   padding: 8px 8px 8px 22px;
-  border-radius: 999px;
+  border-radius: var(--control-shape);
   /* Drawn as an image so Safari on iOS 26 doesn't paint its toolbar cream (css/layout/mobile-bar.css). */
   background: linear-gradient(var(--inverse-bg), var(--inverse-bg)) var(--bg);
   color: var(--inverse-text);
