@@ -30,7 +30,7 @@
   text-decoration: none;
 }
 
-.service-row h3 {
+.service-name > * {
   margin: 0 0 6px;
   font-size: clamp(1.35rem, 2.6vw, 2rem);
   transition: color 0.15s var(--ease-out);
@@ -66,8 +66,8 @@
   color: var(--muted);
 }
 
-.service-row:hover h3,
-.service-row:focus-visible h3,
+.service-row:hover .service-name > *,
+.service-row:focus-visible .service-name > *,
 .service-row:hover .service-price-amount,
 .service-row:focus-visible .service-price-amount {
   color: var(--accent-text);

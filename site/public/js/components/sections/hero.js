@@ -2,12 +2,13 @@ import { h, richText } from '../../lib/dom.js'
 import { markDotWord } from '../../lib/dot-word.js'
 import { hasText, t } from '../../lib/i18n.js'
 import { inlineLogo, matchLogoLetters } from '../logo.js'
+import { renderScenes } from '../scenes.js'
 import { renderSnapshots } from '../snapshots.js'
 import { buttonRow, lead } from './section.js'
 
 /**
- * Page title: the headline enters word by word. The home variant fills the first screen with
- * large type alone, the logo's dot above it.
+ * Page title: the headline enters word by word. The home variant fills the first screen: with a
+ * photo for each service behind it (`scenes`), or with large type alone.
  */
 export function renderHero(config) {
   const text = h(
@@ -35,7 +36,17 @@ export function renderHero(config) {
       h('div', { class: 'container' }, text, snapshots),
     )
   }
-  return h('section', { class: 'hero hero-home' }, h('div', { class: 'container' }, text))
+  const scenes = renderScenes(config.scenes)
+  const classes = [
+    'hero hero-home',
+    scenes && 'hero-scenes',
+    config.background && `bg-${config.background}`,
+  ]
+  return h(
+    'section',
+    { class: classes.filter(Boolean).join(' ') },
+    h('div', { class: 'container' }, text, scenes?.photos, scenes?.captions),
+  )
 }
 
 /** Short facts under the buttons (how to start, how fast we reply), each after a brand dot. */

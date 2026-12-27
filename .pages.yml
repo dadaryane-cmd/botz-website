@@ -44,6 +44,27 @@ components:
             options:
               values: [mariam, edgar]
               multiple: true
+          - name: scenes
+            label: Photos, one per service
+            type: object
+            fields:
+              - name: label
+                label: Service, in a word
+                component: line
+              - name: caption
+                label: Line under the photo
+                component: line
+              - name: href
+                label: The line opens
+                type: string
+              - name: image
+                label: Photo
+                component: line
+                description: Name of the photo files in images/hero (name-wide and name-phone, .avif and .webp). The tag in the photo can differ by language.
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{label.en}"
           - name: variant
             label: Variant
             type: string
@@ -2305,6 +2326,13 @@ content:
             component: line
           - name: signed
             label: Signed
+            component: line
+      - name: hero
+        label: Hero
+        type: object
+        fields:
+          - name: scenes
+            label: Scenes
             component: line
   - name: lampTips
     label: Hidden tips

@@ -937,5 +937,12 @@
       "en": "Signed by the founders",
       "ru": "Подписано основателями"
     }
+  },
+  "hero": {
+    "scenes": {
+      "hy": "Ծառայություններ",
+      "en": "Services",
+      "ru": "Услуги"
+    }
   }
 }

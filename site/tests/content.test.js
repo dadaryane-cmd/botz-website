@@ -119,6 +119,17 @@ describe('content', () => {
     }
   })
 
+  it('has both shapes of every photo in the home page show, in each language', () => {
+    const scenes = pages.home.sections.flatMap((section) => section.scenes ?? [])
+    assert.ok(scenes.length > 0)
+    for (const name of new Set(scenes.flatMap((scene) => Object.values(scene.image)))) {
+      for (const file of ['wide.avif', 'wide.webp', 'phone.avif', 'phone.webp']) {
+        const path = `images/hero/${name}-${file}`
+        assert.ok(existsSync(publicDir + path), `missing ${path}`)
+      }
+    }
+  })
+
   it('has a WebP fallback next to every AVIF image', () => {
     const images = join(publicDir, 'images')
     for (const file of readdirSync(images).filter((name) => name.endsWith('.avif'))) {

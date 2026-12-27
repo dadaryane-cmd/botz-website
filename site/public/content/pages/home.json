@@ -44,20 +44,81 @@
           "style": "secondary"
         }
       ],
-      "variant": "home"
-    },
-    {
-      "type": "sign",
-      "title": {
-        "hy": "Ռազմավարություն՝\nհամեմված կրեատիվով։",
-        "en": "Strategy,\nwith a creative twist.",
-        "ru": "Стратегия\nс творческим подходом."
-      },
-      "tagline": {
-        "hy": "Գաղափարից մինչև իրագործում",
-        "en": "From concept to action",
-        "ru": "От идеи к реализации"
-      },
+      "variant": "home",
+      "scenes": [
+        {
+          "label": {
+            "hy": "Սոցցանցեր",
+            "en": "Social media",
+            "ru": "Соцсети"
+          },
+          "caption": {
+            "hy": "Ներսում լիքը բան կա։ Ցույց տանք։",
+            "en": "There’s a lot inside. Let’s show it.",
+            "ru": "Внутри много всего. Покажем?"
+          },
+          "href": "smm.html",
+          "image": {
+            "hy": "smm",
+            "en": "smm",
+            "ru": "smm"
+          }
+        },
+        {
+          "label": {
+            "hy": "Google",
+            "en": "Google",
+            "ru": "Google"
+          },
+          "caption": {
+            "hy": "Լավ պանիրն էլ պետք է գտնեն։",
+            "en": "Good cheese still has to be found.",
+            "ru": "Хороший сыр тоже должны найти."
+          },
+          "href": "seo.html",
+          "image": {
+            "hy": "seo",
+            "en": "seo",
+            "ru": "seo"
+          }
+        },
+        {
+          "label": {
+            "hy": "Կայքեր",
+            "en": "Websites",
+            "ru": "Сайты"
+          },
+          "caption": {
+            "hy": "Սիրուն բանկան էլ է վաճառում։",
+            "en": "A pretty jar sells too.",
+            "ru": "Красивая банка тоже продаёт."
+          },
+          "href": "website.html",
+          "image": {
+            "hy": "website-hy",
+            "en": "website-en",
+            "ru": "website-ru"
+          }
+        },
+        {
+          "label": {
+            "hy": "Միասին",
+            "en": "All together",
+            "ru": "Всё вместе"
+          },
+          "caption": {
+            "hy": "Ամեն ինչ մի լավաշի մեջ։",
+            "en": "Everything in one lavash.",
+            "ru": "Всё в одном лаваше."
+          },
+          "href": "pricing.html?cat=bundle#pricing",
+          "image": {
+            "hy": "bundle",
+            "en": "bundle",
+            "ru": "bundle"
+          }
+        }
+      ],
       "background": "brand"
     },
     {

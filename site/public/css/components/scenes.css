@@ -1,0 +1,139 @@
+/*
+ * The home page's picture show (js/components/scenes.js): one photo per service, all on the same
+ * red set, faded one over the other. Wide screens: behind the whole first screen, the food at the
+ * right and the text on the empty red at the left. Narrower ones: under the text.
+ */
+
+.hero-scenes {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.scenes {
+  position: relative;
+}
+
+.scene img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.scene.is-shown img {
+  opacity: 1;
+}
+
+/* The lines share one place, so the tabs under them never move. */
+.scene-lines {
+  display: grid;
+}
+
+.scene-line {
+  grid-area: 1 / 1;
+  align-self: end;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.scene-line.is-shown {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.scene-line:hover {
+  text-decoration: underline;
+}
+
+.scene-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.scene-tabs button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 600 0.95rem var(--font-body);
+  cursor: pointer;
+}
+
+.scene-tabs button:hover,
+.scene-tabs button[aria-pressed='true'] {
+  color: var(--text);
+}
+
+.scene-tabs button[aria-pressed='true'] {
+  text-decoration: underline 2px;
+  text-underline-offset: 8px;
+}
+
+@media (max-width: 999px) {
+  .hero-home.hero-scenes {
+    display: block;
+    min-height: 0;
+    padding: 40px 0 24px;
+  }
+
+  .hero-scenes .btn-row {
+    margin-bottom: 0;
+  }
+
+  /* The photo, from edge to edge on phones, fades into the red around it on every side. */
+  .scenes {
+    max-width: 680px;
+    margin: -8px auto 0;
+    aspect-ratio: 900 / 944;
+    mask:
+      linear-gradient(transparent, #000 20%, #000 82%, transparent),
+      linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+    mask-composite: intersect;
+  }
+}
+
+@media (min-width: 1000px) {
+  /* Never taller than about half its width: the photo then never crops the food's side. */
+  .hero-home.hero-scenes {
+    min-height: clamp(520px, calc(100svh - 72px - 56px), min(1000px, 52vw));
+    padding: 48px 0;
+  }
+
+  .scenes {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .scene img {
+    object-position: 50% 40%;
+  }
+
+  /* The title keeps to the empty left half. */
+  .hero-scenes h1.heading,
+  :lang(hy) .hero-scenes h1.heading {
+    max-width: 9.2em;
+    font-size: clamp(3rem, 5vw, 4.8rem);
+  }
+
+  .hero-scenes .lead {
+    max-width: 30em;
+  }
+
+  .scene-captions {
+    position: absolute;
+    left: 60%;
+    right: var(--gutter);
+    bottom: 12px;
+  }
+}

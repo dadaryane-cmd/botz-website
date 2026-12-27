@@ -11,17 +11,24 @@ import { heading, lead, section } from './section.js'
  * the name, what it includes, and the starting price from the price list. The whole row links
  * to the service's page or section.
  */
-export const renderServices = (config) =>
-  section(
+export function renderServices(config) {
+  // Without a heading above them, the services are the page's next headings after its title.
+  const nameLevel = config.heading ? 'h3' : 'h2'
+  return section(
     config,
     heading(config.heading),
     lead(config.intro),
-    h('ul', { class: 'service-list' }, config.items.map(serviceRow)),
+    h(
+      'ul',
+      { class: 'service-list' },
+      config.items.map((item) => serviceRow(item, nameLevel)),
+    ),
   )
+}
 
-function serviceRow(item) {
+function serviceRow(item, nameLevel) {
   const content = [
-    h('div', { class: 'service-name' }, h('h3', null, t(item.title))),
+    h('div', { class: 'service-name' }, h(nameLevel, null, t(item.title))),
     // A middle dot keeps each item's capital letter readable ("Posts and stories · Meta ads").
     h('p', { class: 'service-includes' }, item.highlights.map((text) => t(text)).join(' · ')),
     servicePrice(item),

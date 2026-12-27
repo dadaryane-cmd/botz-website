@@ -108,6 +108,19 @@ const sectionBlocks = [
         description: 'Shown beside the title as instant photos with name and role (About page).',
         options: { multiple: true },
       }),
+      list(
+        object('scenes', 'Photos, one per service', [
+          text('label', 'Service, in a word'),
+          text('caption', 'Line under the photo'),
+          string('href', 'The line opens'),
+          text('image', 'Photo', {
+            description:
+              'Name of the photo files in images/hero (name-wide and name-phone, .avif and ' +
+              '.webp). The tag in the photo can differ by language.',
+          }),
+        ]),
+        '{label.en}',
+      ),
       hidden(string('variant', 'Variant')),
       ...layout,
     ],
