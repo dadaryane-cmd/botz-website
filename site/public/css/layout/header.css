@@ -159,6 +159,8 @@
 .nav-links > li > a,
 .nav-group-toggle,
 .header-tools > .btn {
+  /* Lower than elsewhere: the top of the screen is close. */
+  --jump: 1.4;
   white-space: nowrap;
 }
 

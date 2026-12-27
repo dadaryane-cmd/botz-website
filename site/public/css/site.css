@@ -570,8 +570,8 @@ h1.heading {
  *
  * The proportions are measured on the logo, in dot radii: the dot is centred on the right edge,
  * 0.32 below the top edge, and the cut has a radius of 1.46. The dot sticks out over the corner
- * without taking room in the layout. ::before is the shape, a plain colour (also the hover fill)
- * cut out with masks.
+ * without taking room in the layout. ::before is the body, a plain colour cut out with masks, and
+ * ::after the dot, which jumps on hover.
  */
 
 .btn {
@@ -580,11 +580,8 @@ h1.heading {
   --over: calc(var(--dot) * 0.68);
   --curve: 14px;
   --fill: transparent;
-  --dot-mask: radial-gradient(
-    circle at calc(100% - var(--dot)) var(--dot),
-    #000 calc(var(--dot) - 0.5px),
-    transparent var(--dot)
-  );
+  /* How high the dot jumps, in dot radii. */
+  --jump: 2.8;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -601,52 +598,65 @@ h1.heading {
   position: relative;
   /* Keeps the shape behind the label and above the page. */
   isolation: isolate;
-  transition: color 0.35s var(--ease-out);
 }
 
 .btn::before {
   content: '';
   position: absolute;
   z-index: -1;
-  /* The button's box, border included, plus what the dot sticks out by. */
-  inset: calc(-2px - var(--over)) calc(-2px - var(--dot)) -2px -2px;
+  /* The button's box, border included. */
+  inset: -2px;
   pointer-events: none;
-  background: linear-gradient(var(--text), var(--text)) bottom / 100% 0 no-repeat var(--fill);
-  /* The dot, the body down to the curve, then the bottom strip and its corner. */
+  background: var(--fill);
+  /* The body down to the curve, then the bottom strip and its corner. */
   mask:
-    var(--dot-mask),
     radial-gradient(
         circle at 100% calc(var(--dot) - var(--over)),
         transparent calc(var(--cut) - 0.5px),
         #000 var(--cut)
       )
-      0 var(--over) / calc(100% - var(--dot)) calc(100% - var(--over) - var(--curve) + 2px)
-      no-repeat,
-    linear-gradient(#000, #000) 0 100% / calc(100% - var(--dot) - var(--curve) + 1px) var(--curve)
-      no-repeat,
-    radial-gradient(circle at 0 0, #000 var(--curve), transparent calc(var(--curve) + 0.5px))
-      calc(100% - var(--dot)) 100% / var(--curve) var(--curve) no-repeat;
-  transition: background-size 0.35s var(--ease-out);
+      0 0 / 100% calc(100% - var(--curve) + 2px) no-repeat,
+    linear-gradient(#000, #000) 0 100% / calc(100% - var(--curve) + 1px) var(--curve) no-repeat,
+    radial-gradient(circle at 0 0, #000 var(--curve), transparent calc(var(--curve) + 0.5px)) 100%
+      100% / var(--curve) var(--curve) no-repeat;
 }
 
-/* Hover: a fill in the text colour wipes up from the bottom. */
-.btn:hover::before,
-.btn:focus-visible::before {
-  background-size: 100% 100%;
+/* The dot, on the button's top right corner. */
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(-2px - var(--over));
+  right: calc(-2px - var(--dot));
+  width: calc(2 * var(--dot));
+  height: calc(2 * var(--dot));
+  border-radius: 50%;
+  background: var(--fill);
+  pointer-events: none;
 }
 
-.btn:hover,
-.btn:focus-visible {
-  color: var(--bg);
+/* Hover: the dot jumps, squashes a little as it lands, hops once more and is back in its place. */
+.btn-primary:is(:hover, :focus-visible):not(:disabled)::after {
+  animation: dot-jump 0.7s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+@keyframes dot-jump {
+  35% {
+    transform: translateY(calc(-1 * var(--jump) * var(--dot))) scale(0.92, 1.08);
+  }
+
+  62% {
+    transform: scale(1.2, 0.8);
+  }
+
+  80% {
+    transform: translateY(calc(-0.8 * var(--dot)));
+  }
 }
 
 .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
-}
-
-.btn:disabled::before {
-  background-size: 100% 0;
 }
 
 .btn-primary {
@@ -670,12 +680,16 @@ h1.heading {
 .btn-secondary {
   border-color: var(--text);
   border-radius: 0 0 var(--curve) 0;
+  transition: border-radius 0.35s var(--ease-out);
 }
 
 .btn-secondary::before {
-  inset: -2px;
-  border-radius: inherit;
-  mask: none;
+  display: none;
+}
+
+/* It has no dot to jump: its round corner opens up. */
+.btn-secondary:is(:hover, :focus-visible):not(:disabled) {
+  border-bottom-right-radius: calc(1.85 * var(--curve));
 }
 
 .btn-link {
@@ -761,6 +775,18 @@ h1.heading {
   color: var(--text);
   font-size: 1.1rem;
   cursor: pointer;
+}
+
+/* Without motion the buttons still answer the pointer: with their colours. */
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:is(:hover, :focus-visible):not(:disabled) {
+    filter: brightness(0.85);
+  }
+
+  .btn-secondary:is(:hover, :focus-visible):not(:disabled) {
+    background: var(--text);
+    color: var(--bg);
+  }
 }
 
 /* ---- components/card.css ---- */
@@ -1197,6 +1223,8 @@ h1.heading {
 .nav-links > li > a,
 .nav-group-toggle,
 .header-tools > .btn {
+  /* Lower than elsewhere: the top of the screen is close. */
+  --jump: 1.4;
   white-space: nowrap;
 }
 
