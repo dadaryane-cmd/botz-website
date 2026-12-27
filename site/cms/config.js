@@ -237,15 +237,17 @@ const sectionBlocks = [
         object('items', 'Clients', [
           text('client', 'Client'),
           text('service', 'Service, in a few words'),
-          text('text', 'Text', { long: true }),
-          list(text('points', 'What we did')),
+          text('goal', 'The goal', { long: true }),
+          text('result', 'The result', { long: true }),
           link('link', 'Link'),
           list(
-            object('pictures', 'Pictures', [
+            object('reels', 'Reels', [
               string('image', 'Picture', {
-                description: 'Name of the files in images/work (name.avif and name.webp).',
+                description:
+                  'A frame of the Reel (9:16): name of the files in images/work (name.avif and ' +
+                  'name.webp).',
               }),
-              select('shape', 'Shape', ['post', 'reel']),
+              string('href', 'Opens'),
               text('alt', 'What it shows (read aloud to blind visitors)'),
             ]),
             '{image}',

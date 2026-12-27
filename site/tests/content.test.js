@@ -135,7 +135,7 @@ describe('content', () => {
     const items = pages.home.sections.flatMap((section) =>
       section.type === 'work' ? section.items : [],
     )
-    for (const { image } of items.flatMap((item) => item.pictures)) {
+    for (const { image } of items.flatMap((item) => item.reels)) {
       for (const format of ['avif', 'webp']) {
         const path = `images/work/${image}.${format}`
         assert.ok(existsSync(publicDir + path), `missing ${path}`)

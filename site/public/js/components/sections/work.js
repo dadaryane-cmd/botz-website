@@ -1,14 +1,11 @@
 import { h } from '../../lib/dom.js'
-import { hasText, t } from '../../lib/i18n.js'
+import { hasText, t, ui } from '../../lib/i18n.js'
 import { external } from '../../lib/links.js'
 import { REVEAL } from '../../lib/reveal.js'
 import { picture } from '../picture.js'
 import { heading, lead, section } from './section.js'
 
-/** The two shapes on Instagram, in px: they keep the page from moving as the pictures load. */
-const SHAPES = { post: [512, 640], reel: [360, 640] }
-
-/** Client work: what was done for each client beside a few of the posts and Reels themselves. */
+/** Client work: the goal and the result for each client, beside frames of the Reels we made. */
 export const renderWork = (config) =>
   section(config, heading(config.heading), lead(config.intro), config.items.map(project))
 
@@ -19,14 +16,10 @@ function project(item) {
     h(
       'div',
       { class: 'project-text' },
-      h('p', { class: 'project-service' }, t(item.service)),
       h('h3', null, t(item.client)),
-      h('p', null, t(item.text)),
-      h(
-        'ul',
-        { class: 'dot-list project-points' },
-        item.points.filter(hasText).map((point) => h('li', null, t(point))),
-      ),
+      h('p', { class: 'project-service' }, t(item.service)),
+      part(ui('work', 'goal'), item.goal, 'project-goal'),
+      part(ui('work', 'result'), item.result, 'project-result'),
       item.link?.href &&
         h(
           'a',
@@ -34,20 +27,29 @@ function project(item) {
           t(item.link.label),
         ),
     ),
-    h('div', { class: 'project-pictures', ...REVEAL }, item.pictures.map(tile)),
+    h('div', { class: 'project-reels', ...REVEAL }, item.reels.map(reel)),
   )
 }
 
-function tile({ image, shape, alt }) {
+/** "The goal" or "The result" and its text; nothing while the text is empty. */
+const part = (label, text, className) =>
+  hasText(text) ? h('div', { class: className }, h('h4', null, label), h('p', null, t(text))) : null
+
+/** A frame of the Reel with a play mark; it opens the Reel on Instagram. */
+function reel({ image, href, alt }) {
   const file = `images/work/${image}`
-  const [width, height] = SHAPES[shape]
-  return picture({
-    avif: `${file}.avif`,
-    src: `${file}.webp`,
-    alt: t(alt),
-    width,
-    height,
-    loading: 'lazy',
-    decoding: 'async',
-  })
+  return h(
+    'a',
+    { class: 'project-reel', href, ...external },
+    picture({
+      avif: `${file}.avif`,
+      src: `${file}.webp`,
+      alt: t(alt),
+      // The files' size in px keeps the page from moving as they load.
+      width: 360,
+      height: 640,
+      loading: 'lazy',
+      decoding: 'async',
+    }),
+  )
 }

@@ -338,29 +338,26 @@ components:
               - name: service
                 label: Service, in a few words
                 component: line
-              - name: text
-                label: Text
+              - name: goal
+                label: The goal
                 component: paragraph
-              - name: points
-                label: What we did
-                component: line
-                list: true
+              - name: result
+                label: The result
+                component: paragraph
               - name: link
                 label: Link
                 component: link
-              - name: pictures
-                label: Pictures
+              - name: reels
+                label: Reels
                 type: object
                 fields:
                   - name: image
                     label: Picture
                     type: string
-                    description: Name of the files in images/work (name.avif and name.webp).
-                  - name: shape
-                    label: Shape
-                    type: select
-                    options:
-                      values: [post, reel]
+                    description: "A frame of the Reel (9:16): name of the files in images/work (name.avif and name.webp)."
+                  - name: href
+                    label: Opens
+                    type: string
                   - name: alt
                     label: What it shows (read aloud to blind visitors)
                     component: line
@@ -2399,6 +2396,16 @@ content:
         fields:
           - name: scenes
             label: Scenes
+            component: line
+      - name: work
+        label: Work
+        type: object
+        fields:
+          - name: goal
+            label: Goal
+            component: line
+          - name: result
+            label: Result
             component: line
   - name: lampTips
     label: Hidden tips

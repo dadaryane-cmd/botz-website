@@ -1,54 +1,87 @@
 /*
- * Client work (js/components/sections/work.js): the text beside a small wall of the client's
- * posts (4:5) and Reels (9:16), two columns with one of each, so both end at the same height.
+ * Client work (js/components/sections/work.js): the goal and, larger, the result beside a row of
+ * frames from the client's Reels.
  */
 
 .project {
   display: grid;
-  gap: 32px;
+  gap: 36px;
   margin-top: clamp(24px, 4vw, 48px);
 }
 
-.project-service {
-  margin: 0 0 4px;
-  color: var(--accent-text);
-  font-weight: 600;
-}
-
 .project h3 {
-  margin: 0 0 12px;
+  margin: 0 0 4px;
   font-size: clamp(2rem, 4.5vw, 3.2rem);
 }
 
-.project-points {
+.project-service {
+  margin: 0;
+  color: var(--muted);
+}
+
+.project h4 {
+  margin: 28px 0 6px;
+  color: var(--accent-text);
+  font-size: 1rem;
+}
+
+.project-goal p,
+.project-result p {
+  max-width: 32em;
+  margin: 0;
+}
+
+.project-result p {
+  max-width: 18em;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.project .btn {
+  margin-top: 32px;
+}
+
+.project-reels {
   display: grid;
-  gap: 8px;
-  margin: 20px 0 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 14px);
 }
 
-.project-pictures {
-  columns: 2;
-  column-gap: 12px;
-  max-width: 520px;
-}
-
-.project-pictures img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-bottom: 12px;
+.project-reel {
+  position: relative;
+  overflow: hidden;
   border-radius: var(--control-shape);
 }
 
-@media (min-width: 800px) {
-  .project {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
-    gap: clamp(40px, 7vw, 96px);
-    align-items: center;
-  }
+.project-reel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.5s var(--ease-out);
+}
 
-  .project-text > p:not(.project-service) {
-    max-width: 30em;
-    font-size: 1.1rem;
+.project-reel:hover img {
+  transform: scale(1.04);
+}
+
+/* The play mark, in the corner the logo keeps for its dot. */
+.project-reel::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 14px;
+  height: 16px;
+  background: #ffffff;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  filter: drop-shadow(0 0 3px rgb(0 0 0 / 0.5));
+}
+
+@media (min-width: 900px) {
+  .project {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
+    gap: clamp(36px, 5vw, 72px);
+    align-items: center;
   }
 }

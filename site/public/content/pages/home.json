@@ -261,32 +261,20 @@
             "ru": "Zolushka"
           },
           "service": {
-            "hy": "Սոցցանցեր",
-            "en": "Social media",
-            "ru": "Соцсети"
+            "hy": "Սոցցանցեր · պրեմիում մաքրում Երևանում",
+            "en": "Social media · premium cleaning in Yerevan",
+            "ru": "Соцсети · премиальный клининг в Ереване"
           },
-          "text": {
-            "hy": "Պրեմիում մաքրման ծառայություն Երևանում։ Վարում ենք նրանց Instagram-ը՝ նկարահանումից մինչև հրապարակում։",
-            "en": "A premium cleaning service in Yerevan. We run their Instagram, from the shoot to the published post.",
-            "ru": "Премиальный клининг в Ереване. Ведём их Instagram: от съёмки до публикации."
+          "goal": {
+            "hy": "Zolushka-ն նոր էր սկսում և դեռ հաճախորդներ չուներ։ Պետք էր, որ Երևանում իմանան նրա մասին և սկսեն գրել։",
+            "en": "Zolushka was just starting and had no clients yet. People in Yerevan had to hear about it and start writing.",
+            "ru": "Zolushka только начинала, и клиентов ещё не было. Нужно было, чтобы в Ереване о ней узнали и начали писать."
           },
-          "points": [
-            {
-              "hy": "Մեկ ճանաչելի ոճ՝ սև, մոխրագույն և ոսկեգույն",
-              "en": "One recognisable look: black, grey and gold",
-              "ru": "Один узнаваемый стиль: чёрный, серый и золотой"
-            },
-            {
-              "hy": "Լուսանկարներ և տեսանյութեր մաքրման ընթացքից",
-              "en": "Photos and videos of the cleaning itself",
-              "ru": "Фото и видео самого процесса уборки"
-            },
-            {
-              "hy": "Գրառումներ և Reels՝ հայերեն և ռուսերեն",
-              "en": "Posts and Reels in Armenian and Russian",
-              "ru": "Посты и Reels на армянском и русском"
-            }
-          ],
+          "result": {
+            "hy": "Դեկտեմբերին նոր պատվերների համար ազատ օր չմնաց։",
+            "en": "In December there were no free days left for new orders.",
+            "ru": "В декабре не осталось свободных дней для новых заказов."
+          },
           "link": {
             "label": {
               "hy": "Տեսնել Instagram-ում",
@@ -295,41 +283,32 @@
             },
             "href": "https://www.instagram.com/zolushka_cleaning_yerevan/"
           },
-          "pictures": [
+          "reels": [
             {
-              "image": "zolushka-post-hy",
-              "shape": "post",
+              "image": "zolushka-window",
+              "href": "https://www.instagram.com/zolushka_cleaning_yerevan/reel/DhIxKpOtXsz/",
               "alt": {
-                "hy": "Zolushka-ի գրառում հայերեն՝ ներքնակի մաքրում",
-                "en": "A Zolushka post in Armenian: cleaning a mattress",
-                "ru": "Пост Zolushka на армянском: чистка матраса"
+                "hy": "Reel՝ պատուհանի մաքրում",
+                "en": "Reel: cleaning a window",
+                "ru": "Reel: мытьё окна"
               }
             },
             {
-              "image": "zolushka-reel-ru",
-              "shape": "reel",
+              "image": "zolushka-stove",
+              "href": "https://www.instagram.com/zolushka_cleaning_yerevan/reel/Dgu0EtHMUCT/",
               "alt": {
-                "hy": "Zolushka-ի Reel ռուսերեն՝ հատակի մաքրում",
-                "en": "A Zolushka Reel in Russian: cleaning a floor",
-                "ru": "Reel Zolushka на русском: мытьё пола"
+                "hy": "Reel՝ գազօջախի մաքրում գոլորշիով",
+                "en": "Reel: steam-cleaning a stove",
+                "ru": "Reel: чистка плиты паром"
               }
             },
             {
-              "image": "zolushka-reel-hy",
-              "shape": "reel",
+              "image": "zolushka-floor",
+              "href": "https://www.instagram.com/zolushka_cleaning_yerevan/reel/DhVZPgyKGYe/",
               "alt": {
-                "hy": "Zolushka-ի Reel հայերեն՝ գազօջախի մաքրում գոլորշիով",
-                "en": "A Zolushka Reel in Armenian: steam-cleaning a stove",
-                "ru": "Reel Zolushka на армянском: чистка плиты паром"
-              }
-            },
-            {
-              "image": "zolushka-post-ru",
-              "shape": "post",
-              "alt": {
-                "hy": "Zolushka-ի գրառում ռուսերեն՝ մաքրման 5 մոռացված տեղ",
-                "en": "A Zolushka post in Russian: 5 places that are easy to miss",
-                "ru": "Пост Zolushka на русском: 5 мест, которые легко пропустить"
+                "hy": "Reel՝ հատակի մաքրում",
+                "en": "Reel: cleaning a floor",
+                "ru": "Reel: мытьё пола"
               }
             }
           ]
