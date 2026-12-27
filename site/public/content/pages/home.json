@@ -249,9 +249,9 @@
     {
       "type": "work",
       "heading": {
-        "hy": "Մեր աշխատանքը{dot}",
-        "en": "Our work{dot}",
-        "ru": "Наша работа{dot}"
+        "hy": "Մեր աշխատանքներից{dot}",
+        "en": "From our work{dot}",
+        "ru": "Из наших работ{dot}"
       },
       "items": [
         {
