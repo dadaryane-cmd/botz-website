@@ -28,6 +28,7 @@ const SECTION_TYPES = [
   'process',
   'profile',
   'samples',
+  'work',
   'serviceDetail',
   'servicePackages',
   'services',
@@ -125,6 +126,18 @@ describe('content', () => {
     for (const name of new Set(scenes.flatMap((scene) => Object.values(scene.image)))) {
       for (const file of ['avif', 'webp']) {
         const path = `images/hero/${name}.${file}`
+        assert.ok(existsSync(publicDir + path), `missing ${path}`)
+      }
+    }
+  })
+
+  it('has both files of every picture of our work', () => {
+    const items = pages.home.sections.flatMap((section) =>
+      section.type === 'work' ? section.items : [],
+    )
+    for (const { image } of items.flatMap((item) => item.pictures)) {
+      for (const format of ['avif', 'webp']) {
+        const path = `images/work/${image}.${format}`
         assert.ok(existsSync(publicDir + path), `missing ${path}`)
       }
     }

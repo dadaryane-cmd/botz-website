@@ -318,6 +318,72 @@ components:
             label: Width
             type: string
             hidden: true
+      - name: work
+        label: Our work
+        fields:
+          - name: heading
+            label: Heading
+            component: line
+            description: "Wrap words in *asterisks* to show them in the accent colour. Write {dot} right after a word to put the brand dot there (otherwise it follows the first word). In page titles, {logo} shows the BOTZ logo."
+          - name: intro
+            label: Intro
+            component: paragraph
+          - name: items
+            label: Clients
+            type: object
+            fields:
+              - name: client
+                label: Client
+                component: line
+              - name: service
+                label: Service, in a few words
+                component: line
+              - name: text
+                label: Text
+                component: paragraph
+              - name: points
+                label: What we did
+                component: line
+                list: true
+              - name: link
+                label: Link
+                component: link
+              - name: pictures
+                label: Pictures
+                type: object
+                fields:
+                  - name: image
+                    label: Picture
+                    type: string
+                    description: Name of the files in images/work (name.avif and name.webp).
+                  - name: shape
+                    label: Shape
+                    type: select
+                    options:
+                      values: [post, reel]
+                  - name: alt
+                    label: What it shows (read aloud to blind visitors)
+                    component: line
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{image}"
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{client.en}"
+          - name: id
+            label: Anchor
+            type: string
+            hidden: true
+          - name: background
+            label: Background
+            type: string
+            hidden: true
+          - name: width
+            label: Width
+            type: string
+            hidden: true
       - name: samples
         label: Sample PDFs
         fields:
