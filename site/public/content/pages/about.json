@@ -25,9 +25,9 @@
         "ru": "*Команда {logo}*"
       },
       "subheading": {
-        "hy": "Մենք ստեղծեցինք BOTZ-ը, որովհետև մարքեթինգ գնելը հաճախ շփոթեցնող է՝ անորոշ փաթեթներ, թաքնված գներ, անհասկանալի հաշվետվություններ։ Մեզ մոտ յուրաքանչյուր փաթեթում նշված է, թե ինչ է ներառված, գները հրապարակված են կայքում, իսկ հաշվետվությունները գրված են պարզ բառերով։",
-        "en": "We started BOTZ because buying marketing is often confusing: vague packages, hidden prices, reports that are hard to read. Our packages list what is included, our prices are on the website and our reports are in plain words.",
-        "ru": "Мы создали BOTZ, потому что покупать маркетинг часто сложно: размытые пакеты, скрытые цены, непонятные отчёты. У нас в каждом пакете перечислено, что входит, цены опубликованы на сайте, а отчёты написаны простыми словами."
+        "hy": "Մինչև BOTZ-ը աշխատել ու շփվել ենք հայաստանյան մարքեթինգային ընկերությունների հետ և տեսել ենք, թե ինչն է պակասում։ Այդպես որոշեցինք ստեղծել մերը՝ մի ընկերություն, որտեղ անկեղծ են թե՛ գործընկերների, թե՛ աշխատակիցների հետ։",
+        "en": "Before BOTZ, we worked and dealt with marketing companies in Armenia and saw what was missing. So we decided to start our own: a company that is honest with its clients and with its own people.",
+        "ru": "До BOTZ мы работали и общались с маркетинговыми компаниями Армении и увидели, чего не хватает. Так и решили создать свою: компанию, где честны и с партнёрами, и с сотрудниками."
       },
       "buttons": [
         {
@@ -58,6 +58,57 @@
         "en": "Two founders, each responsible for their own field. You always talk to the person doing the work.",
         "ru": "Два основателя, каждый отвечает за своё направление. Вы всегда общаетесь с тем, кто делает работу."
       }
+    },
+    {
+      "type": "split",
+      "statement": {
+        "hy": "Կասենք նաև այն, ինչ հաճելի չէ լսել",
+        "en": "We’ll also tell you what you’d rather not hear",
+        "ru": "Скажем и то, что неприятно слышать"
+      },
+      "body": {
+        "hy": "Ուզում ենք, որ մի օր Հայաստանում ոչ ոք չվճարի մարքեթինգի համար՝ առանց հասկանալու, թե ինչ է գնում։",
+        "en": "One day, we want nobody in Armenia to pay for marketing without understanding what they are buying.",
+        "ru": "Хотим, чтобы однажды в Армении никто не платил за маркетинг, не понимая, что покупает."
+      },
+      "points": [
+        {
+          "title": {
+            "hy": "Գները կայքում են",
+            "en": "Prices are on the website",
+            "ru": "Цены есть на сайте"
+          },
+          "text": {
+            "hy": "«Գինը կգրենք նամակով» չկա։",
+            "en": "No “message us for the price”.",
+            "ru": "Никаких «цена в личку»."
+          }
+        },
+        {
+          "title": {
+            "hy": "Բացատրում ենք պարզ բառերով",
+            "en": "We explain in plain words",
+            "ru": "Объясняем простыми словами"
+          },
+          "text": {
+            "hy": "Եթե ասում ենք SEO, տեղում էլ բացատրում ենք, թե դա ինչ է։",
+            "en": "If we say SEO, we tell you right away what it means.",
+            "ru": "Если говорим «SEO», сразу объясняем, что это такое."
+          }
+        },
+        {
+          "title": {
+            "hy": "Ավելորդը չենք վաճառում",
+            "en": "We don’t sell you extras",
+            "ru": "Не продаём лишнего"
+          },
+          "text": {
+            "hy": "Եթե տեսնում ենք, որ ինչ-որ ծառայություն ձեզ պետք չէ, ասում ենք, նույնիսկ եթե մեզ ձեռնտու չէ։",
+            "en": "If we see you don’t need a service, we say so, even when it costs us the sale.",
+            "ru": "Если видим, что услуга вам не нужна, так и скажем, даже если нам это невыгодно."
+          }
+        }
+      ]
     },
     {
       "type": "split",
