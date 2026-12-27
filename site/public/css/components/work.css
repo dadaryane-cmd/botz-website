@@ -1,6 +1,6 @@
 /*
  * Client work (js/components/sections/work.js): the goal and, larger, the result beside a row of
- * frames from the client's Reels.
+ * captioned stills from the client's Reels.
  */
 
 .project {
@@ -42,40 +42,26 @@
   margin-top: 32px;
 }
 
-.project-reels {
+.project-stills {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(8px, 1.2vw, 14px);
 }
 
-.project-reel {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--control-shape);
+.project-still {
+  margin: 0;
 }
 
-.project-reel img {
+.project-still img {
   display: block;
   width: 100%;
   height: auto;
-  transition: transform 0.5s var(--ease-out);
+  border-radius: var(--control-shape);
 }
 
-.project-reel:hover img {
-  transform: scale(1.04);
-}
-
-/* The play mark, in the corner the logo keeps for its dot. */
-.project-reel::after {
-  content: '';
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 14px;
-  height: 16px;
-  background: #ffffff;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
-  filter: drop-shadow(0 0 3px rgb(0 0 0 / 0.5));
+.project-still figcaption {
+  margin-top: 10px;
+  font-weight: 600;
 }
 
 @media (min-width: 900px) {

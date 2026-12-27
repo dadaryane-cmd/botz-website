@@ -5,7 +5,7 @@ import { REVEAL } from '../../lib/reveal.js'
 import { picture } from '../picture.js'
 import { heading, lead, section } from './section.js'
 
-/** Client work: the goal and the result for each client, beside frames of the Reels we made. */
+/** Client work: the goal and the result for each client, beside stills from the Reels we made. */
 export const renderWork = (config) =>
   section(config, heading(config.heading), lead(config.intro), config.items.map(project))
 
@@ -27,7 +27,7 @@ function project(item) {
           t(item.link.label),
         ),
     ),
-    h('div', { class: 'project-reels', ...REVEAL }, item.reels.map(reel)),
+    h('div', { class: 'project-stills', ...REVEAL }, item.stills.map(still)),
   )
 }
 
@@ -35,21 +35,22 @@ function project(item) {
 const part = (label, text, className) =>
   hasText(text) ? h('div', { class: className }, h('h4', null, label), h('p', null, t(text))) : null
 
-/** A frame of the Reel with a play mark; it opens the Reel on Instagram. */
-function reel({ image, href, alt }) {
+/** One moment of a Reel and its caption ("Before", "Cleaning", "After"). */
+function still({ image, caption, alt }) {
   const file = `images/work/${image}`
   return h(
-    'a',
-    { class: 'project-reel', href, ...external },
+    'figure',
+    { class: 'project-still' },
     picture({
       avif: `${file}.avif`,
       src: `${file}.webp`,
       alt: t(alt),
       // The files' size in px keeps the page from moving as they load.
-      width: 360,
-      height: 640,
+      width: 600,
+      height: 833,
       loading: 'lazy',
       decoding: 'async',
     }),
+    h('figcaption', null, t(caption)),
   )
 }

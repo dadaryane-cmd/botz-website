@@ -283,32 +283,44 @@
             },
             "href": "https://www.instagram.com/zolushka_cleaning_yerevan/"
           },
-          "reels": [
+          "stills": [
             {
-              "image": "zolushka-window",
-              "href": "https://www.instagram.com/zolushka_cleaning_yerevan/reel/DhIxKpOtXsz/",
+              "image": "zolushka-before",
+              "caption": {
+                "hy": "Մինչև",
+                "en": "Before",
+                "ru": "До"
+              },
               "alt": {
-                "hy": "Reel՝ պատուհանի մաքրում",
-                "en": "Reel: cleaning a window",
-                "ru": "Reel: мытьё окна"
+                "hy": "Փայտե հատակ՝ ներկի հետքերով",
+                "en": "A wooden floor covered in paint spots",
+                "ru": "Деревянный пол в пятнах краски"
               }
             },
             {
-              "image": "zolushka-stove",
-              "href": "https://www.instagram.com/zolushka_cleaning_yerevan/reel/Dgu0EtHMUCT/",
+              "image": "zolushka-cleaning",
+              "caption": {
+                "hy": "Մաքրում",
+                "en": "Cleaning",
+                "ru": "Уборка"
+              },
               "alt": {
-                "hy": "Reel՝ գազօջախի մաքրում գոլորշիով",
-                "en": "Reel: steam-cleaning a stove",
-                "ru": "Reel: чистка плиты паром"
+                "hy": "Հատակի մաքրում գոլորշիով",
+                "en": "The floor being cleaned with steam",
+                "ru": "Чистка пола паром"
               }
             },
             {
-              "image": "zolushka-floor",
-              "href": "https://www.instagram.com/zolushka_cleaning_yerevan/reel/DhVZPgyKGYe/",
+              "image": "zolushka-after",
+              "caption": {
+                "hy": "Հետո",
+                "en": "After",
+                "ru": "После"
+              },
               "alt": {
-                "hy": "Reel՝ հատակի մաքրում",
-                "en": "Reel: cleaning a floor",
-                "ru": "Reel: мытьё пола"
+                "hy": "Փայտե հատակ՝ մաքուր, առանց հետքերի",
+                "en": "A clean wooden floor without the spots",
+                "ru": "Чистый деревянный пол без пятен"
               }
             }
           ]

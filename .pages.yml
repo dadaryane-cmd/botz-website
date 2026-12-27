@@ -347,24 +347,24 @@ components:
               - name: link
                 label: Link
                 component: link
-              - name: reels
-                label: Reels
+              - name: stills
+                label: Stills from the Reels
                 type: object
                 fields:
                   - name: image
                     label: Picture
                     type: string
-                    description: "A frame of the Reel (9:16): name of the files in images/work (name.avif and name.webp)."
-                  - name: href
-                    label: Opens
-                    type: string
+                    description: "Name of the files in images/work (name.avif and name.webp), 600×833 px."
+                  - name: caption
+                    label: Caption
+                    component: line
                   - name: alt
                     label: What it shows (read aloud to blind visitors)
                     component: line
                 list:
                   collapsible:
                     collapsed: true
-                    summary: "{image}"
+                    summary: "{caption.en}"
             list:
               collapsible:
                 collapsed: true

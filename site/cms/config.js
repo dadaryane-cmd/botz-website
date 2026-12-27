@@ -241,16 +241,15 @@ const sectionBlocks = [
           text('result', 'The result', { long: true }),
           link('link', 'Link'),
           list(
-            object('reels', 'Reels', [
+            object('stills', 'Stills from the Reels', [
               string('image', 'Picture', {
                 description:
-                  'A frame of the Reel (9:16): name of the files in images/work (name.avif and ' +
-                  'name.webp).',
+                  'Name of the files in images/work (name.avif and name.webp), 600×833 px.',
               }),
-              string('href', 'Opens'),
+              text('caption', 'Caption'),
               text('alt', 'What it shows (read aloud to blind visitors)'),
             ]),
-            '{image}',
+            '{caption.en}',
           ),
         ]),
         '{client.en}',
