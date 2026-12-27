@@ -1,7 +1,7 @@
 /*
  * Theme switch: one dot, a flint stone (js/components/spark/spark-toggle.js); the logo's dot is
- * the other. It lies on the red header's bottom line, flat and crisp like the logo's dot: dull in
- * dark mode, white in light mode. It flies to the logo and strikes the logo's dot; sparks
+ * the other. It lies on the header's bottom line, flat and crisp like the logo's dot: grey in
+ * dark mode, brand red in light mode. It flies to the logo and strikes the logo's dot; sparks
  * fall on the header's line, which burns along like a fuse, and the light opens from it.
  * Switched off, the stone hops, the dark runs along the line and opens from it.
  */
@@ -53,7 +53,7 @@
   pointer-events: none;
 }
 
-/* Lit: the header's white, flat like the logo's dot. */
+/* Lit: the brand's red, flat like the logo's dot. */
 .spark-dot {
   position: relative;
   width: var(--spark-dot-size);
@@ -63,9 +63,9 @@
   transition: transform 0.2s var(--ease-out);
 }
 
-/* Dark: a dull flint. */
+/* Dark: a grey flint. */
 [data-theme='dark'] .spark-dot {
-  background: color-mix(in srgb, #ffffff 55%, var(--brand-red));
+  background: var(--muted);
 }
 
 /* Hover: the stone is picked up, ready to throw. */
@@ -80,14 +80,9 @@
  * live layer over the whole page (lib/live-layer.js, css/base/theme-transition.css) ----
  */
 
-/*
- * The flying copy of the stone, placed and sized from JS; its place in the switch stays empty.
- * White to be seen on the red header; the red edge shows it where it dips over a white page.
- */
+/* The flying copy of the stone, placed and sized from JS; its place in the switch stays empty. */
 .live-layer > .spark-dot {
   position: absolute;
-  background: #ffffff;
-  box-shadow: 0 0 0 1.5px var(--brand-red);
 }
 
 .spark-dot.is-away {
@@ -108,8 +103,8 @@
 }
 
 /*
- * The header's line as a fuse (spark/fuse.js), over the header's 1px bottom border: yellow
- * fire, clear against the red; switching off, the charcoal of the night running over the light page.
+ * The header's line as a fuse (spark/fuse.js), over the header's 1px bottom border: bright red
+ * fire in the dark; switching off, the charcoal of the night running over the light page.
  */
 .theme-fuse {
   position: absolute;
@@ -118,7 +113,7 @@
 }
 
 .theme-fuse.is-on {
-  background: #ffd23f;
+  background: #ef4b3c;
 }
 
 .theme-fuse.is-off {

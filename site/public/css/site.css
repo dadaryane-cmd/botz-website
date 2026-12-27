@@ -986,10 +986,7 @@ h1.heading {
 
 /* ---- layout/header.css ---- */
 
-/*
- * Sticky header, navigation, language switch and mobile menu: brand red with white text in both
- * themes, on every page.
- */
+/* Sticky header, navigation, language switch and mobile menu. */
 
 /*
  * The height of the header's row: full at the top of the page, compact once it is scrolled
@@ -1002,19 +999,6 @@ h1.heading {
 }
 
 .site-header {
-  /*
-   * As the red band (.bg-brand, layout.css), but with solid surfaces: the dropdowns and the
-   * tooltip hang over the page, which must not show through them.
-   */
-  --bg: var(--brand-red);
-  --text: #ffffff;
-  --muted: #f3d6d3;
-  --border: rgb(255 255 255 / 0.28);
-  --surface: color-mix(in srgb, #ffffff 14%, var(--brand-red));
-  --card: var(--brand-red);
-  --accent: #ffffff;
-  --accent-text: #ffffff;
-  --on-accent: var(--brand-red);
   --header-row: 72px;
   --header-height: calc(var(--header-row) + 1px);
   position: sticky;
@@ -1023,8 +1007,6 @@ h1.heading {
   /* As the row gets shorter its place is kept, so the page below never moves. */
   margin-bottom: calc(72px - var(--header-row));
   border-bottom: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
   /* The switch's sparks must not widen the page; vertically they may fall below the header. */
   overflow-x: clip;
   transition:
@@ -1035,6 +1017,21 @@ h1.heading {
 .site-header.is-compact {
   --header-row: 56px;
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+}
+
+/*
+ * The frosted background lives on a layer behind the header, not on the header itself:
+ * Safari (and every iPhone browser) cuts off children that stick out of an element with
+ * backdrop-filter, which hid the phone menu.
+ */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .header-bar {
@@ -1080,8 +1077,8 @@ h1.heading {
 
 /*
  * The logo's dot, where the drawing has it (measured from the picture drawn at 128px: the dot
- * is 10.96px across, centred 41.75px from the left and 5.94px from the top). White, like
- * the letters. The theme switch's stone strikes it (spark-toggle.css).
+ * is 10.96px across, centred 41.75px from the left and 5.94px from the top). Red by day, white
+ * at night, like the letters. The theme switch's stone strikes it (spark-toggle.css).
  */
 .logo-dot {
   position: absolute;
@@ -1090,6 +1087,10 @@ h1.heading {
   width: 8.56%;
   aspect-ratio: 1;
   border-radius: 50%;
+  background: #931c16;
+}
+
+[data-theme='dark'] .logo-dot {
   background: #ffffff;
 }
 
@@ -1097,15 +1098,6 @@ h1.heading {
 [data-theme='dark'] .logo-light,
 [data-theme='light'] .logo-dark {
   display: none;
-}
-
-/* On the red header the logo is the white one in both themes. */
-.site-header .logo-mark .logo-light {
-  display: none;
-}
-
-.site-header .logo-mark .logo-dark {
-  display: block;
 }
 
 /*
@@ -1362,7 +1354,7 @@ h1.heading {
 }
 
 .language-menu-list a[aria-current='true'] {
-  background: var(--surface);
+  color: var(--accent-text);
 }
 
 /* The language list and the Services list unfold from their button (closing is instant). */
@@ -1688,8 +1680,8 @@ h1.heading {
 
 /*
  * Theme switch: one dot, a flint stone (js/components/spark/spark-toggle.js); the logo's dot is
- * the other. It lies on the red header's bottom line, flat and crisp like the logo's dot: dull in
- * dark mode, white in light mode. It flies to the logo and strikes the logo's dot; sparks
+ * the other. It lies on the header's bottom line, flat and crisp like the logo's dot: grey in
+ * dark mode, brand red in light mode. It flies to the logo and strikes the logo's dot; sparks
  * fall on the header's line, which burns along like a fuse, and the light opens from it.
  * Switched off, the stone hops, the dark runs along the line and opens from it.
  */
@@ -1741,7 +1733,7 @@ h1.heading {
   pointer-events: none;
 }
 
-/* Lit: the header's white, flat like the logo's dot. */
+/* Lit: the brand's red, flat like the logo's dot. */
 .spark-dot {
   position: relative;
   width: var(--spark-dot-size);
@@ -1751,9 +1743,9 @@ h1.heading {
   transition: transform 0.2s var(--ease-out);
 }
 
-/* Dark: a dull flint. */
+/* Dark: a grey flint. */
 [data-theme='dark'] .spark-dot {
-  background: color-mix(in srgb, #ffffff 55%, var(--brand-red));
+  background: var(--muted);
 }
 
 /* Hover: the stone is picked up, ready to throw. */
@@ -1768,14 +1760,9 @@ h1.heading {
  * live layer over the whole page (lib/live-layer.js, css/base/theme-transition.css) ----
  */
 
-/*
- * The flying copy of the stone, placed and sized from JS; its place in the switch stays empty.
- * White to be seen on the red header; the red edge shows it where it dips over a white page.
- */
+/* The flying copy of the stone, placed and sized from JS; its place in the switch stays empty. */
 .live-layer > .spark-dot {
   position: absolute;
-  background: #ffffff;
-  box-shadow: 0 0 0 1.5px var(--brand-red);
 }
 
 .spark-dot.is-away {
@@ -1796,8 +1783,8 @@ h1.heading {
 }
 
 /*
- * The header's line as a fuse (spark/fuse.js), over the header's 1px bottom border: yellow
- * fire, clear against the red; switching off, the charcoal of the night running over the light page.
+ * The header's line as a fuse (spark/fuse.js), over the header's 1px bottom border: bright red
+ * fire in the dark; switching off, the charcoal of the night running over the light page.
  */
 .theme-fuse {
   position: absolute;
@@ -1806,7 +1793,7 @@ h1.heading {
 }
 
 .theme-fuse.is-on {
-  background: #ffd23f;
+  background: #ef4b3c;
 }
 
 .theme-fuse.is-off {
