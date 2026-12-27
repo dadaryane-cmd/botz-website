@@ -2591,18 +2591,19 @@ a.social-link:focus-visible {
 
 /*
  * The home page's picture show (js/components/scenes.js): one photo per service, all on the same
- * red set, faded one over the other. Wide screens: behind the whole first screen, the café at the
- * right and all text on the empty red at the left. Narrower ones: under the text.
+ * red set, faded one over the other, with the photo's line and the service names under it. Wide
+ * screens: beside the title, as large as the first screen's height allows. Narrower ones: under
+ * the text.
  */
 
 /* The photos' own background is the same brand red (--brand-red), so their edges never show. */
 .hero-scenes {
-  isolation: isolate;
   overflow: hidden;
 }
 
 .scenes {
   position: relative;
+  aspect-ratio: 1240 / 1136;
 }
 
 .scene img {
@@ -2682,50 +2683,54 @@ a.social-link:focus-visible {
     margin-bottom: 0;
   }
 
-  /* From one edge of a phone's screen to the other. */
-  .scenes {
+  .scene-show {
     max-width: 680px;
-    margin: 0 calc(-1 * var(--gutter)) 8px;
-    aspect-ratio: 1080 / 1006;
-  }
-}
-
-@media (min-width: 700px) and (max-width: 999px) {
-  .scenes {
     margin-inline: auto;
   }
 }
 
-@media (min-width: 1000px) {
-  /* Never taller than half its width: the photo then never crops the scene's sides. */
-  .hero-home.hero-scenes {
-    min-height: clamp(520px, calc(100svh - 72px - 56px), min(1000px, 50vw));
-    padding: 40px 0;
-  }
-
+/* From one edge of a phone's screen to the other. */
+@media (max-width: 699px) {
   .scenes {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+}
+
+@media (min-width: 1000px) {
+  .hero-home.hero-scenes {
+    padding: 12px 0;
   }
 
-  /* The title keeps to the empty left half. */
+  /* The text starts where the page's content does; the photo may go on to the screen's edge. */
+  .hero-scenes .container {
+    /* The header, the line and names under the photo, and the space around them take 196px. */
+    --photo-width: max(440px, min(47vw, 860px, calc((100svh - 196px) * 1240 / 1136)));
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--photo-width);
+    align-items: center;
+    max-width: none;
+    padding-right: max(0px, calc((100% - 1920px) / 2));
+    padding-left: max(var(--gutter), calc((100% - 1160px) / 2 + var(--gutter)));
+  }
+
   .hero-scenes h1.heading,
   :lang(hy) .hero-scenes h1.heading {
     max-width: 9.2em;
     font-size: clamp(2.8rem, 4.8vw, 4.8rem);
   }
 
-  .hero-scenes :is(.lead, .scene-captions) {
-    max-width: min(30em, 44vw);
+  .hero-scenes .lead {
+    max-width: min(30em, 40vw);
   }
 
   .hero-scenes .btn-row {
     margin-bottom: 0;
   }
 
+  /* In line with the scene's left side: the photo has some empty red before it. */
   .scene-captions {
-    margin-top: clamp(28px, 5vh, 56px);
+    padding-left: 5%;
   }
 }
 

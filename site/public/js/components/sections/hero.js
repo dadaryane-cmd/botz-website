@@ -8,7 +8,7 @@ import { buttonRow, lead } from './section.js'
 
 /**
  * Page title: the headline enters word by word. The home variant fills the first screen: with a
- * photo for each service behind it (`scenes`), or with large type alone.
+ * photo for each service beside it (`scenes`), or with large type alone.
  */
 export function renderHero(config) {
   const text = h(
@@ -36,16 +36,16 @@ export function renderHero(config) {
       h('div', { class: 'container' }, text, snapshots),
     )
   }
-  const scenes = renderScenes(config.scenes)
+  const show = renderScenes(config.scenes)
   const classes = [
     'hero hero-home',
-    scenes && 'hero-scenes',
+    show && 'hero-scenes',
     config.background && `bg-${config.background}`,
   ]
   return h(
     'section',
     { class: classes.filter(Boolean).join(' ') },
-    h('div', { class: 'container' }, text, scenes?.photos, scenes?.captions),
+    h('div', { class: 'container' }, text, show),
   )
 }
 

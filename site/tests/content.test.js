@@ -119,12 +119,12 @@ describe('content', () => {
     }
   })
 
-  it('has both shapes of every photo in the home page show, in each language', () => {
+  it('has every photo of the home page show, in each language', () => {
     const scenes = pages.home.sections.flatMap((section) => section.scenes ?? [])
     assert.ok(scenes.length > 0)
     for (const name of new Set(scenes.flatMap((scene) => Object.values(scene.image)))) {
-      for (const file of ['wide.avif', 'wide.webp', 'phone.avif', 'phone.webp']) {
-        const path = `images/hero/${name}-${file}`
+      for (const file of ['avif', 'webp']) {
+        const path = `images/hero/${name}.${file}`
         assert.ok(existsSync(publicDir + path), `missing ${path}`)
       }
     }

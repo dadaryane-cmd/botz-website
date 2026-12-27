@@ -1,6 +1,6 @@
 /**
  * The home page's picture show (the `scenes` field of the page title): one photo per service on
- * the same red set, filling the first screen. The same café stands in the same place in every
+ * the same red set. The same café stands in the same place in every
  * photo, so a change looks as if only the life around it was swapped (scenes.css).
  *
  * It changes by itself until the visitor picks a service; it waits while they point at the line or
@@ -12,10 +12,8 @@ import { prefersReducedMotion } from '../lib/animation.js'
 import { t, ui } from '../lib/i18n.js'
 
 const CHANGE_MS = 4000
-/** Below this width the photo stands under the text and has its own, squarer version. */
-const PHONE = '(max-width: 999px)'
 
-/** `{ photos, captions }`, the two parts the page title places, or null without scenes. */
+/** The photos with their lines and the service names under them, or null without scenes. */
 export function renderScenes(scenes = []) {
   if (scenes.length === 0) return null
 
@@ -51,22 +49,18 @@ export function renderScenes(scenes = []) {
   if (scenes.length > 1 && !prefersReducedMotion()) {
     stop = playScenes(photosElement, captions, () => show((shown + 1) % scenes.length))
   }
-  return { photos: photosElement, captions }
+  return h('div', { class: 'scene-show' }, photosElement, captions)
 }
 
-/** The photo in both shapes; decoration, since the caption and the button name the service. */
+/** The photo; decoration, since the caption and the button name the service. */
 function photo(scene, isFirst) {
-  const file = (shape, format) => `images/hero/${t(scene.image)}-${shape}.${format}`
-  const source = (shape, format, media) =>
-    h('source', { type: `image/${format}`, media, srcset: file(shape, format) })
+  const file = `images/hero/${t(scene.image)}`
   return h(
     'picture',
     { class: 'scene' },
-    source('phone', 'avif', PHONE),
-    source('phone', 'webp', PHONE),
-    source('wide', 'avif'),
+    h('source', { type: 'image/avif', srcset: `${file}.avif` }),
     h('img', {
-      src: file('wide', 'webp'),
+      src: `${file}.webp`,
       alt: '',
       decoding: 'async',
       // The first photo is the first thing seen; the others can come after the page's own files.

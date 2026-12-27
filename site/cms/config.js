@@ -115,8 +115,8 @@ const sectionBlocks = [
           string('href', 'The line opens'),
           text('image', 'Photo', {
             description:
-              'Name of the photo files in images/hero (name-wide and name-phone, .avif and ' +
-              '.webp). It can differ by language.',
+              'Name of the photo files in images/hero (name.avif and name.webp). It can differ ' +
+              'by language.',
           }),
         ]),
         '{label.en}',
