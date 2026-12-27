@@ -2595,7 +2595,10 @@ a.social-link:focus-visible {
  * right and the text on the empty red at the left. Narrower ones: under the text.
  */
 
+/* The bright brand red of the photos' own background, so a photo's edge never shows. */
 .hero-scenes {
+  --bg: #c42d22;
+  --muted: #ffe9e6;
   isolation: isolate;
   overflow: hidden;
 }
@@ -2681,14 +2684,14 @@ a.social-link:focus-visible {
     margin-bottom: 0;
   }
 
-  /* The photo, from edge to edge on phones, fades into the red around it on every side. */
+  /* The photo's edges fade, so that compression never leaves a line where it meets the red. */
   .scenes {
     max-width: 680px;
     margin: -8px auto 0;
     aspect-ratio: 900 / 944;
     mask:
-      linear-gradient(transparent, #000 20%, #000 82%, transparent),
-      linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+      linear-gradient(transparent, #000 8%, #000 92%, transparent),
+      linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
     mask-composite: intersect;
   }
 }
