@@ -509,16 +509,12 @@ const siteEntry = {
     string('phoneE164', 'Phone (international, no spaces)', { pattern: '^\\+[0-9]{8,15}$' }),
     string('whatsapp', 'WhatsApp number (digits only)', { pattern: '^[0-9]{8,15}$' }),
     string('email', 'Public email'),
-    string('web3formsKey', 'Inquiry form: Web3Forms access key', {
+    string('formsparkFormId', 'Inquiry form: Formspark form id', {
       description:
-        'Inquiries are emailed through Web3Forms to the inbox this key belongs to (web3forms.com, ' +
-        'signed in as botz.marketingagency@gmail.com). The key is public by design.',
-      pattern: '^[0-9a-f-]{36}$',
-    }),
-    string('formEmail', 'Inquiry form backup sends to', {
-      description:
-        'Used by FormSubmit when Web3Forms does not answer. Changing it needs a new FormSubmit ' +
-        'activation (see site/README.md).',
+        'Inquiries are emailed through Formspark to the inbox set in that form ' +
+        '(dashboard.formspark.io). The id is the end of the form’s address, ' +
+        'https://submit-form.com/…, and is public by design.',
+      pattern: { regex: '^[A-Za-z0-9_-]+$', message: 'Only the id, not the whole address.' },
     }),
     text('location', 'City'),
     text('streetAddress', 'Street address (optional)', {

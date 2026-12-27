@@ -1,7 +1,7 @@
 /**
  * The free audit request: a name, a phone or WhatsApp number and the page to look at, nothing
- * more, so it takes half a minute. Sent like an inquiry (Web3Forms, with FormSubmit as the
- * backup: js/services/send-inquiry.js); the rules are in js/forms/audit.js.
+ * more, so it takes half a minute. Sent like an inquiry
+ * (js/services/send-inquiry.js); the rules are in js/forms/audit.js.
  */
 import { site } from '../content/index.js'
 import { auditEmail, pageLink, validateAudit } from '../forms/audit.js'
@@ -193,7 +193,7 @@ function fallbackLinks(values) {
       'a',
       {
         class: 'btn btn-secondary btn-small',
-        href: mailtoHref(site.formEmail, `Free audit: ${values.name}`, text),
+        href: mailtoHref(site.email, `Free audit: ${values.name}`, text),
       },
       ui('contact', 'email'),
     ),

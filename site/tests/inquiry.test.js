@@ -8,9 +8,8 @@ import {
   suggestedContact,
   validateInquiry,
 } from '../public/js/forms/inquiry.js'
-import { formSubmitBody } from '../public/js/services/formsubmit.js'
-import { firstToSucceed } from '../public/js/services/send-inquiry.js'
-import { web3FormsBody } from '../public/js/services/web3forms.js'
+import { formsparkBody } from '../public/js/services/formspark.js'
+import { sendInquiry } from '../public/js/services/send-inquiry.js'
 
 const valid = {
   name: 'Ani',
@@ -116,76 +115,28 @@ describe('inquiryEmail', () => {
   })
 })
 
-describe('delivery formats', () => {
+describe('formsparkBody', () => {
   const email = { subject: 'New inquiry', replyTo: 'ani@example.com', fields: { Name: 'Ani' } }
 
-  it('Web3Forms: access key, subject, sender name and reply-to, then the table', () => {
-    assert.deepEqual(web3FormsBody('key-1', email), {
-      access_key: 'key-1',
-      subject: 'New inquiry',
-      from_name: 'BOTZ website',
-      replyto: 'ani@example.com',
+  it('sets up the email (subject, sender name, reply-to), then the rows', () => {
+    assert.deepEqual(formsparkBody(email), {
+      _email: { subject: 'New inquiry', from: 'BOTZ website', replyto: 'ani@example.com' },
       Name: 'Ani',
     })
-    assert.equal('replyto' in web3FormsBody('key-1', { ...email, replyTo: null }), false)
   })
 
-  it('FormSubmit: underscore settings, then the table', () => {
-    assert.deepEqual(formSubmitBody(email), {
-      _subject: 'New inquiry',
-      _template: 'table',
-      _captcha: 'false',
-      _replyto: 'ani@example.com',
+  it('leaves out reply-to and empty rows, so a dash is never taken as an email address', () => {
+    const fields = { Name: 'Ani', Email: '—', Phone: '091 123456', Message: '—' }
+    assert.deepEqual(formsparkBody({ ...email, replyTo: null, fields }), {
+      _email: { subject: 'New inquiry', from: 'BOTZ website' },
       Name: 'Ani',
+      Phone: '091 123456',
     })
-    assert.equal('_replyto' in formSubmitBody({ ...email, replyTo: null }), false)
   })
 })
 
-describe('firstToSucceed', () => {
-  const quietly = async (run) => {
-    const warn = console.warn
-    console.warn = () => {}
-    try {
-      return await run()
-    } finally {
-      console.warn = warn
-    }
-  }
-  const failing = (message) => async () => {
-    throw new Error(message)
-  }
-
-  it('uses the first service that delivers and does not try the rest', async () => {
-    const tried = []
-    const delivered = await firstToSucceed([
-      ['A', async () => tried.push('A')],
-      ['B', async () => tried.push('B')],
-    ])
-    assert.equal(delivered, 'A')
-    assert.deepEqual(tried, ['A'])
-  })
-
-  it('falls back to the next service when one fails', async () => {
-    const delivered = await quietly(() =>
-      firstToSucceed([
-        ['A', failing('down')],
-        ['B', async () => {}],
-      ]),
-    )
-    assert.equal(delivered, 'B')
-  })
-
-  it("throws the last service's reason when none delivers, or when none is set up", async () => {
-    await assert.rejects(
-      quietly(() =>
-        firstToSucceed([
-          ['A', failing('down')],
-          ['B', failing('needs activation')],
-        ]),
-      ),
-      /needs activation/,
-    )
-    await assert.rejects(firstToSucceed([]), /No delivery service/)
+describe('sendInquiry', () => {
+  it('fails when no form is set up, so the visitor is offered email and WhatsApp', async () => {
+    await assert.rejects(sendInquiry({}, {}), /No delivery service/)
   })
 })

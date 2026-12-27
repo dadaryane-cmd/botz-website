@@ -41,7 +41,7 @@ site/
 │   │   │                       animation (spring / tween) and scroll reveals
 │   │   ├── pricing/            price engine, package finder scoring, selection state
 │   │   ├── forms/              inquiry validation and email payload
-│   │   ├── services/           inquiry delivery (Web3Forms, FormSubmit backup), analytics
+│   │   ├── services/           inquiry delivery (Formspark), analytics
 │   │   └── components/
 │   │       ├── layout/         header, footer, mobile bar
 │   │       ├── sections/       one render function per section type + index.js registry
@@ -99,14 +99,13 @@ saves can never drop data. Empty editor fields arrive as `""`; the loader turns 
 ## Contact form
 
 Messages are emailed to botz.marketingagency@gmail.com through
-[Web3Forms](https://web3forms.com): `web3formsKey` in `content/site.json` is the access key of
-that inbox (free up to 250 messages a month). If Web3Forms does not answer within 15 seconds or
-refuses, the form tries [FormSubmit](https://formsubmit.co) with `formEmail` instead
-(`js/services/send-inquiry.js`). If both fail, the visitor is offered email or WhatsApp with the
-same text.
+[Formspark](https://formspark.io) (Belgium; messages are stored in Ireland and Germany):
+`formsparkFormId` in `content/site.json` is the id of the form, whose settings name the inbox. If
+Formspark does not answer within 15 seconds or refuses (`js/services/send-inquiry.js`), the visitor
+is offered email or WhatsApp with the same text.
 
-**FormSubmit setup:** the first message to a new `formEmail` makes FormSubmit email an
-**Activate Form** link to that address; until it is clicked, FormSubmit refuses to send.
+The free plan holds 250 messages in total, not per month; after that Formspark refuses new ones
+until a bundle is bought. Messages stay in its dashboard until someone deletes them.
 
 ## Content notes
 

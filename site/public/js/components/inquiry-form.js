@@ -1,6 +1,6 @@
 /**
  * Inquiry form. Validates in the browser, attaches the visitor's estimate and emails
- * everything to the agency (Web3Forms, with FormSubmit as the backup: js/services/send-inquiry.js).
+ * everything to the agency (js/services/send-inquiry.js).
  */
 import { INQUIRY_SERVICES } from '../config.js'
 import { catalog, people, site } from '../content/index.js'
@@ -333,7 +333,7 @@ function fallbackLinks(values) {
       'a',
       {
         class: 'btn btn-secondary btn-small',
-        href: mailtoHref(site.formEmail, `Inquiry: ${values.name}`, text),
+        href: mailtoHref(site.email, `Inquiry: ${values.name}`, text),
       },
       ui('contact', 'email'),
     ),

@@ -1,7 +1,7 @@
 /**
  * "Send me this estimate", under the live estimate: the visitor leaves a phone or WhatsApp
- * number and the team gets the estimate with it, sent like an inquiry (Web3Forms, with
- * FormSubmit as the backup: js/services/send-inquiry.js). The rules are in
+ * number and the team gets the estimate with it, sent like an inquiry
+ * (js/services/send-inquiry.js). The rules are in
  * js/forms/estimate-request.js. The pricing tool redraws the panel on every change, so the
  * typed number and the sent state are kept here, outside it.
  */
