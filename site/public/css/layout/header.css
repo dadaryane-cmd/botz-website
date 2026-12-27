@@ -159,9 +159,12 @@
 .nav-links > li > a,
 .nav-group-toggle,
 .header-tools > .btn {
-  /* Lower than elsewhere: the top of the screen is close. */
-  --jump: 1.4;
   white-space: nowrap;
+}
+
+/* The button's dot jumps lower than elsewhere: the top of the screen is close. */
+.header-tools > .btn {
+  --jump: 1.4;
 }
 
 .nav ul a:hover {
