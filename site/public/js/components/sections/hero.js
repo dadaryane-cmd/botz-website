@@ -20,13 +20,18 @@ export function renderHero(config) {
   )
 
   if (config.variant !== 'home') {
-    // "compact": a smaller title, so the content (e.g. the contact form) starts near the top.
-    const classes = config.variant === 'compact' ? 'hero hero-compact' : 'hero'
-    // With snapshots (About): the story beside the founders' photos (hero.css `.hero-story`).
     const snapshots = renderSnapshots(config.snapshots)
+    const classes = [
+      'hero',
+      // A smaller title, so the content (e.g. the contact form) starts near the top.
+      config.variant === 'compact' && 'hero-compact',
+      // The story beside the founders' photos (About, hero.css).
+      snapshots && 'hero-story',
+      config.background && `bg-${config.background}`,
+    ]
     return h(
       'section',
-      { class: snapshots ? `${classes} hero-story` : classes },
+      { class: classes.filter(Boolean).join(' ') },
       h('div', { class: 'container' }, text, snapshots),
     )
   }

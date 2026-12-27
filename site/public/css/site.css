@@ -2440,6 +2440,11 @@ a.social-link:focus-visible {
   padding-top: clamp(16px, 3vw, 40px);
 }
 
+/* On a red page title (About) the content starts a new band, with a section's full space. */
+.hero.bg-brand:not(.hero-home) + .section {
+  padding-top: clamp(40px, 6vw, 80px);
+}
+
 /* ---- home: the first screen, type alone ---- */
 
 /*
@@ -2485,6 +2490,15 @@ a.social-link:focus-visible {
   vertical-align: -0.008em;
 }
 
+/* On red the logo is white in both themes (header.css shows one per theme). */
+.bg-brand .inline-logo .logo-light {
+  display: none;
+}
+
+.bg-brand .inline-logo .logo-dark {
+  display: inline;
+}
+
 /*
  * Letters after the logo stand on the same line as the capital before them, and are as tall as
  * the logo's "otz": 77% of the B, so 0.77 × 0.711em ≈ 0.55em. font-size-adjust sets the
@@ -2527,25 +2541,18 @@ a.social-link:focus-visible {
 
 /*
  * Founders' photos as instant photos (js/components/snapshots.js): white frames with a wide
- * bottom edge for the caption, laid side by side on a red panel at a slant, so every caption
- * shows whole.
- * The square and the paper keep their colours in both themes: they are a picture, not the page.
+ * bottom edge for the caption, laid side by side at a slant straight on the page title's red band,
+ * so every caption shows whole.
+ * The paper keeps its colours in both themes: it is a picture, not the page.
  */
 
 .snapshots {
-  --snapshot-red: #931c16;
   --snapshot-paper: #f7f4ef;
   display: grid;
   place-items: center;
   width: 100%;
   max-width: 520px;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 8px;
-  /* Lighter in the middle, darker at the edges, with fine diagonal lines like printed card. */
-  background:
-    repeating-linear-gradient(135deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 9px),
-    radial-gradient(circle at 50% 42%, #b3261d, var(--snapshot-red) 55%, #6e130f);
+  aspect-ratio: 3 / 2;
 }
 
 /*
@@ -2612,7 +2619,7 @@ a.social-link:focus-visible {
 
 .snapshot-caption {
   padding: 0.7em 0 1em;
-  color: var(--snapshot-red);
+  color: var(--brand-red);
   font-family: var(--font-body);
   /* Never under 13px: a phone's narrow photos still carry readable captions. */
   font-size: clamp(0.8125rem, 2.6vw, 0.92rem);

@@ -19,6 +19,7 @@
   "sections": [
     {
       "type": "hero",
+      "background": "brand",
       "heading": {
         "hy": "Մենք *{logo} թիմն ենք։*",
         "en": "We are *{logo} Team.*",

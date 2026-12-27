@@ -93,6 +93,11 @@
   padding-top: clamp(16px, 3vw, 40px);
 }
 
+/* On a red page title (About) the content starts a new band, with a section's full space. */
+.hero.bg-brand:not(.hero-home) + .section {
+  padding-top: clamp(40px, 6vw, 80px);
+}
+
 /* ---- home: the first screen, type alone ---- */
 
 /*
@@ -136,6 +141,15 @@
   height: 0.79em;
   width: auto;
   vertical-align: -0.008em;
+}
+
+/* On red the logo is white in both themes (header.css shows one per theme). */
+.bg-brand .inline-logo .logo-light {
+  display: none;
+}
+
+.bg-brand .inline-logo .logo-dark {
+  display: inline;
 }
 
 /*

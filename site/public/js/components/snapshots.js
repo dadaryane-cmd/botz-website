@@ -1,5 +1,5 @@
 /**
- * Founders' photos as instant photos (Polaroids) on a red square, beside a page's story (the
+ * Founders' photos as instant photos (Polaroids), beside a page's story (the
  * `snapshots` field of a page title): white frames laid down at a slant, each captioned with the
  * person's name and role, each opening the person's page (snapshots.css).
  */
