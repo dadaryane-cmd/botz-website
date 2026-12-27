@@ -1,7 +1,7 @@
 /**
  * The home page's picture show (the `scenes` field of the page title): one photo per service on
- * the same red set, filling the first screen. The price tag stands in the same place in every
- * photo, so a change looks as if only the food under it was swapped (scenes.css).
+ * the same red set, filling the first screen. The same café stands in the same place in every
+ * photo, so a change looks as if only the life around it was swapped (scenes.css).
  *
  * It changes by itself until the visitor picks a service; it waits while they point at the line or
  * the service names, while it is off the screen or in a hidden tab, and never starts with reduced

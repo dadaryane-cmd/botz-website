@@ -2591,8 +2591,8 @@ a.social-link:focus-visible {
 
 /*
  * The home page's picture show (js/components/scenes.js): one photo per service, all on the same
- * red set, faded one over the other. Wide screens: behind the whole first screen, the food at the
- * right and the text on the empty red at the left. Narrower ones: under the text.
+ * red set, faded one over the other. Wide screens: behind the whole first screen, the café at the
+ * right and all text on the empty red at the left. Narrower ones: under the text.
  */
 
 /* The photos' own background is the same brand red (--brand-red), so their edges never show. */
@@ -2682,23 +2682,25 @@ a.social-link:focus-visible {
     margin-bottom: 0;
   }
 
-  /* The photo's edges fade, so that compression never leaves a line where it meets the red. */
+  /* From one edge of a phone's screen to the other. */
   .scenes {
     max-width: 680px;
-    margin: -8px auto 0;
-    aspect-ratio: 900 / 944;
-    mask:
-      linear-gradient(transparent, #000 8%, #000 92%, transparent),
-      linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-    mask-composite: intersect;
+    margin: 0 calc(-1 * var(--gutter)) 8px;
+    aspect-ratio: 1080 / 1006;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 999px) {
+  .scenes {
+    margin-inline: auto;
   }
 }
 
 @media (min-width: 1000px) {
-  /* Never taller than about half its width: the photo then never crops the food's side. */
+  /* Never taller than half its width: the photo then never crops the scene's sides. */
   .hero-home.hero-scenes {
-    min-height: clamp(520px, calc(100svh - 72px - 56px), min(1000px, 52vw));
-    padding: 48px 0;
+    min-height: clamp(520px, calc(100svh - 72px - 56px), min(1000px, 50vw));
+    padding: 40px 0;
   }
 
   .scenes {
@@ -2707,26 +2709,23 @@ a.social-link:focus-visible {
     z-index: -1;
   }
 
-  .scene img {
-    object-position: 50% 40%;
-  }
-
   /* The title keeps to the empty left half. */
   .hero-scenes h1.heading,
   :lang(hy) .hero-scenes h1.heading {
     max-width: 9.2em;
-    font-size: clamp(3rem, 5vw, 4.8rem);
+    font-size: clamp(2.8rem, 4.8vw, 4.8rem);
   }
 
-  .hero-scenes .lead {
-    max-width: 30em;
+  .hero-scenes :is(.lead, .scene-captions) {
+    max-width: min(30em, 44vw);
+  }
+
+  .hero-scenes .btn-row {
+    margin-bottom: 0;
   }
 
   .scene-captions {
-    position: absolute;
-    left: 60%;
-    right: var(--gutter);
-    bottom: 12px;
+    margin-top: clamp(28px, 5vh, 56px);
   }
 }
 

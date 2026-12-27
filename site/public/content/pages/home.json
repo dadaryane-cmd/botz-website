@@ -53,15 +53,15 @@
             "ru": "Соцсети"
           },
           "caption": {
-            "hy": "Ներսում լիքը բան կա։ Ցույց տանք։",
-            "en": "There’s a lot inside. Let’s show it.",
-            "ru": "Внутри много всего. Покажем?"
+            "hy": "Ուզում ենք՝ ձեզ մոտ էլ հերթ լինի։",
+            "en": "We’d love to see a queue at your door too.",
+            "ru": "Хотим, чтобы и к вам стояла очередь."
           },
           "href": "smm.html",
           "image": {
-            "hy": "smm",
-            "en": "smm",
-            "ru": "smm"
+            "hy": "cafe-smm",
+            "en": "cafe-smm",
+            "ru": "cafe-smm"
           }
         },
         {
@@ -71,15 +71,15 @@
             "ru": "Google"
           },
           "caption": {
-            "hy": "Լավ պանիրն էլ պետք է գտնեն։",
-            "en": "Good cheese still has to be found.",
-            "ru": "Хороший сыр тоже должны найти."
+            "hy": "Որ փնտրողը հենց ձեզ գտնի։",
+            "en": "So people who search find you.",
+            "ru": "Чтобы искали — и находили именно вас."
           },
           "href": "seo.html",
           "image": {
-            "hy": "seo",
-            "en": "seo",
-            "ru": "seo"
+            "hy": "cafe-seo",
+            "en": "cafe-seo",
+            "ru": "cafe-seo"
           }
         },
         {
@@ -89,15 +89,15 @@
             "ru": "Сайты"
           },
           "caption": {
-            "hy": "Սիրուն բանկան էլ է վաճառում։",
-            "en": "A pretty jar sells too.",
-            "ru": "Красивая банка тоже продаёт."
+            "hy": "Դուռը բաց է նույնիսկ գիշերը։",
+            "en": "A door that stays open, even at night.",
+            "ru": "Дверь открыта даже ночью."
           },
           "href": "website.html",
           "image": {
-            "hy": "website-hy",
-            "en": "website-en",
-            "ru": "website-ru"
+            "hy": "cafe-website",
+            "en": "cafe-website",
+            "ru": "cafe-website"
           }
         },
         {
@@ -107,15 +107,15 @@
             "ru": "Всё вместе"
           },
           "caption": {
-            "hy": "Ամեն ինչ մի լավաշի մեջ։",
-            "en": "Everything in one lavash.",
-            "ru": "Всё в одном лаваше."
+            "hy": "Երբ մի հարկն արդեն քիչ է։",
+            "en": "For when one floor is no longer enough.",
+            "ru": "Когда одного этажа уже мало."
           },
           "href": "pricing.html?cat=bundle#pricing",
           "image": {
-            "hy": "bundle",
-            "en": "bundle",
-            "ru": "bundle"
+            "hy": "cafe-bundle",
+            "en": "cafe-bundle",
+            "ru": "cafe-bundle"
           }
         }
       ],

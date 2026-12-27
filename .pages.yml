@@ -60,7 +60,7 @@ components:
               - name: image
                 label: Photo
                 component: line
-                description: Name of the photo files in images/hero (name-wide and name-phone, .avif and .webp). The tag in the photo can differ by language.
+                description: Name of the photo files in images/hero (name-wide and name-phone, .avif and .webp). It can differ by language.
             list:
               collapsible:
                 collapsed: true

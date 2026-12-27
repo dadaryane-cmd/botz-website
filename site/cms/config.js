@@ -116,7 +116,7 @@ const sectionBlocks = [
           text('image', 'Photo', {
             description:
               'Name of the photo files in images/hero (name-wide and name-phone, .avif and ' +
-              '.webp). The tag in the photo can differ by language.',
+              '.webp). It can differ by language.',
           }),
         ]),
         '{label.en}',
