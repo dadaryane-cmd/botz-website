@@ -4,10 +4,8 @@
  * right and the text on the empty red at the left. Narrower ones: under the text.
  */
 
-/* The bright brand red of the photos' own background, so a photo's edge never shows. */
+/* The photos' own background is the same brand red (--brand-red), so their edges never show. */
 .hero-scenes {
-  --bg: #c42d22;
-  --muted: #ffe9e6;
   isolation: isolate;
   overflow: hidden;
 }
