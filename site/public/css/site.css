@@ -420,7 +420,7 @@ p {
 }
 
 h1.heading {
-  font-size: clamp(2.1rem, 6vw, 4.4rem);
+  font-size: clamp(2.1rem, 5vw, 4rem);
   max-width: 18ch;
 }
 
@@ -713,7 +713,7 @@ h1.heading {
   --curve: 12px;
   min-height: 40px;
   padding: 8px 16px;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .btn-row {
@@ -963,7 +963,7 @@ h1.heading {
 
 .field label {
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
 }
 
 .field input,
@@ -998,7 +998,7 @@ h1.heading {
 
 .field-error {
   color: var(--error);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -1009,7 +1009,7 @@ h1.heading {
 .hint {
   margin: -4px 0 0;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 
 .honeypot {
@@ -1622,7 +1622,7 @@ h1.heading {
     justify-content: space-between;
     padding: 14px 4px;
     border-radius: 0;
-    font-size: 1.2rem;
+    font-size: 1.25rem;
   }
 
   .nav ul a:hover {
@@ -1652,7 +1652,7 @@ h1.heading {
   .nav-group-label {
     display: block;
     padding: 12px 12px 4px;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -1682,7 +1682,7 @@ h1.heading {
   .nav .nav-submenu a {
     min-height: 44px;
     padding: 8px 4px 8px 20px;
-    font-size: 1.05rem;
+    font-size: 1.125rem;
     white-space: normal;
   }
 
@@ -1926,7 +1926,7 @@ h1.heading {
   border-radius: 8px;
   background: var(--surface);
   color: var(--text);
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   white-space: nowrap;
   box-shadow: 0 6px 16px rgb(0 0 0 / 0.16);
@@ -2340,7 +2340,7 @@ a.social-link:focus-visible {
   gap: 8px 24px;
   padding-top: 20px;
   border-top: 1px solid var(--border);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
@@ -2428,25 +2428,36 @@ a.social-link:focus-visible {
 
 /* Hero section. The home variant fills the first screen with large type alone. */
 
+/*
+ * A page's title takes a little over half of a laptop's first screen, so the next section shows
+ * below it and the page plainly goes on.
+ */
 .hero {
   position: relative;
-  padding: clamp(56px, 10vw, 128px) 0 clamp(40px, 6vw, 72px);
+  padding: clamp(48px, 7vw, 96px) 0 clamp(32px, 4.5vw, 56px);
 }
 
-/* Page titles in the heading font, heavier (Black) and larger than other headings. */
+/*
+ * Page titles in the heading font, heavier (Black) and larger than other headings, but never
+ * larger than the home page's title (scenes.css): 64px from a 1280px screen up.
+ */
 .hero h1.heading {
   /* Narrow enough that a long title wraps into a block ("Digital Marketing / Agency"). */
   max-width: 16ch;
   font-family: var(--font-display);
   /* On the narrowest phones a little smaller, so the longest words fit on the screen. */
-  font-size: clamp(min(2.9rem, 11.5vw), 8vw, 6.5rem);
+  font-size: clamp(min(2.9rem, 11.5vw), 5vw, 4rem);
   font-weight: 800;
   line-height: var(--title-leading);
 }
 
-/* Armenian titles' longest words ("ծառայություններ") are 8.45 times the font size wide. */
+/*
+ * Armenian titles' longest words ("ծառայություններ") are 8.45 times the font size wide: the
+ * title is a little wider than that, so they are never broken in the middle.
+ */
 :lang(hy) .hero h1.heading {
-  font-size: clamp(min(2.9rem, 9.6vw), 8vw, 6.5rem);
+  max-width: 9em;
+  font-size: clamp(min(2.9rem, 9.6vw), 5vw, 4rem);
 }
 
 /* Compact title (Contact page): less space and a smaller size, so the form starts near the top. */
@@ -2455,7 +2466,7 @@ a.social-link:focus-visible {
 }
 
 .hero-compact h1.heading {
-  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+  font-size: clamp(2.4rem, 5vw, 4rem);
 }
 
 /*
@@ -2602,7 +2613,7 @@ a.social-link:focus-visible {
   display: grid;
   gap: 8px;
   margin-top: clamp(24px, 4vh, 40px);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 500;
 }
 
@@ -2612,6 +2623,14 @@ a.social-link:focus-visible {
  * edge: a strip of it, empty above its words, looked like a page that had not loaded.
  */
 @media (max-width: 759px) {
+  /*
+   * The title's buttons fill the row: side by side when both fit, else one above the other at
+   * full width. Before, some pages stacked them at two unequal widths.
+   */
+  :is(.hero, .profile) .btn-row .btn {
+    flex: 1 1 auto;
+  }
+
   .hero-home {
     min-height: calc(100svh - 57px);
     padding: 32px 0 calc(32px + 68px);
@@ -2659,7 +2678,7 @@ a.social-link:focus-visible {
 .scene-line {
   grid-area: 1 / 1;
   align-self: end;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.3;
   text-decoration: none;
@@ -2748,7 +2767,8 @@ a.social-link:focus-visible {
   .hero-scenes h1.heading,
   :lang(hy) .hero-scenes h1.heading {
     max-width: 9.2em;
-    font-size: clamp(2.8rem, 4.8vw, 4.8rem);
+    /* As large as other page titles (hero.css) up to 1280px, and larger on wider screens. */
+    font-size: clamp(2.8rem, 5vw, 5rem);
   }
 
   .hero-scenes .lead {
@@ -3261,16 +3281,18 @@ a.social-link:focus-visible {
 
 .advantage h3 {
   margin-bottom: 8px;
-  font-size: 1.15rem;
+  font-size: 1.125rem;
 }
 
 .advantage p {
   margin: 0;
 }
 
+/* Centred, like the section's title above it, so the eye has one line to follow. */
 .service-packages-title {
   margin: clamp(40px, 6vw, 64px) 0 16px;
   font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  text-align: center;
 }
 
 .service-packages {
@@ -3306,7 +3328,7 @@ a.social-link:focus-visible {
   margin: auto 0 0;
   padding-top: 8px;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.875rem;
 }
 
 .service-package-price strong {
@@ -3344,6 +3366,7 @@ a.social-link:focus-visible {
 
 .service-packages-compare {
   margin: 20px 0 0;
+  text-align: center;
 }
 
 /* ---- components/work.css ---- */
@@ -3471,10 +3494,11 @@ a.social-link:focus-visible {
   color: var(--accent-text);
 }
 
-/* "Meet the heroes" under the compact cards (home page). */
+/* "Meet the heroes" under the compact cards (home page), centred like the title above them. */
 .founders-link {
-  display: inline-block;
-  margin-top: 24px;
+  display: block;
+  width: fit-content;
+  margin: 24px auto 0;
 }
 
 /* The link sits at the bottom, so both cards end level. */
@@ -3541,13 +3565,17 @@ a.social-link:focus-visible {
   max-width: 720px;
 }
 
-/* The page title, set heavy and large like other page titles (hero.css). */
-.profile-name {
+/*
+ * The page title, set heavy and as large as other page titles (hero.css). It starts at the left,
+ * in line with the role and story under it, not centred like titles that stand alone.
+ */
+.profile h1.profile-name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-size: clamp(min(2.9rem, 11.5vw), 5vw, 4rem);
   font-weight: 800;
   line-height: var(--title-leading);
+  text-align: start;
 }
 
 /*
@@ -3556,7 +3584,7 @@ a.social-link:focus-visible {
  */
 .profile-role {
   margin: 12px 0 24px;
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   font-weight: 600;
   color: var(--accent-text);
 }
@@ -3584,7 +3612,7 @@ a.social-link:focus-visible {
 }
 
 .profile .btn-row {
-  margin-top: 32px;
+  margin: 0 0 8px;
 }
 
 /* Phones: the photo above the name. */
@@ -3729,10 +3757,6 @@ a.social-link:focus-visible {
   text-align: center;
 }
 
-.faq-intro .heading {
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-}
-
 .faq-help {
   margin: 0;
   color: var(--muted);
@@ -3762,7 +3786,7 @@ a.social-link:focus-visible {
   position: relative;
   padding: 20px 40px 20px 0;
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   cursor: pointer;
   list-style: none;
   transition: color 0.15s var(--ease-out);
@@ -4001,7 +4025,7 @@ a.social-link:focus-visible {
 
 .package-includes .check-list {
   margin-bottom: 8px;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   /* Long Armenian words ("հաղորդագրություններին") wrap inside the card instead of past it. */
   overflow-wrap: anywhere;
 }
@@ -4025,7 +4049,7 @@ a.social-link:focus-visible {
   position: relative;
   margin: -14px 0 -6px;
   padding-block: 14px;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--accent-text);
   cursor: pointer;
@@ -4035,7 +4059,7 @@ a.social-link:focus-visible {
 .package-more.is-whole summary {
   margin: 0 0 -4px;
   padding-block: 12px;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .package-more.is-whole .check-list {
@@ -4146,7 +4170,7 @@ a.social-link:focus-visible {
 }
 
 .price small {
-  font: 500 0.85rem var(--font-body);
+  font: 500 0.875rem var(--font-body);
   color: var(--muted);
 }
 
@@ -4273,7 +4297,7 @@ a.social-link:focus-visible {
 
 .estimate-row dd {
   margin: 0;
-  font: 600 0.95rem var(--font-mono);
+  font: 600 1rem var(--font-mono);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -4284,7 +4308,7 @@ a.social-link:focus-visible {
 
 .estimate-row.total {
   border-bottom: 0;
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   font-weight: 800;
 }
 
@@ -4334,7 +4358,7 @@ a.social-link:focus-visible {
   flex: 1 1 0;
   min-width: 0;
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.3;
 }
 
@@ -4346,7 +4370,7 @@ a.social-link:focus-visible {
 
 /* "+ 39 000 ֏ one-time": the extras paid once, a line under the monthly price. */
 .estimate-bar-text .estimate-bar-extra {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   opacity: 0.8;
 }
 
@@ -4371,11 +4395,11 @@ a.social-link:focus-visible {
   }
 
   .estimate-bar-text {
-    font-size: 0.85rem;
+    font-size: 0.875rem;
   }
 
   .estimate-bar-text .estimate-bar-extra {
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
   }
 
   /* A long label ("Запросить предложение") takes two lines rather than crowd the price out. */
@@ -4510,7 +4534,7 @@ a.social-link:focus-visible {
 
 .preview-group h3 {
   margin-bottom: 4px;
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   color: var(--accent-text);
 }
 
@@ -4560,7 +4584,7 @@ a.social-link:focus-visible {
 
 .preview-price {
   margin-left: auto;
-  font: 600 1.15rem var(--font-mono);
+  font: 600 1.125rem var(--font-mono);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -4573,7 +4597,7 @@ a.social-link:focus-visible {
 
 .preview-was {
   margin-right: 8px;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--muted);
 }
@@ -4832,13 +4856,13 @@ a.social-link:focus-visible {
 }
 
 .quick-contact strong {
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   line-height: 1.2;
 }
 
 .quick-contact-detail {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   overflow-wrap: anywhere;
 }
 
@@ -4889,7 +4913,7 @@ a.social-link:focus-visible {
 
   .quick-contact strong {
     max-width: 100%;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     overflow-wrap: anywhere;
   }
 
@@ -5000,7 +5024,7 @@ a.social-link:focus-visible {
 
 .contact-value strong,
 .contact-value a {
-  font-size: 1.05rem;
+  font-size: 1.125rem;
   font-weight: 700;
   overflow-wrap: anywhere;
 }
@@ -5159,7 +5183,7 @@ a.social-link:focus-visible {
 
 .post-card-title {
   margin-bottom: 0.5em;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   line-height: 1.25;
 }
 
@@ -5211,12 +5235,12 @@ a.social-link:focus-visible {
 
   .post-list.is-selection .post-meta {
     margin-bottom: 6px;
-    font-size: 0.8rem;
+    font-size: 0.8125rem;
   }
 
   .post-list.is-selection .post-card-title {
     margin: 0;
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
 }
 
@@ -5288,7 +5312,7 @@ a.social-link:focus-visible {
 .article-body h3,
 .article-body h4 {
   margin: 1.5em 0 0.5em;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
 }
 
 .article-body ul,

@@ -1,6 +1,6 @@
 /**
  * The top of a founder's own page (section type "profile"): the photo, the name as the page
- * title, the role, the full story (Markdown; else the short bio) and the buttons. The
+ * title, the role, the buttons and the full story (Markdown; else the short bio). The
  * person comes from content/people.json, so the About page and this page never disagree.
  */
 import { people } from '../../content/index.js'
@@ -26,11 +26,12 @@ export function renderProfile(config) {
         { class: 'profile-text' },
         h('h1', { class: 'heading profile-name' }, t(person.name)),
         h('p', { class: 'profile-role' }, t(person.role)),
+        // The buttons before the long story, so they are on the first screen.
+        buttonRow(config.buttons),
         // The full story when there is one; else the short bio from the About page.
         hasText(person.about)
           ? h('div', { class: 'profile-about' }, renderMarkdown(t(person.about)))
           : lead(person.bio),
-        buttonRow(config.buttons),
       ),
     ),
   )

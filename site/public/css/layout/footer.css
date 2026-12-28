@@ -204,7 +204,7 @@ a.social-link:focus-visible {
   gap: 8px 24px;
   padding-top: 20px;
   border-top: 1px solid var(--border);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 

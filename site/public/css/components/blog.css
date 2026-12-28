@@ -90,7 +90,7 @@
 
 .post-card-title {
   margin-bottom: 0.5em;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   line-height: 1.25;
 }
 
@@ -142,12 +142,12 @@
 
   .post-list.is-selection .post-meta {
     margin-bottom: 6px;
-    font-size: 0.8rem;
+    font-size: 0.8125rem;
   }
 
   .post-list.is-selection .post-card-title {
     margin: 0;
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
 }
 
@@ -219,7 +219,7 @@
 .article-body h3,
 .article-body h4 {
   margin: 1.5em 0 0.5em;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
 }
 
 .article-body ul,

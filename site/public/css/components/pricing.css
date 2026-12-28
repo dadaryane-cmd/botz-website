@@ -143,7 +143,7 @@
 
 .package-includes .check-list {
   margin-bottom: 8px;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   /* Long Armenian words ("հաղորդագրություններին") wrap inside the card instead of past it. */
   overflow-wrap: anywhere;
 }
@@ -167,7 +167,7 @@
   position: relative;
   margin: -14px 0 -6px;
   padding-block: 14px;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--accent-text);
   cursor: pointer;
@@ -177,7 +177,7 @@
 .package-more.is-whole summary {
   margin: 0 0 -4px;
   padding-block: 12px;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .package-more.is-whole .check-list {
@@ -288,7 +288,7 @@
 }
 
 .price small {
-  font: 500 0.85rem var(--font-body);
+  font: 500 0.875rem var(--font-body);
   color: var(--muted);
 }
 
@@ -415,7 +415,7 @@
 
 .estimate-row dd {
   margin: 0;
-  font: 600 0.95rem var(--font-mono);
+  font: 600 1rem var(--font-mono);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -426,7 +426,7 @@
 
 .estimate-row.total {
   border-bottom: 0;
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   font-weight: 800;
 }
 
@@ -476,7 +476,7 @@
   flex: 1 1 0;
   min-width: 0;
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.3;
 }
 
@@ -488,7 +488,7 @@
 
 /* "+ 39 000 ֏ one-time": the extras paid once, a line under the monthly price. */
 .estimate-bar-text .estimate-bar-extra {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   opacity: 0.8;
 }
 
@@ -513,11 +513,11 @@
   }
 
   .estimate-bar-text {
-    font-size: 0.85rem;
+    font-size: 0.875rem;
   }
 
   .estimate-bar-text .estimate-bar-extra {
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
   }
 
   /* A long label ("Запросить предложение") takes two lines rather than crowd the price out. */

@@ -55,9 +55,9 @@
       "id": "about-website",
       "background": "surface",
       "title": {
-        "hy": "Վեբ կայքերի պատրաստում",
-        "en": "Website development",
-        "ru": "Создание сайтов"
+        "hy": "Ինչպես ենք պատրաստում ձեր կայքը",
+        "en": "How we build your website",
+        "ru": "Как мы делаем ваш сайт"
       },
       "service": "website",
       "problem": {

@@ -558,7 +558,7 @@
     justify-content: space-between;
     padding: 14px 4px;
     border-radius: 0;
-    font-size: 1.2rem;
+    font-size: 1.25rem;
   }
 
   .nav ul a:hover {
@@ -588,7 +588,7 @@
   .nav-group-label {
     display: block;
     padding: 12px 12px 4px;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -618,7 +618,7 @@
   .nav .nav-submenu a {
     min-height: 44px;
     padding: 8px 4px 8px 20px;
-    font-size: 1.05rem;
+    font-size: 1.125rem;
     white-space: normal;
   }
 

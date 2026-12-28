@@ -55,9 +55,9 @@
       "id": "about-seo",
       "background": "surface",
       "title": {
-        "hy": "SEO ծառայություններ",
-        "en": "SEO services",
-        "ru": "SEO-продвижение сайтов"
+        "hy": "Ինչպես ենք ձեր կայքը բարձրացնում Google-ում",
+        "en": "How we bring your site up on Google",
+        "ru": "Как мы поднимаем ваш сайт в Google"
       },
       "service": "seo",
       "problem": {

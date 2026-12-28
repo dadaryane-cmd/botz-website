@@ -38,15 +38,6 @@
           },
           "href": "#pricing",
           "style": "primary"
-        },
-        {
-          "label": {
-            "hy": "Գտնել իմ փաթեթը",
-            "en": "Find my package",
-            "ru": "Подобрать пакет"
-          },
-          "href": "#guide",
-          "style": "secondary"
         }
       ]
     },

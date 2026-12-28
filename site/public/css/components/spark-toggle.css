@@ -165,7 +165,7 @@
   border-radius: 8px;
   background: var(--surface);
   color: var(--text);
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   white-space: nowrap;
   box-shadow: 0 6px 16px rgb(0 0 0 / 0.16);

@@ -38,13 +38,13 @@
 }
 
 .quick-contact strong {
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   line-height: 1.2;
 }
 
 .quick-contact-detail {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   overflow-wrap: anywhere;
 }
 
@@ -95,7 +95,7 @@
 
   .quick-contact strong {
     max-width: 100%;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     overflow-wrap: anywhere;
   }
 
@@ -206,7 +206,7 @@
 
 .contact-value strong,
 .contact-value a {
-  font-size: 1.05rem;
+  font-size: 1.125rem;
   font-weight: 700;
   overflow-wrap: anywhere;
 }

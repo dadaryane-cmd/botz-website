@@ -62,10 +62,11 @@
   color: var(--accent-text);
 }
 
-/* "Meet the heroes" under the compact cards (home page). */
+/* "Meet the heroes" under the compact cards (home page), centred like the title above them. */
 .founders-link {
-  display: inline-block;
-  margin-top: 24px;
+  display: block;
+  width: fit-content;
+  margin: 24px auto 0;
 }
 
 /* The link sits at the bottom, so both cards end level. */

@@ -17,16 +17,18 @@
 
 .advantage h3 {
   margin-bottom: 8px;
-  font-size: 1.15rem;
+  font-size: 1.125rem;
 }
 
 .advantage p {
   margin: 0;
 }
 
+/* Centred, like the section's title above it, so the eye has one line to follow. */
 .service-packages-title {
   margin: clamp(40px, 6vw, 64px) 0 16px;
   font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  text-align: center;
 }
 
 .service-packages {
@@ -62,7 +64,7 @@
   margin: auto 0 0;
   padding-top: 8px;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.875rem;
 }
 
 .service-package-price strong {
@@ -100,4 +102,5 @@
 
 .service-packages-compare {
   margin: 20px 0 0;
+  text-align: center;
 }

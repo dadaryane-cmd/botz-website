@@ -12,7 +12,7 @@
 
 .preview-group h3 {
   margin-bottom: 4px;
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   color: var(--accent-text);
 }
 
@@ -62,7 +62,7 @@
 
 .preview-price {
   margin-left: auto;
-  font: 600 1.15rem var(--font-mono);
+  font: 600 1.125rem var(--font-mono);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -75,7 +75,7 @@
 
 .preview-was {
   margin-right: 8px;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--muted);
 }

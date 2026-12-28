@@ -1,24 +1,35 @@
 /* Hero section. The home variant fills the first screen with large type alone. */
 
+/*
+ * A page's title takes a little over half of a laptop's first screen, so the next section shows
+ * below it and the page plainly goes on.
+ */
 .hero {
   position: relative;
-  padding: clamp(56px, 10vw, 128px) 0 clamp(40px, 6vw, 72px);
+  padding: clamp(48px, 7vw, 96px) 0 clamp(32px, 4.5vw, 56px);
 }
 
-/* Page titles in the heading font, heavier (Black) and larger than other headings. */
+/*
+ * Page titles in the heading font, heavier (Black) and larger than other headings, but never
+ * larger than the home page's title (scenes.css): 64px from a 1280px screen up.
+ */
 .hero h1.heading {
   /* Narrow enough that a long title wraps into a block ("Digital Marketing / Agency"). */
   max-width: 16ch;
   font-family: var(--font-display);
   /* On the narrowest phones a little smaller, so the longest words fit on the screen. */
-  font-size: clamp(min(2.9rem, 11.5vw), 8vw, 6.5rem);
+  font-size: clamp(min(2.9rem, 11.5vw), 5vw, 4rem);
   font-weight: 800;
   line-height: var(--title-leading);
 }
 
-/* Armenian titles' longest words ("ծառայություններ") are 8.45 times the font size wide. */
+/*
+ * Armenian titles' longest words ("ծառայություններ") are 8.45 times the font size wide: the
+ * title is a little wider than that, so they are never broken in the middle.
+ */
 :lang(hy) .hero h1.heading {
-  font-size: clamp(min(2.9rem, 9.6vw), 8vw, 6.5rem);
+  max-width: 9em;
+  font-size: clamp(min(2.9rem, 9.6vw), 5vw, 4rem);
 }
 
 /* Compact title (Contact page): less space and a smaller size, so the form starts near the top. */
@@ -27,7 +38,7 @@
 }
 
 .hero-compact h1.heading {
-  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+  font-size: clamp(2.4rem, 5vw, 4rem);
 }
 
 /*
@@ -174,7 +185,7 @@
   display: grid;
   gap: 8px;
   margin-top: clamp(24px, 4vh, 40px);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 500;
 }
 
@@ -184,6 +195,14 @@
  * edge: a strip of it, empty above its words, looked like a page that had not loaded.
  */
 @media (max-width: 759px) {
+  /*
+   * The title's buttons fill the row: side by side when both fit, else one above the other at
+   * full width. Before, some pages stacked them at two unequal widths.
+   */
+  :is(.hero, .profile) .btn-row .btn {
+    flex: 1 1 auto;
+  }
+
   .hero-home {
     min-height: calc(100svh - 57px);
     padding: 32px 0 calc(32px + 68px);
