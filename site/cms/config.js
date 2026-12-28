@@ -228,6 +228,25 @@ const sectionBlocks = [
     ],
   },
   {
+    name: 'work',
+    label: 'Our work',
+    fields: [
+      heading(),
+      text('intro', 'Intro', { long: true }),
+      list(
+        object('items', 'Clients', [
+          text('client', 'Client'),
+          text('service', 'Service, in a few words'),
+          text('goal', 'The goal', { long: true }),
+          text('result', 'The result', { long: true }),
+          link('link', 'Link'),
+        ]),
+        '{client.en}',
+      ),
+      ...layout,
+    ],
+  },
+  {
     name: 'samples',
     label: 'Sample PDFs',
     fields: [

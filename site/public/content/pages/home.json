@@ -247,6 +247,47 @@
       "background": "inverse"
     },
     {
+      "type": "work",
+      "heading": {
+        "hy": "Մեր աշխատանքներից{dot}",
+        "en": "From our work{dot}",
+        "ru": "Из наших работ{dot}"
+      },
+      "items": [
+        {
+          "client": {
+            "hy": "Zolushka",
+            "en": "Zolushka",
+            "ru": "Zolushka"
+          },
+          "service": {
+            "hy": "Քլինինգ-ծառայություն, SMM Full Production",
+            "en": "Cleaning service, SMM Full Production",
+            "ru": "Клининговая служба, SMM Full Production"
+          },
+          "goal": {
+            "hy": "Zolushka-ն նոր էր սկսում և դեռ հաճախորդներ չուներ։ Պետք էր, որ Երևանում իմանան նրա մասին և սկսեն գրել։",
+            "en": "Zolushka was just starting and had no clients yet. People in Yerevan had to hear about it and start writing.",
+            "ru": "Zolushka только начинала, и клиентов ещё не было. Нужно было, чтобы в Ереване о ней узнали и начали писать."
+          },
+          "result": {
+            "hy": "Դեկտեմբերին նոր պատվերների համար ազատ օր չմնաց։",
+            "en": "In December there were no free days left for new orders.",
+            "ru": "В декабре не осталось свободных дней для новых заказов."
+          },
+          "link": {
+            "label": {
+              "hy": "Տեսնել Instagram-ում",
+              "en": "See it on Instagram",
+              "ru": "Смотреть в Instagram"
+            },
+            "href": "https://www.instagram.com/zolushka_cleaning_yerevan/"
+          }
+        }
+      ],
+      "id": "work"
+    },
+    {
       "type": "team",
       "heading": {
         "hy": "Անմիջապես մասնագետի{dot} հետ",

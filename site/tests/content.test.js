@@ -28,6 +28,7 @@ const SECTION_TYPES = [
   'process',
   'profile',
   'samples',
+  'work',
   'serviceDetail',
   'servicePackages',
   'services',

@@ -1,0 +1,56 @@
+/*
+ * Client work (js/components/sections/work.js): the client beside the goal and, larger, the
+ * result; one under the other on phones.
+ */
+
+.project {
+  display: grid;
+  gap: 32px;
+  max-width: 960px;
+  margin: clamp(24px, 4vw, 48px) auto 0;
+}
+
+.project h3 {
+  margin: 0 0 4px;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+}
+
+.project-service {
+  margin: 0;
+  color: var(--muted);
+}
+
+.project .btn {
+  margin-top: 24px;
+}
+
+.project-story {
+  display: grid;
+  gap: 28px;
+}
+
+.project h4 {
+  margin: 0 0 6px;
+  color: var(--accent-text);
+  font-size: 1rem;
+}
+
+.project-goal p,
+.project-result p {
+  max-width: 32em;
+  margin: 0;
+}
+
+.project-result p {
+  max-width: 18em;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+@media (min-width: 800px) {
+  .project {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(40px, 7vw, 96px);
+  }
+}
