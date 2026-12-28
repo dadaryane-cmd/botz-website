@@ -18,7 +18,6 @@ import { renderServicePackages } from './service-packages.js'
 import { renderServices } from './services.js'
 import { renderSplit } from './split.js'
 import { renderTeam } from './team.js'
-import { renderWork } from './work.js'
 
 const renderers = {
   audit: renderAudit,
@@ -40,7 +39,6 @@ const renderers = {
   sign: renderStatement,
   split: renderSplit,
   team: renderTeam,
-  work: renderWork,
 }
 
 export function renderSection(config) {

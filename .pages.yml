@@ -318,69 +318,6 @@ components:
             label: Width
             type: string
             hidden: true
-      - name: work
-        label: Our work
-        fields:
-          - name: heading
-            label: Heading
-            component: line
-            description: "Wrap words in *asterisks* to show them in the accent colour. Write {dot} right after a word to put the brand dot there (otherwise it follows the first word). In page titles, {logo} shows the BOTZ logo."
-          - name: intro
-            label: Intro
-            component: paragraph
-          - name: items
-            label: Clients
-            type: object
-            fields:
-              - name: client
-                label: Client
-                component: line
-              - name: service
-                label: Service, in a few words
-                component: line
-              - name: goal
-                label: The goal
-                component: paragraph
-              - name: result
-                label: The result
-                component: paragraph
-              - name: link
-                label: Link
-                component: link
-              - name: stills
-                label: Stills from the Reels
-                type: object
-                fields:
-                  - name: image
-                    label: Picture
-                    type: string
-                    description: "Name of the files in images/work (name.avif and name.webp), 600×833 px."
-                  - name: caption
-                    label: Caption
-                    component: line
-                  - name: alt
-                    label: What it shows (read aloud to blind visitors)
-                    component: line
-                list:
-                  collapsible:
-                    collapsed: true
-                    summary: "{caption.en}"
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{client.en}"
-          - name: id
-            label: Anchor
-            type: string
-            hidden: true
-          - name: background
-            label: Background
-            type: string
-            hidden: true
-          - name: width
-            label: Width
-            type: string
-            hidden: true
       - name: samples
         label: Sample PDFs
         fields:
@@ -2396,16 +2333,6 @@ content:
         fields:
           - name: scenes
             label: Scenes
-            component: line
-      - name: work
-        label: Work
-        type: object
-        fields:
-          - name: goal
-            label: Goal
-            component: line
-          - name: result
-            label: Result
             component: line
   - name: lampTips
     label: Hidden tips

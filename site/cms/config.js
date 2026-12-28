@@ -228,36 +228,6 @@ const sectionBlocks = [
     ],
   },
   {
-    name: 'work',
-    label: 'Our work',
-    fields: [
-      heading(),
-      text('intro', 'Intro', { long: true }),
-      list(
-        object('items', 'Clients', [
-          text('client', 'Client'),
-          text('service', 'Service, in a few words'),
-          text('goal', 'The goal', { long: true }),
-          text('result', 'The result', { long: true }),
-          link('link', 'Link'),
-          list(
-            object('stills', 'Stills from the Reels', [
-              string('image', 'Picture', {
-                description:
-                  'Name of the files in images/work (name.avif and name.webp), 600×833 px.',
-              }),
-              text('caption', 'Caption'),
-              text('alt', 'What it shows (read aloud to blind visitors)'),
-            ]),
-            '{caption.en}',
-          ),
-        ]),
-        '{client.en}',
-      ),
-      ...layout,
-    ],
-  },
-  {
     name: 'samples',
     label: 'Sample PDFs',
     fields: [
