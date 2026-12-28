@@ -14,8 +14,11 @@
  * larger than the home page's title (scenes.css): 64px from a 1280px screen up.
  */
 .hero h1.heading {
-  /* Narrow enough that a long title wraps into a block ("Digital Marketing / Agency"). */
-  max-width: 16ch;
+  /*
+   * As wide as the page: a title stays on one line where it fits ("Մարքեթինգային
+   * ծառայություններ"); a longer one splits into even lines (text-wrap: balance, reset.css).
+   */
+  max-width: none;
   font-family: var(--font-display);
   /* On the narrowest phones a little smaller, so the longest words fit on the screen. */
   font-size: clamp(min(2.9rem, 11.5vw), 5vw, 4rem);
@@ -23,12 +26,8 @@
   line-height: var(--title-leading);
 }
 
-/*
- * Armenian titles' longest words ("ծառայություններ") are 8.45 times the font size wide: the
- * title is a little wider than that, so they are never broken in the middle.
- */
+/* Armenian titles' longest words ("ծառայություններ") are 8.45 times the font size wide. */
 :lang(hy) .hero h1.heading {
-  max-width: 9em;
   font-size: clamp(min(2.9rem, 9.6vw), 5vw, 4rem);
 }
 
@@ -134,6 +133,8 @@
 
 /* The home title is the whole first screen, so it is larger than other page titles. */
 .hero-home h1.heading {
+  /* Narrow enough that the title wraps into a block ("Digital Marketing / Agency"). */
+  max-width: 16ch;
   font-size: clamp(min(2.9rem, 11.5vw), 9vw, 8rem);
 }
 
@@ -172,8 +173,8 @@
   font-size-adjust: ex-height 0.55;
 }
 
-/* On every page title, the highlighted phrase starts its own line. */
-.hero .heading em {
+/* On the home page's poster title, the highlighted phrase starts its own line. */
+.hero-home .heading em {
   display: block;
 }
 
