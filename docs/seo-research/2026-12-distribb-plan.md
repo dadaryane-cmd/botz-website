@@ -32,6 +32,13 @@ data above and from what clients in Yerevan ask.
 | 3   | 157799      | Instagram and Facebook ads for a small business: how much budget to start with       | instagram ads budget for small business | SMM page               |
 | 4   | 157800      | Website or Instagram page: what does a small business need first?                    | website or instagram for small business | SMM and websites pages |
 | 5   | 157801      | TikTok for business in Armenia: is it worth it?                                      | tiktok for business armenia             | SMM page               |
+| 6   | 157818      | How to choose a web studio in Yerevan: questions to ask before you order a website   | how to choose a web studio in yerevan   | Websites page          |
+| 7   | 157819      | Landing page or full website: which one does your business need?                     | landing page or website                 | Websites page          |
+| 8   | 157820      | A business Instagram profile checklist: what to fix before you pay for ads           | business instagram profile checklist    | SMM page, free audit   |
+
+Ahrefs (Armenia, searches a month): վեբ կայքերի պատրաստում 250, web kayqeri patrastum 200,
+կայքերի պատրաստում 200, smm 600, seo 600, սմմ 90, seo armenia 60. Russian searches are 0–10 each.
+The owner chose not to add the Latin spelling or «սմմ» to page titles.
 
 ## Changes to existing pages (30 Dec 2026)
 
