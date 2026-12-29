@@ -33,5 +33,15 @@ data above and from what clients in Yerevan ask.
 | 4   | 157800      | Website or Instagram page: what does a small business need first?                    | website or instagram for small business | SMM and websites pages |
 | 5   | 157801      | TikTok for business in Armenia: is it worth it?                                      | tiktok for business armenia             | SMM page               |
 
+## Changes to existing pages (30 Dec 2026)
+
+- "SMM and SEO prices in Armenia": Russian title and description now say "Стоимость" (the word in
+  "smm стоимость"); a short answer with the starting prices added under the introduction in all
+  three languages.
+- SMM page: English and Russian titles and descriptions now say "SMM agency" / "SMM-агентство"
+  (for "agency smm", "смм агентство"); "Further reading" now starts with the price article.
+- Services page titles left as they are (chosen by the owner). Check again in February, when there
+  is more data.
+
 Not new articles, because the blog already covers them (a second article would compete with the first):
 SMM and SEO prices ("SMM and SEO prices in Armenia") and choosing an agency ("SMM specialist or agency").

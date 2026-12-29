@@ -7,13 +7,13 @@
   "meta": {
     "title": {
       "hy": "SMM ծառայություններ Երևանում՝ փաթեթներ և գներ",
-      "en": "SMM Services in Armenia: Packages & Prices",
-      "ru": "SMM-продвижение в Ереване: пакеты и цены"
+      "en": "SMM Agency in Armenia: Services, Packages & Prices",
+      "ru": "SMM-агентство в Ереване: продвижение, пакеты и цены"
     },
     "description": {
       "hy": "SMM ծառայություններ Երևանում՝ սոցցանցերի վարում, Meta գովազդ, բովանդակություն և նկարահանումներ։ Երեք փաթեթ՝ հրապարակված գներով և անվճար աուդիտով։",
-      "en": "SMM services in Yerevan: social media management, Meta ads, content and shoots. Three packages with published monthly prices and a free audit.",
-      "ru": "SMM-продвижение в Ереване: ведение соцсетей, реклама в Meta, контент и съёмки. Три пакета с открытыми ценами и бесплатный аудит."
+      "en": "BOTZ is an SMM agency in Yerevan: social media management, Meta ads, content and shoots. Three packages with published monthly prices and a free audit.",
+      "ru": "SMM-агентство BOTZ в Ереване: ведение соцсетей, реклама в Meta, контент и съёмки. Три пакета с открытыми ценами и бесплатный аудит."
     }
   },
   "sections": [
@@ -230,9 +230,9 @@
         "ru": "Почитать по теме"
       },
       "posts": [
-        "what-is-smm",
+        "smm-seo-prices-armenia",
         "smm-specialist-or-agency",
-        "instagram-post-ideas"
+        "what-is-smm"
       ],
       "id": "articles"
     },
