@@ -20,14 +20,14 @@
     {
       "type": "hero",
       "heading": {
-        "hy": "SMM-ի, SEO-ի և կայքերի *թափանցիկ գներ*",
-        "en": "Transparent prices for *SMM, SEO and websites*",
-        "ru": "Прозрачные цены на *SMM, SEO и сайты*"
+        "hy": "SMM-ի, SEO-ի և կայքերի գներ․ *ինչ եք վճարում և ինչ եք ստանում*",
+        "en": "SMM, SEO and website prices: *what you pay and what you get*",
+        "ru": "Цены на SMM, SEO и сайты: *сколько платите и что получаете*"
       },
       "subheading": {
-        "hy": "Փորձեք մեզ մեկ ամիս կամ սկսեք երեք ամսից։",
-        "en": "Try us for one month, or start with three.",
-        "ru": "Попробуйте нас один месяц или начните сразу с трёх."
+        "hy": "Յուրաքանչյուր փաթեթում տեսնում եք գինը դրամով և այն, ինչ ստանում եք դրա դիմաց ամեն ամիս։ Փորձեք մեզ մեկ ամիս՝ առանց պայմանագրի, կամ սկսեք երեք ամսից։",
+        "en": "Each package shows its price in drams and exactly what you get for it every month. Try us for one month with no contract, or start with three.",
+        "ru": "У каждого пакета указана цена в драмах и всё, что вы за неё получаете каждый месяц. Попробуйте нас один месяц без договора или начните сразу с трёх."
       },
       "buttons": [
         {
@@ -49,9 +49,9 @@
         "ru": "Не знаете, какой пакет выбрать?"
       },
       "intro": {
-        "hy": "Պատասխանեք վեց հարցի, և կառաջարկենք մեկը։",
-        "en": "Answer six questions and we will suggest one.",
-        "ru": "Ответьте на шесть вопросов, и мы предложим пакет."
+        "hy": "Պատասխանեք ձեր բիզնեսի մասին վեց հարցի, և կառաջարկենք փաթեթ՝ բացատրելով ինչու։",
+        "en": "Answer six questions about your business. We suggest a package and say why.",
+        "ru": "Ответьте на шесть вопросов о своём бизнесе, и мы предложим пакет с объяснением."
       },
       "id": "guide",
       "background": "inverse"
@@ -59,9 +59,9 @@
     {
       "type": "pricing",
       "heading": {
-        "hy": "Ընտրեք ձեր փաթեթը",
-        "en": "Choose your package",
-        "ru": "Выберите пакет"
+        "hy": "Ընտրեք փաթեթը, տեսեք ամբողջ արժեքը",
+        "en": "Choose a package, see the full cost",
+        "ru": "Выберите пакет и увидите полную стоимость"
       },
       "defaultCategory": "smm",
       "defaultDuration": 3,
@@ -79,27 +79,14 @@
       "items": [
         {
           "question": {
-            "hy": "Ո՞ր փաթեթն ընտրեմ",
-            "en": "Which package should I choose?",
-            "ru": "Какой пакет выбрать?"
+            "hy": "Գովազդի բյուջեն ներառվա՞ծ է գնի մեջ",
+            "en": "Is the ad budget included?",
+            "ru": "Рекламный бюджет входит в цену?"
           },
           "answer": {
-            "hy": "Պատասխանեք վերևի վեց հարցին, և փաթեթի ընտրիչը կառաջարկի մեկը՝ բացատրելով ինչու։ Կամ գրեք մեզ, և կարճ զրույցից հետո խորհուրդ կտանք։",
-            "en": "Answer the six questions above and the package finder suggests one, with the reasons. Or write to us and we will recommend one after a short conversation.",
-            "ru": "Ответьте на шесть вопросов выше, и подбор предложит пакет с объяснением. Или напишите нам, и после короткого разговора мы посоветуем."
-          },
-          "openByDefault": false
-        },
-        {
-          "question": {
-            "hy": "Ի՞նչ է ներառված փաթեթում",
-            "en": "What exactly is included in a package?",
-            "ru": "Что именно входит в пакет?"
-          },
-          "answer": {
-            "hy": "Յուրաքանչյուր փաթեթի քարտում նշված է, թե ինչ եք ստանում ամեն ամիս՝ հրապարակումների, սթորիների, հոդվածների քանակը և այլն։ Վերջնական ծավալը հաստատվում է ձեր անհատական առաջարկում՝ նախքան աշխատանքը սկսելը։",
-            "en": "Each package card lists what you get every month, such as the number of posts, stories or articles. The final scope is confirmed in your personal proposal before you start.",
-            "ru": "На карточке каждого пакета перечислено, что вы получаете в месяц: число публикаций, сторис, статей и так далее. Окончательный объём подтверждается в персональном предложении до начала работы."
+            "hy": "Ոչ։ Գովազդի բյուջեն վճարում եք անմիջապես Meta-ին կամ Google-ին, և դրա չափը որոշում եք դուք։ Գովազդ ներառող փաթեթներում մեր գինը ներառում է դրա կարգավորումն ու վարումը։",
+            "en": "No. You pay the ad budget to Meta or Google directly and decide how much it is. In packages with ads, our price covers setting them up and running them.",
+            "ru": "Нет. Рекламный бюджет вы платите напрямую Meta или Google и сами решаете, каким он будет. В пакетах с рекламой наша цена включает её настройку и ведение."
           },
           "openByDefault": false
         },
@@ -110,9 +97,35 @@
             "ru": "Почему минимальный срок договора — 3 месяца?"
           },
           "answer": {
-            "hy": "Սոցցանցերը և որոնումը ժամանակ են պահանջում։ Առաջին ամիսը գնում է ձեր բիզնեսին ծանոթանալուն, կարգավորումներին և առաջին բովանդակությանը, իսկ արդյունքները սովորաբար երևում են երկրորդ-երրորդ ամսից։ Երեք ամիսը ամենակարճ ժամկետն է, որում կարող ենք ցույց տալ իրական արդյունք։ Դեռ վստա՞հ չեք։ Սկսեք անվճար մարքեթինգային աուդիտից։ Չե՞ք ցանկանում միանգամից երեք ամիս։ Մեկնարկային ամիսը մեկ ամիս է՝ միանվագ վճարով և առանց պայմանագրի։ Քարտեզների կարգավորումը և կայքերը նույնպես միանվագ նախագծեր են։",
-            "en": "Social media and search take time. The first month goes into getting to know your business, setting things up and the first content, and results usually show from the second or third month. Three months is the shortest time in which we can show you real results. Not sure yet? Start with a free marketing audit. Not ready for three months? Launch Month is one month, paid once, with no contract. Maps Setup and websites are one-time projects too.",
-            "ru": "Соцсети и поиск требуют времени. Первый месяц уходит на знакомство с вашим бизнесом, настройку и первый контент, а результаты обычно видны со второго-третьего месяца. Три месяца — самый короткий срок, за который мы можем показать реальный результат. Пока не уверены? Начните с бесплатного маркетингового аудита. Не готовы сразу на три месяца? Месяц запуска — это один месяц с разовой оплатой, без договора. Настройка карт и сайты — тоже разовые проекты."
+            "hy": "Առաջին ամիսը գնում է ձեր բիզնեսին ծանոթանալուն, կարգավորումներին և առաջին բովանդակությանը, իսկ արդյունքները սովորաբար երևում են երկրորդ-երրորդ ամսից։ Երեք ամիսն ամենակարճ ժամկետն է, որում կարող ենք ցույց տալ իրական արդյունք։ Պատրա՞ստ չեք դրան։ Մեկնարկային ամիսը մեկ ամիս է՝ առանց պայմանագրի, իսկ մարքեթինգային աուդիտն անվճար է։",
+            "en": "The first month goes into learning your business, setting things up and the first content, and results usually show from the second or third month. Three months is the shortest time in which we can show you real results. Not ready for that? Launch Month is one month with no contract, and the marketing audit is free.",
+            "ru": "Первый месяц уходит на знакомство с вашим бизнесом, настройку и первый контент, а результат обычно виден со второго-третьего месяца. Три месяца — самый короткий срок, за который мы можем показать реальный результат. Не готовы? Месяц запуска — это один месяц без договора, а маркетинговый аудит бесплатный."
+          },
+          "openByDefault": false
+        },
+        {
+          "question": {
+            "hy": "Երաշխավորո՞ւմ եք արդյունքները",
+            "en": "Do you guarantee results?",
+            "ru": "Вы гарантируете результат?"
+          },
+          "answer": {
+            "hy": "Մենք պատասխանատու ենք աշխատանքի, դրա որակի և հստակ հաշվետվության համար։ Արդյունքները կախված են ձեր շուկայից, մրցակցությունից, բյուջեից և իրականացումից, ուստի մենք չենք խոստանում դիրքեր, վաճառք կամ հետևորդների թիվ։",
+            "en": "We are responsible for the work, its quality and honest reports. Results also depend on your market, your competitors and your budget, so we never promise rankings, sales or follower numbers.",
+            "ru": "Мы отвечаем за работу, её качество и честные отчёты. Результат зависит ещё и от рынка, конкурентов и бюджета, поэтому мы не обещаем позиции, продажи или число подписчиков."
+          },
+          "openByDefault": false
+        },
+        {
+          "question": {
+            "hy": "Ո՞ւմ են պատկանում էջերն ու հաշիվները",
+            "en": "Who owns the pages and accounts?",
+            "ru": "Кому принадлежат страницы и аккаунты?"
+          },
+          "answer": {
+            "hy": "Ձեզ։ Ձեր Instagram-ը, Facebook-ը, TikTok-ը, կայքը և Google-ի հաշիվները մնում են ձեր անունով, իսկ մենք աշխատում ենք ձեր տրամադրած մուտքով։ Եթե դադարենք համագործակցել, հաշիվները և դրանցում հրապարակված ամեն ինչ մնում են ձեզ։",
+            "en": "You do. Your Instagram, Facebook, TikTok, website and Google accounts stay in your name, and we work in them with the access you give us. If we stop working together, the accounts and everything published on them stay with you.",
+            "ru": "Вам. Ваши Instagram, Facebook, TikTok, сайт и аккаунты Google остаются на ваше имя, а мы работаем в них по доступу, который вы даёте. Если мы перестанем работать вместе, аккаунты и всё, что в них опубликовано, останутся у вас."
           },
           "openByDefault": false
         },
@@ -144,40 +157,27 @@
         },
         {
           "question": {
-            "hy": "Ո՞ւմ են պատկանում էջերն ու հաշիվները",
-            "en": "Who owns the pages and accounts?",
-            "ru": "Кому принадлежат страницы и аккаунты?"
+            "hy": "Ի՞նչ է լինում հայտն ուղարկելուց հետո",
+            "en": "What happens after I send my request?",
+            "ru": "Что происходит после отправки заявки?"
           },
           "answer": {
-            "hy": "Ձեզ։ Ձեր Instagram-ը, Facebook-ը, TikTok-ը, կայքը և Google-ի հաշիվները մնում են ձեր անունով, իսկ մենք աշխատում ենք ձեր տրամադրած մուտքով։ Եթե դադարենք համագործակցել, հաշիվները և դրանցում հրապարակված ամեն ինչ մնում են ձեզ։",
-            "en": "You do. Your Instagram, Facebook, TikTok, website and Google accounts stay in your name, and we work in them with the access you give us. If we stop working together, the accounts and everything published on them stay with you.",
-            "ru": "Вам. Ваши Instagram, Facebook, TikTok, сайт и аккаунты Google остаются на ваше имя, а мы работаем в них по доступу, который вы даёте. Если мы перестанем работать вместе, аккаунты и всё, что в них опубликовано, останутся у вас."
+            "hy": "Պատասխանում ենք մեկ աշխատանքային օրվա ընթացքում։ Խոսում ենք ձեր բիզնեսի մասին, ապա ուղարկում առաջարկ՝ հստակ ծավալով և գնով, որը համաձայնեցնում ենք նախքան աշխատանքը սկսելը։ Կայքի միջոցով ոչինչ չի վճարվում։",
+            "en": "We reply within one working day. We talk about your business, then send a proposal with the exact scope and price, agreed before any work starts. Nothing is paid through the website.",
+            "ru": "Мы отвечаем в течение одного рабочего дня. Обсуждаем ваш бизнес и присылаем предложение с точным объёмом и ценой, которые согласуем до начала работы. Через сайт ничего не оплачивается."
           },
           "openByDefault": false
         },
         {
           "question": {
-            "hy": "Ի՞նչ է լինում նախահաշիվն ուղարկելուց հետո",
-            "en": "What happens after I send my estimate?",
-            "ru": "Что происходит после отправки расчёта?"
+            "hy": "Ո՞ր փաթեթն ընտրեմ",
+            "en": "Which package should I choose?",
+            "ru": "Какой пакет выбрать?"
           },
           "answer": {
-            "hy": "Մենք պատասխանում ենք մեկ աշխատանքային օրվա ընթացքում։ Հետո խոսում ենք ձեր բիզնեսի մասին, և ստանում եք առաջարկ՝ հստակ ծավալով և գնով։ Կայքի միջոցով ոչինչ չի գանձվում։",
-            "en": "We reply within one working day. Then we talk about your business, and you get a proposal with the exact scope and price. Nothing is charged through the website.",
-            "ru": "Мы отвечаем в течение одного рабочего дня. Затем мы обсуждаем ваш бизнес, и вы получаете предложение с точным объёмом и ценой. Через сайт ничего не оплачивается."
-          },
-          "openByDefault": false
-        },
-        {
-          "question": {
-            "hy": "Երաշխավորո՞ւմ եք արդյունքները",
-            "en": "Do you guarantee results?",
-            "ru": "Вы гарантируете результат?"
-          },
-          "answer": {
-            "hy": "Մենք պատասխանատու ենք աշխատանքի, դրա որակի և հստակ հաշվետվության համար։ Արդյունքները կախված են ձեր շուկայից, մրցակցությունից, բյուջեից և իրականացումից, ուստի մենք չենք խոստանում դիրքեր, վաճառք կամ հետևորդների թիվ։",
-            "en": "We are responsible for the work, its quality and honest reports. Results also depend on your market, your competitors and your budget, so we never promise rankings, sales or follower numbers.",
-            "ru": "Мы отвечаем за работу, её качество и честные отчёты. Результат зависит ещё и от рынка, конкурентов и бюджета, поэтому мы не обещаем позиции, продажи или число подписчиков."
+            "hy": "Պատասխանեք էջի վերևի վեց հարցին, և ընտրիչը կառաջարկի փաթեթ՝ բացատրելով ինչու։ Կամ գրեք մեզ, և կարճ զրույցից հետո խորհուրդ կտանք։",
+            "en": "Answer the six questions at the top of the page, and the finder suggests one with the reasons. Or message us, and we'll recommend one after a short conversation.",
+            "ru": "Ответьте на шесть вопросов вверху страницы, и подбор предложит пакет с объяснением. Или напишите нам, и после короткого разговора мы посоветуем."
           },
           "openByDefault": false
         }
@@ -187,14 +187,14 @@
     {
       "type": "contact",
       "heading": {
-        "hy": "Ստանալ խորհրդատվություն",
-        "en": "Request a consultation",
-        "ru": "Запросите консультацию"
+        "hy": "Ստացեք առաջարկ՝ ճշգրիտ գնով",
+        "en": "Get a proposal with the exact price",
+        "ru": "Получите предложение с точной ценой"
       },
       "intro": {
-        "hy": "Եթե փաթեթ եք ընտրել, այն արդեն կցված է ձևին։ Ավելացրեք մի քանի բառ ձեր բիզնեսի մասին։",
-        "en": "If you have chosen a package, it is already attached to the form. Add a few words about your business.",
-        "ru": "Если вы выбрали пакет, он уже прикреплён к форме. Добавьте пару слов о своём бизнесе."
+        "hy": "Եթե փաթեթ եք ընտրել, այն արդեն ձևի մեջ է։ Գրեք մի քանի բառ ձեր բիզնեսի մասին, և կպատասխանենք մեկ աշխատանքային օրվա ընթացքում։",
+        "en": "If you chose a package, it's already in the form. Add a few words about your business, and we'll reply within one working day.",
+        "ru": "Если вы выбрали пакет, он уже в форме. Напишите пару слов о своём бизнесе, и мы ответим в течение одного рабочего дня."
       },
       "id": "contact",
       "background": "surface"

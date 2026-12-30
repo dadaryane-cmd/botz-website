@@ -9,9 +9,9 @@
         "ru": "Месяц запуска"
       },
       "tagline": {
-        "hy": "Այն բիզնեսի համար, որը ցանկանում է նախ փորձել մեզ՝ առանց երկար պայմանագրի։ Մեկ ամիս, միանվագ․ նկարահանում, գրառումներ, Reels և առաջին գովազդային արշավը։",
-        "en": "For a business that wants to try us before a longer contract. One month, paid once: a shoot, posts and Reels, and a first ad campaign.",
-        "ru": "Для бизнеса, который хочет сначала попробовать нас без долгого договора. Один месяц, разовая оплата: съёмка, посты, Reels и первая рекламная кампания."
+        "hy": "Փորձեք մեզ մեկ ամիս՝ նախքան ավելի երկար պայմանագիր կնքելը․ նկարահանում, գրառումներ, Reels և ձեր առաջին գովազդային արշավը՝ միանվագ վճարով։",
+        "en": "Try us for one month before you sign anything longer: a shoot, posts, Reels and your first ad campaign, paid once.",
+        "ru": "Попробуйте нас месяц, прежде чем подписывать что-то дольше: съёмка, посты, Reels и первая рекламная кампания, разовая оплата."
       },
       "includes": [
         {
@@ -46,9 +46,9 @@
         }
       ],
       "note": {
-        "hy": "Մեկ բիզնեսին՝ մեկ անգամ, առանց նվազագույն ժամկետի։ Եթե 14 օրվա ընթացքում ընտրեք SMM Growth-ը, Մեկնարկային ամիսը կհաշվվի որպես դրա առաջին ամիսը։",
-        "en": "Once per business, with no minimum term. Choose SMM Growth within 14 days and Launch Month counts as its first month.",
-        "ru": "Один раз для одного бизнеса, без минимального срока. Если в течение 14 дней выберете SMM Growth, Месяц запуска засчитается как его первый месяц."
+        "hy": "Եթե 14 օրվա ընթացքում շարունակեք SMM Growth-ով, այս ամիսը կհաշվվի որպես դրա առաջին ամիսը։ Մեկ բիզնեսին՝ մեկ անգամ։",
+        "en": "Continue with SMM Growth within 14 days, and this month counts as its first. Once per business.",
+        "ru": "Продолжите с SMM Growth в течение 14 дней, и этот месяц засчитается как его первый. Один раз для одного бизнеса."
       },
       "oneTimePrice": 99000,
       "recommended": false,
@@ -63,9 +63,9 @@
         "ru": "Basic"
       },
       "tagline": {
-        "hy": "Փոքր բիզնեսի համար, որը կարող է նկարել հեռախոսով և ուզում է ակտիվ ու կոկիկ էջ։ Դուք ուղարկում եք լուսանկարները, մենք վարում ենք էջը։",
-        "en": "For a small business that can film on a phone and wants an active, tidy page. You send the photos, we run the page.",
-        "ru": "Для небольшого бизнеса, который может снимать на телефон и хочет активную, аккуратную страницу. Вы присылаете фото, мы ведём страницу."
+        "hy": "Փոքր բիզնեսի համար, որը կարող է նկարել հեռախոսով։ Դուք ուղարկում եք լուսանկարներն ու տեսանյութերը, մենք ձևավորում ենք, գրում, հրապարակում և կարգավորում գովազդը։",
+        "en": "For a small business that can film on a phone. You send the photos and clips; we design, write, post and set up your ads.",
+        "ru": "Для небольшого бизнеса, который может снимать на телефон. Вы присылаете фото и видео, мы оформляем, пишем, публикуем и настраиваем рекламу."
       },
       "includes": [
         {
@@ -125,9 +125,9 @@
         "ru": "Growth"
       },
       "tagline": {
-        "hy": "Այն բիզնեսների համար, որոնց հաճախորդները պետք է տեսնեն արդյունքը՝ նախքան գնելը։ Ամեն ամիս նկարահանում ենք։",
-        "en": "For businesses whose customers need to see the result before they buy. We shoot every month.",
-        "ru": "Для бизнеса, где клиент должен увидеть результат до покупки. Снимаем каждый месяц."
+        "hy": "Այն բիզնեսի համար, որի հաճախորդները ցանկանում են տեսնել արդյունքը՝ նախքան գնելը։ Ամեն ամիս գալիս ենք նկարահանելու և ամբողջությամբ վարում ենք ձեր Meta-ի գովազդը։",
+        "en": "For a business whose customers want to see the work before they buy. We come to shoot every month and fully run your Meta ads.",
+        "ru": "Для бизнеса, где клиент хочет увидеть результат до покупки. Каждый месяц приезжаем на съёмку и полностью ведём вашу рекламу в Meta."
       },
       "includes": [
         {
@@ -320,9 +320,9 @@
         "ru": "Growth"
       },
       "tagline": {
-        "hy": "Իրական կայք ունեցող բիզնեսների համար, որոնց հաճախորդները փնտրում են Google-ում։",
-        "en": "For businesses with a real website, whose customers search on Google.",
-        "ru": "Для компаний с полноценным сайтом, чьи клиенты ищут в Google."
+        "hy": "Իրական կայք ունեցող բիզնեսի համար, որի հաճախորդները փնտրում են Google-ում։ Ուղղում ենք կայքը, գրում ամսական 2 հոդված և հետևում մոտ 40 բանալի բառի։",
+        "en": "For a business with a real website whose customers search on Google. We fix the site, write 2 articles a month and track about 40 keywords.",
+        "ru": "Для бизнеса с полноценным сайтом, чьи клиенты ищут в Google. Чиним сайт, пишем 2 статьи в месяц и следим примерно за 40 запросами."
       },
       "includes": [
         {
