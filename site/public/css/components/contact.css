@@ -16,7 +16,7 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  column-gap: 14px;
+  column-gap: 16px;
   height: 100%;
   padding: 14px 18px;
   border: 1px solid var(--border);
@@ -30,11 +30,17 @@
   grid-row: span 2;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
   background: var(--surface);
   color: var(--accent-text);
+}
+
+/* The icons are drawn at 20px; here they fill the circle. */
+.quick-contact-icon svg {
+  width: 28px;
+  height: 28px;
 }
 
 .quick-contact strong {
@@ -55,8 +61,10 @@
   color: var(--on-accent);
 }
 
+/* Tinted from the button's own text colour, so the circle shows on a red button and on the white
+   one the dark red sections give it. */
 .quick-contact.is-primary .quick-contact-icon {
-  background: rgb(255 255 255 / 0.18);
+  background: color-mix(in srgb, currentColor 16%, transparent);
   color: inherit;
 }
 
@@ -88,9 +96,13 @@
 
   .quick-contact-icon {
     grid-row: auto;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .quick-contact-icon svg {
+    width: 24px;
+    height: 24px;
   }
 
   .quick-contact strong {
