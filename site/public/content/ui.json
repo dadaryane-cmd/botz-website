@@ -397,9 +397,9 @@
       "ru": "Написать в WhatsApp"
     },
     "adSpend": {
-      "hy": "Գովազդի բյուջեն այս գների մեջ չէ․ այն վճարում եք անմիջապես Meta-ին կամ Google-ին, ոչ թե մեր միջոցով։",
-      "en": "The ad budget isn't in these prices: you pay it to Meta or Google directly, not through us.",
-      "ru": "Рекламного бюджета в этих ценах нет: вы платите его напрямую Meta или Google, а не через нас."
+      "hy": "Գովազդի բյուջեն այս գների մեջ չէ․ վճարում եք անմիջապես Meta-ին կամ Google-ին։",
+      "en": "The ad budget is not in these prices: you pay it to Meta or Google directly.",
+      "ru": "Рекламного бюджета в этих ценах нет: его вы платите напрямую Meta или Google."
     },
     "sendTitle": {
       "hy": "Ուղարկե՛ք ինձ այս հաշվարկը",

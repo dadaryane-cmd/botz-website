@@ -9,9 +9,9 @@
         "ru": "Месяц запуска"
       },
       "tagline": {
-        "hy": "Փորձեք մեզ մեկ ամիս՝ նախքան ավելի երկար պայմանագիր կնքելը․ նկարահանում, գրառումներ, Reels և ձեր առաջին գովազդային արշավը՝ միանվագ վճարով։",
-        "en": "Try us for one month before you sign anything longer: a shoot, posts, Reels and your first ad campaign, paid once.",
-        "ru": "Попробуйте нас месяц, прежде чем подписывать что-то дольше: съёмка, посты, Reels и первая рекламная кампания, разовая оплата."
+        "hy": "Մեկ ամիս՝ մեզ փորձելու համար․ նկարահանում, գրառումներ, Reels և առաջին գովազդը՝ առանց պայմանագրի։",
+        "en": "One month to see how we work: a shoot, posts, Reels and your first ad campaign, with no contract.",
+        "ru": "Месяц, чтобы увидеть нас в деле: съёмка, посты, Reels и первая рекламная кампания, без договора."
       },
       "includes": [
         {
@@ -46,9 +46,9 @@
         }
       ],
       "note": {
-        "hy": "Եթե 14 օրվա ընթացքում շարունակեք SMM Growth-ով, այս ամիսը կհաշվվի որպես դրա առաջին ամիսը։ Մեկ բիզնեսին՝ մեկ անգամ։",
+        "hy": "Շարունակեք SMM Growth-ով 14 օրում, և այս ամիսը կհաշվվի որպես դրա առաջինը։ Մեկ բիզնեսին՝ մեկ անգամ։",
         "en": "Continue with SMM Growth within 14 days, and this month counts as its first. Once per business.",
-        "ru": "Продолжите с SMM Growth в течение 14 дней, и этот месяц засчитается как его первый. Один раз для одного бизнеса."
+        "ru": "Продолжите с SMM Growth в течение 14 дней, и этот месяц засчитается как первый. Один раз на бизнес."
       },
       "oneTimePrice": 99000,
       "recommended": false,
@@ -63,9 +63,9 @@
         "ru": "Basic"
       },
       "tagline": {
-        "hy": "Փոքր բիզնեսի համար, որը կարող է նկարել հեռախոսով։ Դուք ուղարկում եք լուսանկարներն ու տեսանյութերը, մենք ձևավորում ենք, գրում, հրապարակում և կարգավորում գովազդը։",
-        "en": "For a small business that can film on a phone. You send the photos and clips; we design, write, post and set up your ads.",
-        "ru": "Для небольшого бизнеса, который может снимать на телефон. Вы присылаете фото и видео, мы оформляем, пишем, публикуем и настраиваем рекламу."
+        "hy": "Դուք նկարում եք հեռախոսով, մենք պատրաստում ենք գրառումները և կարգավորում գովազդը։",
+        "en": "You film on your phone and send it over; we make the posts and set up the ads.",
+        "ru": "Вы снимаете на телефон, мы делаем из этого посты и настраиваем рекламу."
       },
       "includes": [
         {
@@ -125,9 +125,9 @@
         "ru": "Growth"
       },
       "tagline": {
-        "hy": "Այն բիզնեսի համար, որի հաճախորդները ցանկանում են տեսնել արդյունքը՝ նախքան գնելը։ Ամեն ամիս գալիս ենք նկարահանելու և ամբողջությամբ վարում ենք ձեր Meta-ի գովազդը։",
-        "en": "For a business whose customers want to see the work before they buy. We come to shoot every month and fully run your Meta ads.",
-        "ru": "Для бизнеса, где клиент хочет увидеть результат до покупки. Каждый месяц приезжаем на съёмку и полностью ведём вашу рекламу в Meta."
+        "hy": "Երբ հաճախորդը նախ ուզում է տեսնել արդյունքը․ ամեն ամիս նկարում ենք և վարում գովազդը։",
+        "en": "For a business whose customers want to see the work first. We shoot every month and fully run your Meta ads.",
+        "ru": "Когда клиент хочет сначала увидеть результат: снимаем каждый месяц и ведём рекламу в Meta."
       },
       "includes": [
         {
@@ -182,9 +182,9 @@
         "ru": "Full Production"
       },
       "tagline": {
-        "hy": "Պրեմիում և մի քանի մասնաճյուղ ունեցող բիզնեսների համար։ Ամեն ամիս՝ նկարահանման ամբողջական օր և գովազդ ոչ միայն Meta-ում։",
-        "en": "For premium and multi-branch businesses. A full shoot day every month, and ads beyond Meta.",
-        "ru": "Для премиальных и сетевых бизнесов. Полный съёмочный день каждый месяц и реклама не только в Meta."
+        "hy": "Պրեմիում և ցանցային բիզնեսի համար․ ամսական նկարահանման օր և գովազդ ոչ միայն Meta-ում։",
+        "en": "For premium and multi-branch businesses: a full shoot day a month and ads beyond Meta.",
+        "ru": "Для премиальных и сетевых бизнесов: съёмочный день в месяц и реклама не только в Meta."
       },
       "includes": [
         {
@@ -244,9 +244,9 @@
         "ru": "Настройка карт"
       },
       "tagline": {
-        "hy": "Ցանկացած տեղական բիզնեսի համար․ հաճախորդները ձեզ գտնում են քարտեզում՝ ճիշտ ժամերով, լուսանկարներով և կարծիք թողնելու հեշտ ձևով։ Միանվագ։",
-        "en": "For every local business: customers find you on the map, with the right hours, photos and an easy way to leave a review. Paid once.",
-        "ru": "Для любого местного бизнеса: клиенты находят вас на карте с верными часами работы, фото и простым способом оставить отзыв. Разовая оплата."
+        "hy": "Ճիշտ ժամեր, լուսանկարներ և կարծիք թողնելու հեշտ ձև Google-ի, Յանդեքսի և 2GIS-ի քարտեզներում։",
+        "en": "For any local business: correct hours, photos and an easy way to leave a review on Google, Yandex and 2GIS.",
+        "ru": "Для любого местного бизнеса: на картах — верные часы работы, фото и простой способ оставить отзыв."
       },
       "includes": [
         {
@@ -278,9 +278,9 @@
         "ru": "Local"
       },
       "tagline": {
-        "hy": "Հասցե ունեցող բիզնեսի համար․ մոտակա հաճախորդները ձեզ գտնում են Google-ի և Յանդեքսի քարտեզներում։",
-        "en": "For a business with an address: customers nearby find you on Google Maps and Yandex Maps.",
-        "ru": "Для бизнеса с адресом: клиенты поблизости находят вас в Google Картах и Яндекс Картах."
+        "hy": "Մոտակա հաճախորդները ձեզ գտնում են Google-ի և Յանդեքսի քարտեզներում։",
+        "en": "Nearby customers find you on Google Maps and Yandex Maps.",
+        "ru": "Клиенты поблизости находят вас в Google Картах и Яндекс Картах."
       },
       "includes": [
         {
@@ -320,9 +320,9 @@
         "ru": "Growth"
       },
       "tagline": {
-        "hy": "Իրական կայք ունեցող բիզնեսի համար, որի հաճախորդները փնտրում են Google-ում։ Ուղղում ենք կայքը, գրում ամսական 2 հոդված և հետևում մոտ 40 բանալի բառի։",
-        "en": "For a business with a real website whose customers search on Google. We fix the site, write 2 articles a month and track about 40 keywords.",
-        "ru": "Для бизнеса с полноценным сайтом, чьи клиенты ищут в Google. Чиним сайт, пишем 2 статьи в месяц и следим примерно за 40 запросами."
+        "hy": "Իրական կայք ունեցող բիզնեսի համար․ ուղղում ենք ամբողջ կայքը և գրում ամսական 2 հոդված։",
+        "en": "For a business with a real website: we fix the whole site and write 2 articles a month.",
+        "ru": "Для бизнеса с полноценным сайтом: чиним весь сайт и пишем 2 статьи в месяц."
       },
       "includes": [
         {
@@ -372,9 +372,9 @@
         "ru": "Authority"
       },
       "tagline": {
-        "hy": "Ուժեղ մրցակիցներ ունեցող բիզնեսների և մի քանի մասնաճյուղ ունեցող բրենդների համար, որոնք ցանկանում են առաջատար լինել Google-ում երեք լեզվով։",
-        "en": "For businesses with strong competitors and multi-branch brands that want to lead Google in three languages.",
-        "ru": "Для бизнеса с сильными конкурентами и сетевых брендов, которые хотят быть первыми в Google на трёх языках."
+        "hy": "Երբ մրցակիցներն ուժեղ են․ SEO երեք լեզվով, ամսական 4 հոդված և հղումներ։",
+        "en": "When your competitors are strong: SEO in three languages, 4 articles a month and link building.",
+        "ru": "Когда конкуренты сильные: SEO на трёх языках, 4 статьи в месяц и ссылки."
       },
       "includes": [
         {
@@ -419,9 +419,9 @@
         "ru": "Local Start"
       },
       "tagline": {
-        "hy": "Փոքր խանութի կամ սրահի համար, որին պետք է և ակտիվ էջ, և տեսանելիություն քարտեզներում։ SMM Basic և SEO Local՝ ավելի էժան, քան առանձին։",
-        "en": "For a small shop or salon that wants both an active page and a place on the maps. SMM Basic and SEO Local, for less than separately.",
-        "ru": "Для небольшого магазина или салона, которому нужны и активная страница, и место на картах. SMM Basic и SEO Local дешевле, чем по отдельности."
+        "hy": "Փոքր խանութի կամ սրահի համար․ ակտիվ էջ և տեղ քարտեզներում՝ ավելի էժան, քան առանձին։",
+        "en": "For a small shop or salon: an active page and a place on the maps, for less than the two separately.",
+        "ru": "Для магазина или салона: активная страница и место на картах дешевле, чем по отдельности."
       },
       "includes": [
         {
@@ -460,9 +460,9 @@
         "ru": "Local Growth"
       },
       "tagline": {
-        "hy": "Տեղական բիզնեսի սովորական ընտրությունը՝ ամսական նկարահանում Instagram-ի համար և ձեր բիզնեսը քարտեզներում։ SMM Growth և SEO Local՝ ավելի էժան, քան առանձին։",
-        "en": "The usual choice for a local business: a monthly shoot for Instagram, and your business on the maps. SMM Growth and SEO Local, for less than separately.",
-        "ru": "Обычный выбор для местного бизнеса: съёмка каждый месяц для Instagram и ваш бизнес на картах. SMM Growth и SEO Local дешевле, чем по отдельности."
+        "hy": "Ամսական նկարահանում Instagram-ի համար և տեղ քարտեզներում՝ ավելի էժան, քան առանձին։",
+        "en": "A monthly shoot for Instagram and a place on the maps, for less than the two separately.",
+        "ru": "Съёмка каждый месяц для Instagram и место на картах — дешевле, чем по отдельности."
       },
       "includes": [
         {
@@ -501,9 +501,9 @@
         "ru": "Full Growth"
       },
       "tagline": {
-        "hy": "Աճող բիզնեսների համար՝ սոցցանցեր ամսական նկարահանումներով և ամբողջական SEO մեկ թիմից։ SMM Growth և SEO Growth՝ ավելի էժան, քան առանձին։",
-        "en": "For growing businesses: social media with monthly shoots and full SEO from one team. SMM Growth and SEO Growth, for less than separately.",
-        "ru": "Для растущего бизнеса: соцсети с ежемесячными съёмками и полное SEO от одной команды. SMM Growth и SEO Growth дешевле, чем по отдельности."
+        "hy": "Սոցցանցեր ամսական նկարահանումով և ամբողջական SEO՝ ավելի էժան, քան առանձին։",
+        "en": "Social media with monthly shoots and full SEO from one team, for less than the two separately.",
+        "ru": "Соцсети с ежемесячной съёмкой и полное SEO от одной команды — дешевле, чем по отдельности."
       },
       "includes": [
         {
@@ -542,9 +542,9 @@
         "ru": "Лендинг"
       },
       "tagline": {
-        "hy": "Այն բիզնեսի համար, որին պետք է մեկ էջ, ուր կտանի գովազդը։",
-        "en": "For a business that needs one page to send its ads to.",
-        "ru": "Для бизнеса, которому нужна одна страница, куда ведёт реклама."
+        "hy": "Մեկ էջ, ուր կտանի ձեր գովազդը՝ WhatsApp-ի կոճակներով և կապի ձևով։",
+        "en": "One page for your ads to send people to, with WhatsApp buttons and a contact form.",
+        "ru": "Одна страница, куда ведёт реклама, с кнопками WhatsApp и формой заявки."
       },
       "includes": [
         {
@@ -586,7 +586,7 @@
         "ru": "Сайт для бизнеса"
       },
       "tagline": {
-        "hy": "Տեղական ծառայությունների մեծ մասի համար՝ արագ կայք, որը հարմար է հեռախոսով և պատրաստ է Google-ի համար։",
+        "hy": "Տեղական ծառայությունների համար՝ արագ կայք, հարմար հեռախոսով և պատրաստ Google-ի համար։",
         "en": "For most local service businesses: a fast site that works well on a phone and is ready for Google.",
         "ru": "Для большинства местных сервисов: быстрый сайт, удобный на телефоне и готовый к Google."
       },
@@ -625,9 +625,9 @@
         "ru": "Сайт Бизнес+"
       },
       "tagline": {
-        "hy": "Բազմաթիվ ծառայություններ ունեցող ընկերությունների համար՝ ավելի մեծ կայք երեք լեզվով։",
-        "en": "For firms with many services: a bigger site in three languages.",
-        "ru": "Для компаний с множеством услуг: большой сайт на трёх языках."
+        "hy": "Բազմաթիվ ծառայություններ ունեցող ընկերությունների համար՝ մինչև 12 էջ երեք լեզվով և բլոգ։",
+        "en": "For firms with many services: up to 12 pages in three languages, with a blog.",
+        "ru": "Для компаний с множеством услуг: до 12 страниц на трёх языках и блог."
       },
       "includes": [
         {

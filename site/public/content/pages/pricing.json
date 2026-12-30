@@ -6,28 +6,28 @@
   },
   "meta": {
     "title": {
-      "hy": "SMM-ի, SEO-ի և կայքերի գներ Երևանում",
-      "en": "SMM, SEO & Website Prices in Yerevan",
-      "ru": "Цены на SMM, SEO-продвижение и сайты в Ереване"
+      "hy": "SMM-ի, SEO-ի և կայքերի պատրաստման գներ Երևանում",
+      "en": "SMM, SEO & Website Prices in Armenia",
+      "ru": "Стоимость SMM, SEO и создания сайтов в Ереване"
     },
     "description": {
-      "hy": "SMM-ի, SEO-ի և կայքերի պատրաստման հրապարակված գներ՝ ՀՀ դրամով։ Համեմատեք փաթեթները, ավելացրեք ծառայություններ և հաշվարկեք ամսական արժեքը։",
-      "en": "Published prices for SMM, SEO and website development in AMD. Compare packages, add services and see your monthly cost at once.",
-      "ru": "Открытые цены на SMM, SEO-продвижение и создание сайтов в драмах. Сравните пакеты, добавьте услуги и сразу увидите стоимость в месяц."
+      "hy": "SMM-ի, SEO-ի և կայքերի պատրաստման գնացուցակ՝ դրամով։ Տեսեք, թե ինչ է ներառված յուրաքանչյուր փաթեթում, և հաշվեք ամսական արժեքը։",
+      "en": "SMM, SEO and website prices in drams: what each package includes and your monthly total, on one page.",
+      "ru": "Стоимость SMM, SEO-продвижения и создания сайтов в драмах: что входит в каждый пакет и сколько выйдет в месяц."
     }
   },
   "sections": [
     {
       "type": "hero",
       "heading": {
-        "hy": "SMM-ի, SEO-ի և կայքերի գներ․ *ինչ եք վճարում և ինչ եք ստանում*",
-        "en": "SMM, SEO and website prices: *what you pay and what you get*",
-        "ru": "Цены на SMM, SEO и сайты: *сколько платите и что получаете*"
+        "hy": "SMM-ի, SEO-ի և կայքերի *գները*",
+        "en": "What SMM, SEO and a website *cost*",
+        "ru": "*Сколько стоят* SMM, SEO и сайт"
       },
       "subheading": {
-        "hy": "Յուրաքանչյուր փաթեթում տեսնում եք գինը դրամով և այն, ինչ ստանում եք դրա դիմաց ամեն ամիս։ Փորձեք մեզ մեկ ամիս՝ առանց պայմանագրի, կամ սկսեք երեք ամսից։",
-        "en": "Each package shows its price in drams and exactly what you get for it every month. Try us for one month with no contract, or start with three.",
-        "ru": "У каждого пакета указана цена в драмах и всё, что вы за неё получаете каждый месяц. Попробуйте нас один месяц без договора или начните сразу с трёх."
+        "hy": "Ամեն փաթեթում տեսնում եք գինը և ինչ է ներառված։ Փորձեք մեկ ամիս՝ առանց պայմանագրի, կամ սկսեք երեք ամսից։",
+        "en": "Every package shows its price and exactly what it includes. Try one month with no contract, or start with three.",
+        "ru": "У каждого пакета — цена и всё, что в неё входит. Попробуйте месяц без договора или начните сразу с трёх."
       },
       "buttons": [
         {
@@ -49,9 +49,9 @@
         "ru": "Не знаете, какой пакет выбрать?"
       },
       "intro": {
-        "hy": "Պատասխանեք ձեր բիզնեսի մասին վեց հարցի, և կառաջարկենք փաթեթ՝ բացատրելով ինչու։",
-        "en": "Answer six questions about your business. We suggest a package and say why.",
-        "ru": "Ответьте на шесть вопросов о своём бизнесе, и мы предложим пакет с объяснением."
+        "hy": "Պատասխանեք վեց հարցի, և կառաջարկենք փաթեթ՝ ասելով ինչու։",
+        "en": "Answer six questions and get a package suggestion, with the reason.",
+        "ru": "Ответьте на шесть вопросов и получите пакет с объяснением."
       },
       "id": "guide",
       "background": "inverse"
@@ -59,9 +59,9 @@
     {
       "type": "pricing",
       "heading": {
-        "hy": "Ընտրեք փաթեթը, տեսեք ամբողջ արժեքը",
-        "en": "Choose a package, see the full cost",
-        "ru": "Выберите пакет и увидите полную стоимость"
+        "hy": "Փաթեթներ և գներ",
+        "en": "Packages and prices",
+        "ru": "Пакеты и цены"
       },
       "defaultCategory": "smm",
       "defaultDuration": 3,
@@ -97,9 +97,9 @@
             "ru": "Почему минимальный срок договора — 3 месяца?"
           },
           "answer": {
-            "hy": "Առաջին ամիսը գնում է ձեր բիզնեսին ծանոթանալուն, կարգավորումներին և առաջին բովանդակությանը, իսկ արդյունքները սովորաբար երևում են երկրորդ-երրորդ ամսից։ Երեք ամիսն ամենակարճ ժամկետն է, որում կարող ենք ցույց տալ իրական արդյունք։ Պատրա՞ստ չեք դրան։ Մեկնարկային ամիսը մեկ ամիս է՝ առանց պայմանագրի, իսկ մարքեթինգային աուդիտն անվճար է։",
-            "en": "The first month goes into learning your business, setting things up and the first content, and results usually show from the second or third month. Three months is the shortest time in which we can show you real results. Not ready for that? Launch Month is one month with no contract, and the marketing audit is free.",
-            "ru": "Первый месяц уходит на знакомство с вашим бизнесом, настройку и первый контент, а результат обычно виден со второго-третьего месяца. Три месяца — самый короткий срок, за который мы можем показать реальный результат. Не готовы? Месяц запуска — это один месяц без договора, а маркетинговый аудит бесплатный."
+            "hy": "Առաջին ամիսը գնում է ձեր բիզնեսին ծանոթանալուն, կարգավորումներին և առաջին բովանդակությանը, իսկ արդյունքը սովորաբար երևում է երկրորդ-երրորդ ամսից։ Պատրա՞ստ չեք երեք ամսի։ Սկսեք Մեկնարկային ամսից կամ անվճար աուդիտից։",
+            "en": "The first month goes into learning your business, setting things up and the first content, and results usually show from the second or third month. Not ready for three? Start with Launch Month or a free audit.",
+            "ru": "Первый месяц уходит на знакомство с бизнесом, настройку и первый контент, а результат обычно виден со второго-третьего месяца. Не готовы на три? Начните с месяца запуска или бесплатного аудита."
           },
           "openByDefault": false
         },
@@ -192,9 +192,9 @@
         "ru": "Получите предложение с точной ценой"
       },
       "intro": {
-        "hy": "Եթե փաթեթ եք ընտրել, այն արդեն ձևի մեջ է։ Գրեք մի քանի բառ ձեր բիզնեսի մասին, և կպատասխանենք մեկ աշխատանքային օրվա ընթացքում։",
-        "en": "If you chose a package, it's already in the form. Add a few words about your business, and we'll reply within one working day.",
-        "ru": "Если вы выбрали пакет, он уже в форме. Напишите пару слов о своём бизнесе, и мы ответим в течение одного рабочего дня."
+        "hy": "Եթե փաթեթ եք ընտրել, այն արդեն ձևի մեջ է։ Պատասխանում ենք մեկ աշխատանքային օրվա ընթացքում։",
+        "en": "If you picked a package, it's already in the form. We reply within one working day.",
+        "ru": "Если вы выбрали пакет, он уже в форме. Отвечаем в течение одного рабочего дня."
       },
       "id": "contact",
       "background": "surface"
