@@ -3955,11 +3955,6 @@ a.social-link:focus-visible {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
 }
 
-/* "The detailed scope … is confirmed in your proposal": a little apart from the cards above. */
-.pricing-scope {
-  margin-top: 20px;
-}
-
 .package-card {
   display: flex;
   flex-direction: column;
@@ -4323,8 +4318,9 @@ a.social-link:focus-visible {
 }
 
 @media (max-width: 960px) {
+  /* minmax(0, …): the phone-number field beside "Send" shrinks instead of widening the page. */
   .pricing-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .estimate {

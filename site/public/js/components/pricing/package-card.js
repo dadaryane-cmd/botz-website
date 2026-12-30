@@ -112,7 +112,6 @@ function includedList(pkg, wide) {
   return h(
     'div',
     { class: 'package-includes' },
-    !compact && h('p', { class: 'label' }, ui('pricing', 'includedTitle')),
     shown.length > 0 && items(shown),
     more.length > 0 &&
       h(
@@ -171,9 +170,9 @@ function priceDetails(pkg, price) {
   ]
 }
 
-/** "You save {amount}", with a counting amount in place of the placeholder. */
+/** "You save {amount}", with a counting amount in place of the placeholder; nothing without savings. */
 function savingsLine(pkg, price) {
-  if (!price.savings) return h('p', { class: 'small muted' }, ui('pricing', 'noSavings'))
+  if (!price.savings) return null
   const [before, after] = ui('pricing', 'youSave', { amount: '{amount}' }).split('{amount}')
   return h(
     'p',

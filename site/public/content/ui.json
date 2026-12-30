@@ -216,11 +216,6 @@
       "en": "You save {amount}",
       "ru": "Экономия {amount}"
     },
-    "noSavings": {
-      "hy": "Բազային ամսական արժեք",
-      "en": "Base monthly rate",
-      "ru": "Базовая месячная ставка"
-    },
     "unavailableShort": {
       "hy": "Անհասանելի",
       "en": "Unavailable",
@@ -256,11 +251,6 @@
       "en": "Compare all packages",
       "ru": "Сравнить все пакеты"
     },
-    "includedTitle": {
-      "hy": "Ինչ է ներառված",
-      "en": "What's included",
-      "ru": "Что входит"
-    },
     "includedCount": {
       "hy": "Ինչ է ներառված ({n})",
       "en": "What's included ({n})",
@@ -286,11 +276,6 @@
       "en": "Combines {list} at its own price",
       "ru": "Объединяет {list} по собственной цене"
     },
-    "scopeInProposal": {
-      "hy": "Այս փաթեթի մանրամասն ծավալը հաստատվում է ձեր անհատական առաջարկում։",
-      "en": "The detailed scope for this package is confirmed in your personal proposal.",
-      "ru": "Детальный объём этого пакета подтверждается в вашем персональном предложении."
-    },
     "select": {
       "hy": "Ընտրել",
       "en": "Select",
@@ -310,11 +295,6 @@
       "hy": "Լրացուցիչ ծառայություններ",
       "en": "Add-ons",
       "ru": "Дополнительные услуги"
-    },
-    "addonsIntro": {
-      "hy": "Լրացուցիչ ծառայություններ ցանկացած պլանին։ Դրանք վճարվում են մեկ անգամ, իսկ գովազդի վարումը՝ ամսական։",
-      "en": "Extras you can add to any plan. They are paid once; ads management is paid monthly.",
-      "ru": "Дополнительные услуги к любому плану. Они оплачиваются разово, а ведение рекламы — ежемесячно."
     },
     "bundleUnits": {
       "hy": "{n}-ի փաթեթ",

@@ -23,7 +23,6 @@ export function addonList(selection) {
     'div',
     { class: 'addons' },
     h('h3', null, ui('pricing', 'addonsTitle')),
-    h('p', { class: 'muted' }, ui('pricing', 'addonsIntro')),
     h(
       'details',
       {

@@ -1903,9 +1903,6 @@ content:
           - name: youSave
             label: You save
             component: line
-          - name: noSavings
-            label: No savings
-            component: line
           - name: unavailableShort
             label: Unavailable short
             component: line
@@ -1927,9 +1924,6 @@ content:
           - name: compareAll
             label: Compare all
             component: line
-          - name: includedTitle
-            label: Included title
-            component: line
           - name: includedCount
             label: Included count
             component: line
@@ -1945,9 +1939,6 @@ content:
           - name: bundleOf
             label: Bundle of
             component: line
-          - name: scopeInProposal
-            label: Scope in proposal
-            component: line
           - name: select
             label: Select
             component: line
@@ -1959,9 +1950,6 @@ content:
             component: line
           - name: addonsTitle
             label: Addons title
-            component: line
-          - name: addonsIntro
-            label: Addons intro
             component: line
           - name: bundleUnits
             label: Bundle units

@@ -25,9 +25,9 @@
         "ru": "Прозрачные цены на *SMM, SEO и сайты*"
       },
       "subheading": {
-        "hy": "Փորձեք մեզ մեկ ամիս կամ սկսեք երեք ամսից։ Համեմատեք փաթեթները, ավելացրեք լրացուցիչ ծառայություններ և միանգամից տեսեք արժեքը։",
-        "en": "Try us for one month, or start with three. Compare the packages, add extras and see the cost straight away.",
-        "ru": "Попробуйте нас один месяц или начните сразу с трёх. Сравните пакеты, добавьте дополнительные услуги и сразу увидите стоимость."
+        "hy": "Փորձեք մեզ մեկ ամիս կամ սկսեք երեք ամսից։",
+        "en": "Try us for one month, or start with three.",
+        "ru": "Попробуйте нас один месяц или начните сразу с трёх."
       },
       "buttons": [
         {
@@ -44,14 +44,14 @@
     {
       "type": "finder",
       "heading": {
-        "hy": "Չգիտե՞ք՝ որ փաթեթն է ձեզ հարմար։ Պատասխանեք վեց հարցի։",
-        "en": "Not sure which package fits? Answer six questions.",
-        "ru": "Не знаете, какой пакет подходит? Ответьте на шесть вопросов."
+        "hy": "Չգիտե՞ք՝ որ փաթեթն ընտրել",
+        "en": "Not sure which package fits?",
+        "ru": "Не знаете, какой пакет выбрать?"
       },
       "intro": {
-        "hy": "Կառաջարկենք փաթեթ, կբացատրենք, թե ինչու է այն հարմար, և ցույց կտանք դրա ամբողջական արժեքը ձեր ընտրած ժամկետի համար։",
-        "en": "We suggest a package, say why it fits and show its full cost for the contract length you choose.",
-        "ru": "Мы предложим пакет, объясним, почему он подходит, и покажем его полную стоимость за выбранный срок."
+        "hy": "Պատասխանեք վեց հարցի, և կառաջարկենք մեկը։",
+        "en": "Answer six questions and we will suggest one.",
+        "ru": "Ответьте на шесть вопросов, и мы предложим пакет."
       },
       "id": "guide",
       "background": "inverse"
@@ -68,51 +68,6 @@
       "lockCategory": false,
       "showAddons": true,
       "id": "pricing"
-    },
-    {
-      "type": "comparison",
-      "heading": {
-        "hy": "Համեմատեք գները ըստ պայմանագրի ժամկետի",
-        "en": "Compare prices by contract length",
-        "ru": "Сравните цены по сроку договора"
-      },
-      "intro": {
-        "hy": "Ամսական գինը 3 ամսվա և 6 ու ավելի ամսվա պայմանագրի համար։ Սոցցանցերի փաթեթներում 6 ամիս և ավելի երկար պայմանագիրն ամսական ավելի էժան է։",
-        "en": "The monthly price on a 3-month contract and on one of 6 months or more. For social media, 6 months or more costs less per month.",
-        "ru": "Цена в месяц при договоре на 3 месяца и от 6 месяцев. В пакетах для соцсетей договор от 6 месяцев обходится дешевле в месяц."
-      },
-      "categories": [
-        "smm",
-        "seo",
-        "bundle"
-      ],
-      "id": "compare",
-      "background": "surface"
-    },
-    {
-      "type": "cta",
-      "heading": {
-        "hy": "Այլ բան եք ցանկանու՞մ։",
-        "en": "Need something different?",
-        "ru": "Нужно что-то другое?"
-      },
-      "text": {
-        "hy": "Եթե ոչ մի փաթեթ չի համապատասխանում, կկազմենք պլան՝ ձեր նպատակներին և բյուջեին համապատասխան։",
-        "en": "If no package fits, we will put together a plan around your goals and budget.",
-        "ru": "Если ни один пакет не подходит, составим план под ваши цели и бюджет."
-      },
-      "buttons": [
-        {
-          "label": {
-            "hy": "Պատվիրել անհատական պլան",
-            "en": "Request a custom plan",
-            "ru": "Запросить индивидуальный план"
-          },
-          "href": "#contact",
-          "style": "primary"
-        }
-      ],
-      "background": "brand"
     },
     {
       "type": "faq",

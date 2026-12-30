@@ -65,7 +65,6 @@ export function renderPricing(config) {
             `${ui('pricing', 'auditNotSure')} `,
             h('a', { class: 'text-link', href: 'audit.html' }, ui('pricing', 'auditLink')),
           ),
-          h('p', { class: 'muted small pricing-scope' }, ui('pricing', 'scopeInProposal')),
           // Said up front, so the monthly fee is never mistaken for the advertising budget.
           category !== 'website' && h('p', { class: 'muted small' }, ui('pricing', 'adSpend')),
           config.showAddons && addonList(selection),
