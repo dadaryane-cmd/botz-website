@@ -192,9 +192,9 @@
         "ru": "Получите предложение с точной ценой"
       },
       "intro": {
-        "hy": "Եթե փաթեթ եք ընտրել, այն արդեն ձևի մեջ է։ Պատասխանում ենք մեկ աշխատանքային օրվա ընթացքում։",
-        "en": "If you picked a package, it's already in the form. We reply within one working day.",
-        "ru": "Если вы выбрали пакет, он уже в форме. Отвечаем в течение одного рабочего дня."
+        "hy": "Եթե փաթեթ եք ընտրել, այն արդեն ձևի մեջ է։",
+        "en": "If you picked a package, it's already in the form.",
+        "ru": "Если вы выбрали пакет, он уже в форме."
       },
       "id": "contact",
       "background": "surface"

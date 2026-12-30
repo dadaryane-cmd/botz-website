@@ -1836,18 +1836,6 @@ content:
           - name: hoursLabel
             label: Hours label
             component: line
-          - name: nextTitle
-            label: Next title
-            component: line
-          - name: nextReply
-            label: Next reply
-            component: line
-          - name: nextCall
-            label: Next call
-            component: line
-          - name: nextProposal
-            label: Next proposal
-            component: line
       - name: pricing
         label: Pricing
         type: object

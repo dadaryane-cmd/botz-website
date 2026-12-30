@@ -1,7 +1,7 @@
 /**
  * Contact section, quickest way first: three large buttons (WhatsApp, call, Instagram), then a
- * short form for those who would rather be contacted, and beside it the email, the opening hours
- * and what happens next. (The founders have their own section and pages, so they are not here.)
+ * short form for those who would rather be contacted, and beside it the email and the opening
+ * hours. (The founders have their own section and pages, so they are not here.)
  */
 import { site } from '../../content/index.js'
 import { fromMarkup, h } from '../../lib/dom.js'
@@ -38,7 +38,7 @@ export const renderContact = (config) =>
       'div',
       { class: 'contact-layout' },
       // On phones the form comes first (css/components/contact.css).
-      h('div', { class: 'contact-details' }, directContacts(), nextSteps()),
+      h('div', { class: 'contact-details' }, directContacts()),
       // Without a section heading (the contact page, under its title) the form's title is the
       // next level down from the page title.
       renderInquiryForm({
@@ -112,19 +112,6 @@ function contactRow(icon, label, value, actions = []) {
     actions.length > 0 && h('span', { class: 'contact-actions' }, actions),
   )
 }
-
-/** What happens after sending: knowing the next steps makes it easier to send. */
-const nextSteps = () =>
-  h(
-    'div',
-    { class: 'next-steps' },
-    h('p', { class: 'label' }, ui('contact', 'nextTitle')),
-    h(
-      'ol',
-      null,
-      ['nextReply', 'nextCall', 'nextProposal'].map((key) => h('li', null, ui('contact', key))),
-    ),
-  )
 
 /** Copies the text and says so for a moment; where copying is blocked, shows it to copy by hand. */
 function copyButton(text) {

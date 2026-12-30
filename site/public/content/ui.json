@@ -108,26 +108,6 @@
       "hy": "Աշխատանքային ժամեր",
       "en": "Opening hours",
       "ru": "Часы работы"
-    },
-    "nextTitle": {
-      "hy": "Ինչ է լինում հետո",
-      "en": "What happens next",
-      "ru": "Что будет дальше"
-    },
-    "nextReply": {
-      "hy": "Պատասխանում ենք մեկ աշխատանքային օրվա ընթացքում։",
-      "en": "We reply within one working day.",
-      "ru": "Отвечаем в течение одного рабочего дня."
-    },
-    "nextCall": {
-      "hy": "Կարճ խոսում ենք ձեր բիզնեսի և նպատակների մասին։",
-      "en": "We talk briefly about your business and goals.",
-      "ru": "Коротко обсуждаем ваш бизнес и цели."
-    },
-    "nextProposal": {
-      "hy": "Ստանում եք գրավոր առաջարկ՝ ծավալով և գնով։",
-      "en": "You get a written proposal with the scope and price.",
-      "ru": "Вы получаете письменное предложение с объёмом и ценой."
     }
   },
   "pricing": {
@@ -516,9 +496,9 @@
       "ru": "Телефон, WhatsApp или почта"
     },
     "callbackTitle": {
-      "hy": "Կամ թողեք ձեր համարը, և մենք կկապվենք ձեզ հետ",
-      "en": "Or leave your number and we'll get back to you",
-      "ru": "Или оставьте номер, и мы с вами свяжемся"
+      "hy": "Կամ մենք կկապվենք ձեզ հետ",
+      "en": "Or we'll get back to you",
+      "ru": "Или мы свяжемся с вами"
     },
     "service": {
       "hy": "Ծառայություն",
