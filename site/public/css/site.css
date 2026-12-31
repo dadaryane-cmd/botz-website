@@ -2606,6 +2606,28 @@ a.social-link:focus-visible {
   display: block;
 }
 
+/* Sizes in the home title can follow the text's column (cqi units). */
+.hero-home .hero-text {
+  container-type: inline-size;
+}
+
+/*
+ * The first word, alone on the first line, is one step (30%) larger than the rest, but never
+ * wider than the column. With its dot it is 4.9 times its font size wide in Armenian
+ * ("Կրեատիվ"), 4 in English ("Creative") and 5.75 in Russian ("Креативное").
+ */
+.hero-home h1.heading > .word:first-child {
+  font-size: min(1.3em, 25cqi);
+}
+
+:lang(hy) .hero-home h1.heading > .word:first-child {
+  font-size: min(1.3em, 20cqi);
+}
+
+:lang(ru) .hero-home h1.heading > .word:first-child {
+  font-size: min(1.3em, 17cqi);
+}
+
 /*
  * Short facts under the buttons (Pages CMS, empty for now), one under another, after the brand
  * dot (dot.css).
@@ -2765,11 +2787,10 @@ a.social-link:focus-visible {
     padding-left: max(var(--gutter), calc((100% - 1160px) / 2 + var(--gutter)));
   }
 
-  /* The title is sized from the text's column (cqi), which the photo narrows on wide screens. */
-  .hero-scenes .hero-text {
-    container-type: inline-size;
-  }
-
+  /*
+   * The title is sized from the text's column (cqi units; the container is set in hero.css),
+   * which the photo narrows on wide screens.
+   */
   /*
    * As large as other page titles (hero.css) up to 1280px, and larger on wider screens, but the
    * longest word always fits its column: Russian "маркетинговое" is 7.1 times the font size wide,

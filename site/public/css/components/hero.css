@@ -178,6 +178,28 @@
   display: block;
 }
 
+/* Sizes in the home title can follow the text's column (cqi units). */
+.hero-home .hero-text {
+  container-type: inline-size;
+}
+
+/*
+ * The first word, alone on the first line, is one step (30%) larger than the rest, but never
+ * wider than the column. With its dot it is 4.9 times its font size wide in Armenian
+ * ("Կրեատիվ"), 4 in English ("Creative") and 5.75 in Russian ("Креативное").
+ */
+.hero-home h1.heading > .word:first-child {
+  font-size: min(1.3em, 25cqi);
+}
+
+:lang(hy) .hero-home h1.heading > .word:first-child {
+  font-size: min(1.3em, 20cqi);
+}
+
+:lang(ru) .hero-home h1.heading > .word:first-child {
+  font-size: min(1.3em, 17cqi);
+}
+
 /*
  * Short facts under the buttons (Pages CMS, empty for now), one under another, after the brand
  * dot (dot.css).

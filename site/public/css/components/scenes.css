@@ -123,11 +123,10 @@
     padding-left: max(var(--gutter), calc((100% - 1160px) / 2 + var(--gutter)));
   }
 
-  /* The title is sized from the text's column (cqi), which the photo narrows on wide screens. */
-  .hero-scenes .hero-text {
-    container-type: inline-size;
-  }
-
+  /*
+   * The title is sized from the text's column (cqi units; the container is set in hero.css),
+   * which the photo narrows on wide screens.
+   */
   /*
    * As large as other page titles (hero.css) up to 1280px, and larger on wider screens, but the
    * longest word always fits its column: Russian "маркетинговое" is 7.1 times the font size wide,
