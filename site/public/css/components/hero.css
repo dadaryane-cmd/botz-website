@@ -131,16 +131,33 @@
   text-align: start;
 }
 
-/* The home title is the whole first screen, so it is larger than other page titles. */
-.hero-home h1.heading {
-  /* Narrow enough that the title wraps into a block ("Digital Marketing / Agency"). */
-  max-width: 16ch;
-  font-size: clamp(min(2.9rem, 11.5vw), 9vw, 8rem);
+/*
+ * The home title in two sizes, like a poster: the first word ("Կրեատիվ", with the brand dot) very
+ * large, the highlighted rest (`*…*`, its own line) half as large under it. The size follows the
+ * text's column (cqi), which the photo narrows on wide screens, so the first word always fits:
+ * "Creative" is 3.7 times the font size wide, "Կրեատիվ" 4.65 and "Креативное" 5.5 (with room
+ * for the dot). The rest's longest word, "գործակալություն" (8.33), takes 4.2 at half size.
+ */
+.hero-home .hero-text {
+  container-type: inline-size;
 }
 
-/* Armenian: "մարքեթինգային" and "գործակալություն" are the longest words; this keeps them inside. */
+.hero-home h1.heading {
+  max-width: none;
+  font-size: min(8rem, 24cqi);
+}
+
 :lang(hy) .hero-home h1.heading {
-  font-size: clamp(min(2.9rem, 9.6vw), 8vw, 7.4rem);
+  font-size: min(8rem, 19.8cqi);
+}
+
+:lang(ru) .hero-home h1.heading {
+  font-size: min(8rem, 16.6cqi);
+}
+
+.hero-home h1.heading em {
+  font-size: 0.5em;
+  line-height: 1.05;
 }
 
 /*
