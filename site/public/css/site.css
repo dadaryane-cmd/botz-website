@@ -2589,6 +2589,31 @@ a.social-link:focus-visible {
 }
 
 /*
+ * The title as a block (js/components/fit-lines.js): one word, or words joined by a no-break
+ * space, a line, each as wide as its letters, so the script can measure it and give each line
+ * the size that makes all of them equally wide.
+ */
+.hero-home .fit-line {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+}
+
+.hero-home h1.is-fitted,
+.hero-home h1.is-fitted em {
+  line-height: 1;
+}
+
+/* The brand dot hangs past the block's edge, so the letters of every line end together. */
+.hero-home .fit-line .dot-word::after {
+  margin-right: -0.26em;
+}
+
+.hero-home .fit-line .dot-word-roomy::after {
+  margin-right: -0.35em;
+}
+
+/*
  * The logo inside a title (`{logo}`), sized so its "B" is exactly as tall as a capital letter of
  * the title font. Measured: the B fills 90% of the logo's height and ends 1% above its bottom
  * edge (the z's wave dips below); Mardoto's capitals are 0.711em tall. So 0.711 / 0.9 = 0.79em,
