@@ -2765,11 +2765,23 @@ a.social-link:focus-visible {
     padding-left: max(var(--gutter), calc((100% - 1160px) / 2 + var(--gutter)));
   }
 
-  .hero-scenes h1.heading,
-  :lang(hy) .hero-scenes h1.heading {
+  /* The title is sized from the text's column (cqi), which the photo narrows on wide screens. */
+  .hero-scenes .hero-text {
+    container-type: inline-size;
+  }
+
+  /*
+   * As large as other page titles (hero.css) up to 1280px, and larger on wider screens, but the
+   * longest word always fits its column: Russian "маркетинговое" is 7.1 times the font size wide,
+   * Armenian "գործակալություն" 8.3 times.
+   */
+  .hero-scenes h1.heading {
     max-width: 9.2em;
-    /* As large as other page titles (hero.css) up to 1280px, and larger on wider screens. */
-    font-size: clamp(2.8rem, 5vw, 5rem);
+    font-size: min(clamp(2.8rem, 5vw, 5rem), 13.5cqi);
+  }
+
+  :lang(hy) .hero-scenes h1.heading {
+    font-size: min(clamp(2.8rem, 5vw, 5rem), 11.6cqi);
   }
 
   .hero-scenes .lead {
