@@ -2559,58 +2559,16 @@ a.social-link:focus-visible {
   text-align: start;
 }
 
-/*
- * The home title in two sizes, like a poster: the first word ("Կրեատիվ", with the brand dot) very
- * large, the highlighted rest (`*…*`, its own line) half as large under it. The size follows the
- * text's column (cqi), which the photo narrows on wide screens, so the first word always fits:
- * "Creative" is 3.7 times the font size wide, "Կրեատիվ" 4.65 and "Креативное" 5.5 (with room
- * for the dot). The rest's longest word, "գործակալություն" (8.33), takes 4.2 at half size.
- */
-.hero-home .hero-text {
-  container-type: inline-size;
-}
-
+/* The home title is the whole first screen, so it is larger than other page titles. */
 .hero-home h1.heading {
-  max-width: none;
-  font-size: min(8rem, 24cqi);
+  /* Narrow enough that the title wraps into a block ("Digital Marketing / Agency"). */
+  max-width: 16ch;
+  font-size: clamp(min(2.9rem, 11.5vw), 9vw, 8rem);
 }
 
+/* Armenian: "մարքեթինգային" and "գործակալություն" are the longest words; this keeps them inside. */
 :lang(hy) .hero-home h1.heading {
-  font-size: min(8rem, 19.8cqi);
-}
-
-:lang(ru) .hero-home h1.heading {
-  font-size: min(8rem, 16.6cqi);
-}
-
-.hero-home h1.heading em {
-  font-size: 0.5em;
-  line-height: 1.05;
-}
-
-/*
- * The title as a block (js/components/fit-lines.js): one word, or words joined by a no-break
- * space, a line, each as wide as its letters, so the script can measure it and give each line
- * the size that makes all of them equally wide.
- */
-.hero-home .fit-line {
-  display: block;
-  width: max-content;
-  white-space: nowrap;
-}
-
-.hero-home h1.is-fitted,
-.hero-home h1.is-fitted em {
-  line-height: 1;
-}
-
-/* The brand dot hangs past the block's edge, so the letters of every line end together. */
-.hero-home .fit-line .dot-word::after {
-  margin-right: -0.26em;
-}
-
-.hero-home .fit-line .dot-word-roomy::after {
-  margin-right: -0.35em;
+  font-size: clamp(min(2.9rem, 9.6vw), 8vw, 7.4rem);
 }
 
 /*
@@ -2805,6 +2763,25 @@ a.social-link:focus-visible {
     max-width: none;
     padding-right: max(0px, calc((100% - 1920px) / 2));
     padding-left: max(var(--gutter), calc((100% - 1160px) / 2 + var(--gutter)));
+  }
+
+  /* The title is sized from the text's column (cqi), which the photo narrows on wide screens. */
+  .hero-scenes .hero-text {
+    container-type: inline-size;
+  }
+
+  /*
+   * As large as other page titles (hero.css) up to 1280px, and larger on wider screens, but the
+   * longest word always fits its column: Russian "маркетинговое" is 7.1 times the font size wide,
+   * Armenian "գործակալություն" 8.3 times.
+   */
+  .hero-scenes h1.heading {
+    max-width: 9.2em;
+    font-size: min(clamp(2.8rem, 5vw, 5rem), 13.5cqi);
+  }
+
+  :lang(hy) .hero-scenes h1.heading {
+    font-size: min(clamp(2.8rem, 5vw, 5rem), 11.6cqi);
   }
 
   .hero-scenes .lead {

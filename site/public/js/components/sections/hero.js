@@ -1,7 +1,6 @@
 import { h, richText } from '../../lib/dom.js'
 import { markDotWord } from '../../lib/dot-word.js'
 import { hasText, t } from '../../lib/i18n.js'
-import { fitLines } from '../fit-lines.js'
 import { inlineLogo, matchLogoLetters } from '../logo.js'
 import { renderScenes } from '../scenes.js'
 import { renderSnapshots } from '../snapshots.js'
@@ -12,13 +11,10 @@ import { buttonRow, lead } from './section.js'
  * photo for each service beside it (`scenes`), or with large type alone.
  */
 export function renderHero(config) {
-  const heading = hasText(config.heading) && title(config.heading)
-  // The home title is a block of lines of the same width, each in its own size.
-  if (heading && config.variant === 'home') fitLines(heading)
   const text = h(
     'div',
     { class: 'hero-text' },
-    heading,
+    hasText(config.heading) && title(config.heading),
     lead(config.subheading),
     buttonRow(config.buttons),
     facts(config.facts),
